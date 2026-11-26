@@ -1,6 +1,6 @@
-.. currentmodule:: pycvcam.core
+.. currentmodule:: pycvcam
 
-pycvcam.core.Intrinsic
+ABC Intrinsic
 =============================
 
 .. contents:: Table of Contents
@@ -8,22 +8,11 @@ pycvcam.core.Intrinsic
    :depth: 2
    :backlinks: top
 
-.. note::
-
-    See the main :class:`pycvcam.core.Transform` documentation for more details on how to use transformations.
-
-.. seealso::
-
-    The implemented intrinsic models are:
-
-    - :class:`pycvcam.NoIntrinsic` (does not apply any intrinsic transformation)
-    - :class:`pycvcam.Cv2Intrinsic` (OpenCV pinhole camera model)
-    - :class:`pycvcam.SkewIntrinsic` (pinhole camera model with skew parameter)
-
-Intrinsic Class
+Overview    
 ---------------------
 
 .. autoclass:: Intrinsic
+    :no-members:
 
 
 Adding Public Methods of Intrinsic subclasses
@@ -34,6 +23,7 @@ Adding Public Methods of Intrinsic subclasses
 
    Intrinsic.scale
    Intrinsic.unscale
+
 
 Implemented Intrinsic Models
 ----------------------------------------------

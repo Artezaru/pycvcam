@@ -10,47 +10,71 @@ API Reference
 This section contains a detailed description of the functions, modules, and objects included in ``pycvcam``. The reference describes how the methods work and which parameters can be used. It assumes that you have an understanding of the key concepts.
 The API is organized into several sections, each corresponding to a specific aspect of the package.
 
-Base Classes Transformations
+Transformations Classes
 ------------------------------------------------
 
-Abstract base classes and data classes
+The package provides a set of transformations that can be applied to process the transformation from the ``world_points`` to the ``image_points``.
+
+
+Abstract base classes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The package provides a set of transformations that can be applied to process the transformation from the ``world_points`` to the ``image_points``.
-The structure of objects is given by the abstract classes stored in the ``pycvcam.core`` module.
-The following base classes can be used to define new transformations by inheriting from them and implementing the required methods:
+Each tranformation model is a subclass of the abstract base class :class:`pycvcam.Transform`, which defines the common interface for all transformations used in ``pycvcam``.
+The typical subclasses of :class:`pycvcam.Transform` are:
 
 - :doc:`Transform <_docs/transform>`: The base class for transformations, which defines the interface for applying transformations to points.
-- :doc:`TransformResult <_docs/transform_result>`: The data class for storing the results of transformations, which defines the structure for storing the transformed points and respected jacobians.
-- :doc:`TransformComposition <_docs/transform_composition>`: The class for composing multiple transformations together, which defines the structure for storing and applying a sequence of transformations.
 - :doc:`Intrinsic <_docs/intrinsic>`: The base class for intrinsic transformations, which defines the interface for applying intrinsic transformations to points.
 - :doc:`Distortion <_docs/distortion>`: The base class for distortion transformations, which defines the interface for applying distortion transformations to points.
 - :doc:`Extrinsic <_docs/extrinsic>`: The base class for extrinsic transformations, which defines the interface for applying extrinsic transformations to points.
-- :doc:`Rays <_docs/rays>`: The data class for storing rays, which defines the structure for storing the origin and direction of rays in 3D space.
 
-.. note::
+Each of these classes defines : 
 
-   The each transformation model implemented in the package: 
+- ``parameters`` (property) : The parameters of the transformation that are optimisable and the jacobians are computed with respect to these parameters.
+- ``constants`` (property) : The parameters of the transformation that are not optimisable and the jacobians are not computed with respect to these parameters.
 
-   - ``parameters`` refers to the parameters of the transformation that are optimisable and the jacobians are computed with respect to these parameters.
-   - ``constants`` refers to the parameters of the transformation that are not optimisable and the jacobians are not computed with respect to these parameters.
+- ``transform`` (method) : The method to apply the transformation to points, which returns a data class containing the transformed points and the jacobians of the transformation with respect to the parameters and the input points.
+- ``inverse_transform`` (method) : The method to apply the inverse transformation to points, which returns a data class containing the transformed points and the jacobians of the inverse transformation with respect to the parameters and the input points.
 
 .. toctree::
    :maxdepth: 1
    :hidden:
 
    ./_docs/transform.rst
-   ./_docs/transform_result.rst
-   ./_docs/transform_composition.rst
    ./_docs/intrinsic.rst
    ./_docs/distortion.rst
    ./_docs/extrinsic.rst
+
+Data classes for transformation results
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Each transformation method returns a data class containing the transformed points and optionally the jacobians of the transformation.
+The typical data classes for transformation results are:
+
+- :doc:`TransformResult <_docs/transform_result>`: The data class for storing the results of transformations, which defines the structure for storing the transformed points and respected jacobians.
+- :doc:`Rays <_docs/rays>`: The data class for storing rays, which defines the structure for storing the origin and direction of rays in 3D space.
+
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   ./_docs/transform_result.rst
    ./_docs/rays.rst
+
 
 Implemented transformations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The package provides a set of implemented transformations that can be used to process the 
+transformation from the ``world_points`` to the ``image_points``. 
+These transformations are organized into three main categories:
 
-.. grid:: 3
+- :doc:`Extrinsic Transformations <_docs/implemented_extrinsic>`: The implemented extrinsic transformations that can be used to transform from the world coordinate system to the camera coordinate system.
+- :doc:`Distortion Transformations <_docs/implemented_distortion>`: The implemented distortion transformations that can be used to transform from the normalized camera coordinates to the distorted image coordinates.
+- :doc:`Intrinsic Transformations <_docs/implemented_intrinsic>`: The implemented intrinsic transformations that can be used to transform from the distorted image coordinates to the pixel coordinates.
+
+Furthermore, the package provides a set of implemented transformation assemblies that can be used to compose multiple transformations together to create complex transformations by combining simpler ones.
+
+- :doc:`Transformations Assembly <_docs/implemented_assembly>`: The implemented transformation assemblies that can be used to compose multiple transformations together to create complex transformations by combining simpler ones.
+
+.. grid:: 2
 
     .. grid-item-card::
       :img-top: /_static/_icons/objects.png
@@ -90,6 +114,9 @@ Implemented transformations
 
          To the distortion models reference guide
 
+
+.. grid:: 2
+
     .. grid-item-card:: 
       :img-top: /_static/_icons/objects.png
       :text-align: center
@@ -109,6 +136,27 @@ Implemented transformations
 
          To the intrinsic models reference guide
 
+
+    .. grid-item-card::
+      :img-top: /_static/_icons/objects.png
+      :text-align: center
+
+      Implemented Transformations Assembly
+      ^^^
+
+      This section provide the implemented transformation assemblies that can be used to 
+      compose multiple transformations together to create complex transformations by combining simpler ones.
+
+      +++
+
+      .. button-ref:: _docs/implemented_assembly
+            :expand:
+            :color: secondary
+            :click-parent:
+
+            To the transformations assembly reference guide
+
+
 .. toctree::
    :maxdepth: 1
    :hidden:
@@ -116,6 +164,7 @@ Implemented transformations
    ./_docs/implemented_extrinsic.rst
    ./_docs/implemented_distortion.rst
    ./_docs/implemented_intrinsic.rst
+   ./_docs/implemented_assembly.rst
 
 
 Write and read transformations
@@ -177,6 +226,3 @@ The package provides a set of optimisation processes that can be used to estimat
    ./_docs/optimize_input_points.rst
    ./_docs/optimize_rays_intersection.rst
    
-
-
-

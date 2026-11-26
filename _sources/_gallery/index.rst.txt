@@ -4,6 +4,10 @@
 
 
 
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
 
 .. raw:: html
 
@@ -119,11 +123,11 @@
 
     .. container:: sphx-glr-download sphx-glr-download-python
 
-      :download:`Download all examples in Python source code: _gallery_python.zip </_gallery/_gallery_python.zip>`
+      :download:`Download all examples in Python source code: _gallery_python.zip </../../docs/source/_gallery/_gallery_python.zip>`
 
     .. container:: sphx-glr-download sphx-glr-download-jupyter
 
-      :download:`Download all examples in Jupyter notebooks: _gallery_jupyter.zip </_gallery/_gallery_jupyter.zip>`
+      :download:`Download all examples in Jupyter notebooks: _gallery_jupyter.zip </../../docs/source/_gallery/_gallery_jupyter.zip>`
 
 
 .. only:: html

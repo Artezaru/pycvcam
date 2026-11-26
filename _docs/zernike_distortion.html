@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -8,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pycvcam.ZernikeDistortion &#8212; pycvcam 2.1.9 documentation</title>
+    <title>ZernikeDistortion Class &#8212; pycvcam 3.1.0 documentation</title>
   
   
   
@@ -27,52 +26,61 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=d2d258e8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a7898dfc"></script>
+    <script src="../_static/documentation_options.js?v=dd1205ac"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_docs/zernike_distortion';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="pycvcam.ZernikeDistortion.center" href="../_autosummary/pycvcam.ZernikeDistortion.center.html" />
-    <link rel="prev" title="pycvcam.Cv2Distortion._inverse_transform_opencv" href="../_autosummary/pycvcam.Cv2Distortion._inverse_transform_opencv.html" />
+    <link rel="prev" title="pycvcam.Cv2Distortion._compute_tilt_matrix" href="../_autosummary/pycvcam.Cv2Distortion._compute_tilt_matrix.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
+  
+  
+  
   
   <dialog id="pst-search-dialog">
     
@@ -98,9 +106,9 @@
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -120,7 +128,7 @@
   
   
   
-    <p class="title logo__title">pycvcam 2.1.9 documentation</p>
+    <p class="title logo__title">pycvcam 3.1.0 documentation</p>
   
 </a></div>
     
@@ -165,7 +173,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -175,11 +183,18 @@
       
         <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
       
     </div>
     
@@ -188,7 +203,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -197,7 +212,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -211,7 +226,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -259,77 +274,85 @@
         
           <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
         
       </div>
     
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
         <div class="sidebar-primary-item">
+
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="transform.html">pycvcam.core.Transform</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.input_dim.html">pycvcam.core.Transform.input_dim</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.output_dim.html">pycvcam.core.Transform.output_dim</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.parameters.html">pycvcam.core.Transform.parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.n_params.html">pycvcam.core.Transform.n_params</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.parameter_names.html">pycvcam.core.Transform.parameter_names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.constants.html">pycvcam.core.Transform.constants</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.n_constants.html">pycvcam.core.Transform.n_constants</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.constant_names.html">pycvcam.core.Transform.constant_names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.transform.html">pycvcam.core.Transform.transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.inverse_transform.html">pycvcam.core.Transform.inverse_transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.copy.html">pycvcam.core.Transform.copy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.to_dict.html">pycvcam.core.Transform.to_dict</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.from_dict.html">pycvcam.core.Transform.from_dict</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.to_json.html">pycvcam.core.Transform.to_json</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.from_json.html">pycvcam.core.Transform.from_json</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._get_jacobian_shorthands.html">pycvcam.core.Transform._get_jacobian_shorthands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._get_transform_aliases.html">pycvcam.core.Transform._get_transform_aliases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._get_inverse_transform_aliases.html">pycvcam.core.Transform._get_inverse_transform_aliases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.is_set.html">pycvcam.core.Transform.is_set</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._return_transform_result.html">pycvcam.core.Transform._return_transform_result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._return_inverse_transform_result.html">pycvcam.core.Transform._return_inverse_transform_result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._transform.html">pycvcam.core.Transform._transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._inverse_transform.html">pycvcam.core.Transform._inverse_transform</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="transform.html">ABC Transform</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.input_dim.html">pycvcam.Transform.input_dim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.output_dim.html">pycvcam.Transform.output_dim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.parameters.html">pycvcam.Transform.parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.n_params.html">pycvcam.Transform.n_params</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.parameter_names.html">pycvcam.Transform.parameter_names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.constants.html">pycvcam.Transform.constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.n_constants.html">pycvcam.Transform.n_constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.constant_names.html">pycvcam.Transform.constant_names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.__repr__.html">pycvcam.Transform.__repr__</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.transform.html">pycvcam.Transform.transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.inverse_transform.html">pycvcam.Transform.inverse_transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.copy.html">pycvcam.Transform.copy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.to_dict.html">pycvcam.Transform.to_dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.from_dict.html">pycvcam.Transform.from_dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.to_json.html">pycvcam.Transform.to_json</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.from_json.html">pycvcam.Transform.from_json</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="transform_result.html">pycvcam.core.TransformResult</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="transform_composition.html">pycvcam.core.TransformComposition</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.TransformComposition._transform.html">pycvcam.core.TransformComposition._transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.TransformComposition._inverse_transform.html">pycvcam.core.TransformComposition._inverse_transform</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="intrinsic.html">ABC Intrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Intrinsic.scale.html">pycvcam.Intrinsic.scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Intrinsic.unscale.html">pycvcam.Intrinsic.unscale</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="intrinsic.html">pycvcam.core.Intrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Intrinsic.scale.html">pycvcam.core.Intrinsic.scale</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Intrinsic.unscale.html">pycvcam.core.Intrinsic.unscale</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="distortion.html">ABC Distortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Distortion.distort.html">pycvcam.Distortion.distort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Distortion.undistort.html">pycvcam.Distortion.undistort</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="distortion.html">pycvcam.core.Distortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Distortion.distort.html">pycvcam.core.Distortion.distort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Distortion.undistort.html">pycvcam.core.Distortion.undistort</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extrinsic.html">ABC Extrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Extrinsic.project.html">pycvcam.Extrinsic.project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Extrinsic.unproject.html">pycvcam.Extrinsic.unproject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Extrinsic.compute_rays.html">pycvcam.Extrinsic.compute_rays</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="extrinsic.html">pycvcam.core.Extrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic.project.html">pycvcam.core.Extrinsic.project</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic.unproject.html">pycvcam.core.Extrinsic.unproject</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic.compute_rays.html">pycvcam.core.Extrinsic.compute_rays</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic._compute_rays.html">pycvcam.core.Extrinsic._compute_rays</a></li>
 </ul>
-</details></li>
-<li class="toctree-l1"><a class="reference internal" href="rays.html">pycvcam.core.Rays</a></li>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="transform_result.html">Data Class TransformResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rays.html">Data Class Rays</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="implemented_extrinsic.html">Implemented Extrinsic Transformations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="no_extrinsic.html">pycvcam.NoExtrinsic</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_extrinsic.html">pycvcam.Cv2Extrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="no_extrinsic.html">NoExtrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoExtrinsic._transform.html">pycvcam.NoExtrinsic._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoExtrinsic._inverse_transform.html">pycvcam.NoExtrinsic._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_extrinsic.html">Cv2Extrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_frame.html">pycvcam.Cv2Extrinsic.from_frame</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_rt.html">pycvcam.Cv2Extrinsic.from_rt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_tmatrix.html">pycvcam.Cv2Extrinsic.from_tmatrix</a></li>
@@ -342,7 +365,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic._compute_rays.html">pycvcam.Cv2Extrinsic._compute_rays</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="orthographic_extrinsic.html">pycvcam.OrthographicExtrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="orthographic_extrinsic.html">OrthographicExtrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.OrthographicExtrinsic.from_frame.html">pycvcam.OrthographicExtrinsic.from_frame</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.OrthographicExtrinsic.from_rt.html">pycvcam.OrthographicExtrinsic.from_rt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.OrthographicExtrinsic.from_tmatrix.html">pycvcam.OrthographicExtrinsic.from_tmatrix</a></li>
@@ -358,8 +381,12 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="implemented_distortion.html">Implemented Distortion Transformations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="no_distortion.html">pycvcam.NoDistortion</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_distortion.html">pycvcam.Cv2Distortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="no_distortion.html">NoDistortion Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoDistortion._transform.html">pycvcam.NoDistortion._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoDistortion._inverse_transform.html">pycvcam.NoDistortion._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_distortion.html">Cv2Distortion Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.k1.html">pycvcam.Cv2Distortion.k1</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.k2.html">pycvcam.Cv2Distortion.k2</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.k3.html">pycvcam.Cv2Distortion.k3</a></li>
@@ -374,14 +401,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.s4.html">pycvcam.Cv2Distortion.s4</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.tau_x.html">pycvcam.Cv2Distortion.tau_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.tau_y.html">pycvcam.Cv2Distortion.tau_y</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._compute_tilt_matrix.html">pycvcam.Cv2Distortion._compute_tilt_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.set_zero.html">pycvcam.Cv2Distortion.set_zero</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._transform.html">pycvcam.Cv2Distortion._transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._transform_opencv.html">pycvcam.Cv2Distortion._transform_opencv</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._inverse_transform.html">pycvcam.Cv2Distortion._inverse_transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._inverse_transform_opencv.html">pycvcam.Cv2Distortion._inverse_transform_opencv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._compute_tilt_matrix.html">pycvcam.Cv2Distortion._compute_tilt_matrix</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">pycvcam.ZernikeDistortion</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">ZernikeDistortion Class</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center.html">pycvcam.ZernikeDistortion.center</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_x.html">pycvcam.ZernikeDistortion.center_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_y.html">pycvcam.ZernikeDistortion.center_y</a></li>
@@ -393,6 +421,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius.html">pycvcam.ZernikeDistortion.radius</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_x.html">pycvcam.ZernikeDistortion.radius_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_y.html">pycvcam.ZernikeDistortion.radius_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.set_zero.html">pycvcam.ZernikeDistortion.set_zero</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.get_index.html">pycvcam.ZernikeDistortion.get_index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.get_Cx.html">pycvcam.ZernikeDistortion.get_Cx</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.get_Cy.html">pycvcam.ZernikeDistortion.get_Cy</a></li>
@@ -402,42 +431,74 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion._inverse_transform.html">pycvcam.ZernikeDistortion._inverse_transform</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="fisheye_distortion.html">pycvcam.FisheyeDistortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion.get_di.html">pycvcam.FisheyeDistortion.get_di</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion.set_di.html">pycvcam.FisheyeDistortion.set_di</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._cartesian_to_polar.html">pycvcam.FisheyeDistortion._cartesian_to_polar</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._polar_to_cartesian.html">pycvcam.FisheyeDistortion._polar_to_cartesian</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._transform.html">pycvcam.FisheyeDistortion._transform</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._inverse_transform.html">pycvcam.FisheyeDistortion._inverse_transform</a></li>
-</ul>
-</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="implemented_intrinsic.html">Implemented Intrinsic Transformations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="no_intrinsic.html">pycvcam.NoIntrinsic</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_intrinsic.html">pycvcam.Cv2Intrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="no_intrinsic.html">NoIntrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoIntrinsic._transform.html">pycvcam.NoIntrinsic._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoIntrinsic._inverse_transform.html">pycvcam.NoIntrinsic._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_intrinsic.html">Cv2Intrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.from_matrix.html">pycvcam.Cv2Intrinsic.from_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.from_vector.html">pycvcam.Cv2Intrinsic.from_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.focal_length_x.html">pycvcam.Cv2Intrinsic.focal_length_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.focal_length_y.html">pycvcam.Cv2Intrinsic.focal_length_y</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_matrix.html">pycvcam.Cv2Intrinsic.intrinsic_matrix</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_vector.html">pycvcam.Cv2Intrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.principal_point_x.html">pycvcam.Cv2Intrinsic.principal_point_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.principal_point_y.html">pycvcam.Cv2Intrinsic.principal_point_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_matrix.html">pycvcam.Cv2Intrinsic.intrinsic_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_vector.html">pycvcam.Cv2Intrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic._transform.html">pycvcam.Cv2Intrinsic._transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic._inverse_transform.html">pycvcam.Cv2Intrinsic._inverse_transform</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="skew_intrinsic.html">pycvcam.SkewIntrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skew_intrinsic.html">SkewIntrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_matrix.html">pycvcam.SkewIntrinsic.from_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_vector.html">pycvcam.SkewIntrinsic.from_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.focal_length_x.html">pycvcam.SkewIntrinsic.focal_length_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.focal_length_y.html">pycvcam.SkewIntrinsic.focal_length_y</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_matrix.html">pycvcam.SkewIntrinsic.intrinsic_matrix</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_vector.html">pycvcam.SkewIntrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.principal_point_x.html">pycvcam.SkewIntrinsic.principal_point_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.principal_point_y.html">pycvcam.SkewIntrinsic.principal_point_y</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.skew.html">pycvcam.SkewIntrinsic.skew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_matrix.html">pycvcam.SkewIntrinsic.intrinsic_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_vector.html">pycvcam.SkewIntrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._transform.html">pycvcam.SkewIntrinsic._transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._inverse_transform.html">pycvcam.SkewIntrinsic._inverse_transform</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="implemented_assembly.html">Implemented Transformations Assembly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="transform_composition.html">TransformComposition Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.n_transforms.html">pycvcam.TransformComposition.n_transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.get_transform.html">pycvcam.TransformComposition.get_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.get_transforms.html">pycvcam.TransformComposition.get_transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.copy.html">pycvcam.TransformComposition.copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.from_dict.html">pycvcam.TransformComposition.from_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.to_dict.html">pycvcam.TransformComposition.to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.__repr__.html">pycvcam.TransformComposition.__repr__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition._transform.html">pycvcam.TransformComposition._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition._inverse_transform.html">pycvcam.TransformComposition._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="transform_modal.html">TransformModal Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.get_transform.html">pycvcam.TransformModal.get_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.copy.html">pycvcam.TransformModal.copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.from_dict.html">pycvcam.TransformModal.from_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.to_dict.html">pycvcam.TransformModal.to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.__repr__.html">pycvcam.TransformModal.__repr__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal._transform.html">pycvcam.TransformModal._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal._inverse_transform.html">pycvcam.TransformModal._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="transform_masked.html">TransformMasked Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.get_transform.html">pycvcam.TransformMasked.get_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.copy.html">pycvcam.TransformMasked.copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.from_dict.html">pycvcam.TransformMasked.from_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.to_dict.html">pycvcam.TransformMasked.to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.__repr__.html">pycvcam.TransformMasked.__repr__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked._transform.html">pycvcam.TransformMasked._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked._inverse_transform.html">pycvcam.TransformMasked._inverse_transform</a></li>
 </ul>
 </details></li>
 </ul>
@@ -478,6 +539,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.optimize_chains_gn.html">pycvcam.optimize_chains_gn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.optimize_chains_trf.html">pycvcam.optimize_chains_trf</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.optimize_chains_lm.html">pycvcam.optimize_chains_lm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.build_optimize_parameters_RJ_functions.html">pycvcam.build_optimize_parameters_RJ_functions</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="optimize_input_points.html">Optimize input points of transformations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -527,7 +589,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -536,7 +598,7 @@
     
     <li class="breadcrumb-item"><a href="implemented_distortion.html" class="nav-link">Implemented Distortion Transformations</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pycvcam.ZernikeDistortion</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">ZernikeDistortion Class</span></li>
   </ul>
 </nav>
 </div>
@@ -553,36 +615,44 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="pycvcam-zernikedistortion">
-<h1>pycvcam.ZernikeDistortion<a class="headerlink" href="#pycvcam-zernikedistortion" title="Link to this heading">#</a></h1>
+  <section id="zernikedistortion-class">
+<h1>ZernikeDistortion Class<a class="headerlink" href="#zernikedistortion-class" title="Link to this heading">#</a></h1>
 <nav class="contents local" id="table-of-contents">
 <p class="topic-title">Table of Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#zernikedistortion-class" id="id1">ZernikeDistortion Class</a></p></li>
-<li><p><a class="reference internal" href="#accessing-the-parameters-of-zernikedistortion-objects" id="id2">Accessing the parameters of ZernikeDistortion objects</a></p></li>
-<li><p><a class="reference internal" href="#performing-distortion-with-zernikedistortion-objects" id="id3">Performing distortion with ZernikeDistortion objects</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="#accessing-parameters" id="id2">Accessing Parameters</a></p></li>
+<li><p><a class="reference internal" href="#performing-distortion" id="id3">Performing Distortion</a></p></li>
 <li><p><a class="reference internal" href="#examples" id="id4">Examples</a></p></li>
 </ul>
 </nav>
-<section id="zernikedistortion-class">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">ZernikeDistortion Class</a><a class="headerlink" href="#zernikedistortion-class" title="Link to this heading">#</a></h2>
+<section id="overview">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="pycvcam.ZernikeDistortion">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ZernikeDistortion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_zer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pycvcam/distortion_objects/zernike_distortion.html#ZernikeDistortion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pycvcam.ZernikeDistortion" title="Link to this definition">#</a></dt>
-<dd><p>Subclass of the <a class="reference internal" href="distortion.html#pycvcam.core.Distortion" title="pycvcam.core.Distortion"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Distortion</span></code></a> class that represents a Zernike decomposition distortion model.</p>
+<dd><p>Subclass of the <a class="reference internal" href="distortion.html#pycvcam.Distortion" title="pycvcam.Distortion"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.Distortion</span></code></a> class that represents a Zernike
+decomposition distortion model.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This class represents the distortion transformation, which is the middle step of the process from the <code class="docutils literal notranslate"><span class="pre">world_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p>
+<p>This class represents the distortion transformation, which is the middle step of
+the process from the <code class="docutils literal notranslate"><span class="pre">world_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">ZernikeDistortion</span></code> model consists of a Zernike polynomial decomposition of the distortion along the x and y axes. The distortion is represented as a sum of Zernike polynomials, which are orthogonal polynomials defined on the unit disk.</p>
-<p>Lets consider <code class="docutils literal notranslate"><span class="pre">normalized_points</span></code> in the camera normalized coordinate system <span class="math notranslate nohighlight">\(\vec{x}_n = (x_n, y_n)\)</span>, the corresponding <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> in the camera normalized coordinate system are given <span class="math notranslate nohighlight">\(\vec{x}_d\)</span> can be obtained by :</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ZernikeDistortion</span></code> model consists of a Zernike polynomial decomposition of
+the distortion along the x and y axes. The distortion is represented as a sum of
+Zernike polynomials, which are orthogonal polynomials defined on the unit disk.</p>
+<p>Lets consider <code class="docutils literal notranslate"><span class="pre">normalized_points</span></code> in the camera normalized coordinate system
+<span class="math notranslate nohighlight">\(\vec{x}_n = (x_n, y_n)\)</span>, the corresponding <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> in
+the camera normalized coordinate system are given <span class="math notranslate nohighlight">\(\vec{x}_d\)</span> can be obtained by :</p>
 <div class="math notranslate nohighlight">
 \[x_{d} = x_{n} + \sum_{n=0}^{N_{zer}} \sum_{m=-n}^{n} C^{x}_{n,m} Z_{nm}(\rho, \theta)\]</div>
 <div class="math notranslate nohighlight">
 \[y_{d} = y_{n} + \sum_{n=0}^{N_{zer}} \sum_{m=-n}^{n} C^{y}_{n,m} Z_{nm}(\rho, \theta)\]</div>
-<p>where <span class="math notranslate nohighlight">\(Z_{nm}(\rho, \theta)\)</span> are the Zernike polynomials, <span class="math notranslate nohighlight">\(C^{x}_{n,m}\)</span> and <span class="math notranslate nohighlight">\(C^{y}_{n,m}\)</span> are the
-Zernike coefficients for the x and y coordinates, respectively, and <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span> are the
-polar coordinates of the normalized points in the defined unit ellipse with radius <span class="math notranslate nohighlight">\(R_x, R_y\)</span> and center <span class="math notranslate nohighlight">\((x_0, y_0)\)</span>:</p>
+<p>where <span class="math notranslate nohighlight">\(Z_{nm}(\rho, \theta)\)</span> are the Zernike polynomials, <span class="math notranslate nohighlight">\(C^{x}_{n,m}\)</span>
+and <span class="math notranslate nohighlight">\(C^{y}_{n,m}\)</span> are the Zernike coefficients for the x and y coordinates,
+respectively, and <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span> are the polar coordinates of the
+normalized points in the defined unit ellipse with
+radius <span class="math notranslate nohighlight">\(R_x, R_y\)</span> and center <span class="math notranslate nohighlight">\((x_0, y_0)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\rho = \sqrt{\left(\frac{x_{n} - x_{0}}{R_x}\right)^2 + \left(\frac{y_{n} - y_{0}}{R_y}\right)^2}\]</div>
 <div class="math notranslate nohighlight">
@@ -594,10 +664,13 @@ polar coordinates of the normalized points in the defined unit ellipse with radi
 <p>This transformation is caracterized by n_params parameters and 4 constants:</p>
 <ul class="simple">
 <li><p>n_params parameters <span class="math notranslate nohighlight">\(C^{x}_{n,m}\)</span> and <span class="math notranslate nohighlight">\(C^{y}_{n,m}\)</span> for the Zernike coefficients.</p></li>
-<li><p>4 constants <span class="math notranslate nohighlight">\((R_x, R_y, x_0, y_0)\)</span> for the radius and center of the ellipse of definition of the Zernike polynomials.</p></li>
+<li><p>4 constants <span class="math notranslate nohighlight">\((R_x, R_y, x_0, y_0)\)</span> for the radius and center of the ellipse
+of definition of the Zernike polynomials.</p></li>
 </ul>
-<p>Only coefficients for <span class="math notranslate nohighlight">\(n \leq N_{zer}\)</span> and <span class="math notranslate nohighlight">\(m \in [-n, n]\)</span> and <span class="math notranslate nohighlight">\(n-m \equiv 0 \mod 2\)</span> are stored.</p>
-<p>The coefficients are storred in a <code class="docutils literal notranslate"><span class="pre">parameters</span></code> 1D-array with the OSA/ANSI standard indices but with a x/y separation:</p>
+<p>Only coefficients for <span class="math notranslate nohighlight">\(n \leq N_{zer}\)</span> and <span class="math notranslate nohighlight">\(m \in [-n, n]\)</span> and
+<span class="math notranslate nohighlight">\(n-m \equiv 0 \mod 2\)</span> are stored.</p>
+<p>The coefficients are storred in a <code class="docutils literal notranslate"><span class="pre">parameters</span></code> 1D-array with the OSA/ANSI
+standard indices but with a x/y separation:</p>
 <ul class="simple">
 <li><p>C^{x}_{0,0}, parameters[0] for the x coordinate <span class="math notranslate nohighlight">\(n=0, m=0\)</span></p></li>
 <li><p>C^{y}_{0,0}, parameters[1] for the y coordinate <span class="math notranslate nohighlight">\(n=0, m=0\)</span></p></li>
@@ -613,7 +686,6 @@ polar coordinates of the normalized points in the defined unit ellipse with radi
 <li><p>C^{y}_{2,2}, parameters[11] for the y coordinate <span class="math notranslate nohighlight">\(n=2, m=2\)</span></p></li>
 <li><p>…</p></li>
 </ul>
-<p>If the number of input parameters is not equal to the number of parameters required by the model, the other parameters are set to 0.</p>
 <p>The number of parameters is given by the formula:</p>
 <div class="math notranslate nohighlight">
 \[N_{params} = (N_{zer}+1)(N_{zer}+2)\]</div>
@@ -652,37 +724,59 @@ polar coordinates of the normalized points in the defined unit ellipse with radi
 </tbody>
 </table>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>If the ordre of the zernike polynomials <code class="docutils literal notranslate"><span class="pre">n_zer</span></code> is given during instantiation, the given parameters are truncated or extended to the given number of parameters. Same for the number of parameters <code class="docutils literal notranslate"><span class="pre">n_params</span></code>.</p>
-</div>
 <p>To compute the Distortion, the user must define the unit circle in which the normalized points are defined.
 The unit circle is defined by the radius <span class="math notranslate nohighlight">\(R\)</span> and the center <span class="math notranslate nohighlight">\((x_{0}, y_{0})\)</span>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>To update the number of parameters after initialization, set the <code class="docutils literal notranslate"><span class="pre">n_params</span></code> or <code class="docutils literal notranslate"><span class="pre">n_zer</span></code> property.
+The internal parameters array will be set to <code class="docutils literal notranslate"><span class="pre">None</span></code> after changing the number of parameters,
+and must be re-initialized with the new number of parameters before use.</p>
+<p>During instantiation:</p>
+<ul class="simple">
+<li><p>If both <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and (<code class="docutils literal notranslate"><span class="pre">n_params</span></code> or <code class="docutils literal notranslate"><span class="pre">n_zer</span></code>) are provided, the length of
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code> must match <code class="docutils literal notranslate"><span class="pre">n_params</span></code> (see table above).</p></li>
+<li><p>If only <code class="docutils literal notranslate"><span class="pre">n_params</span></code> or <code class="docutils literal notranslate"><span class="pre">n_zer</span></code> is provided, the parameters array will be None and must
+be set before use.</p></li>
+<li><p>If only <code class="docutils literal notranslate"><span class="pre">parameters</span></code> is provided, the number of parameters is
+inferred from the length of the array.</p></li>
+<li><p>If neither is provided, <code class="docutils literal notranslate"><span class="pre">n_params</span></code> defaults to 0
+and the parameters array is None.</p></li>
+</ul>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parameters</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.4)"><em>numpy.ndarray</em></a><em>]</em><em>, </em><em>optional</em>) – The parameters of the distortion transformation. It should be a numpy array of shape (n_params,) containing the distortion coefficients ordered as described above. Default is None, which means no distortion is setted.</p></li>
-<li><p><strong>constants</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.4)"><em>numpy.ndarray</em></a><em>, </em><em>optional</em>) – The constants of the distortion transformation. It should be a numpy array of shape (4,) containing the radius and center of the ellipse of definition of the Zernike polynomials in the order: (R_x, R_y, x_0, y_0). Default is [1.0, 1.0, 0.0, 0.0], which means the unit circle is defined with radius 1 and center (0, 0).</p></li>
-<li><p><strong>n_params</strong> (<em>Optional</em><em>[</em><em>Integral</em><em>]</em><em>, </em><em>optional</em>) – The number of parameters for the distortion model. If not specified, it will be inferred from the shape of the <cite>parameters</cite> array.</p></li>
-<li><p><strong>n_zer</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – The order of the Zernike polynomials. If None, the order is set according to the number of parameters. The default is None.
-Only use <code class="docutils literal notranslate"><span class="pre">n_zer</span></code> or <code class="docutils literal notranslate"><span class="pre">n_params</span></code>, not both.</p></li>
+<li><p><strong>parameters</strong> (<em>Optional</em><em>[</em><em>ArrayLike</em><em>]</em><em>, </em><em>optional</em>) – <p>Distortion parameters of shape <code class="docutils literal notranslate"><span class="pre">(n_params,)</span></code> ordered according to
+the selected OpenCV model.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default), the parameters can be set later.</p>
+</p></li>
+<li><p><strong>constants</strong> (<em>Optional</em><em>[</em><em>ArrayLike</em><em>]</em><em>, </em><em>optional</em>) – Distortion constants of shape <code class="docutils literal notranslate"><span class="pre">(4,)</span></code> containing the radius and center
+of the ellipse of definition of the Zernike polynomials
+in the order: (R_x, R_y, x_0, y_0). If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default),
+the constants are set to (1.0, 1.0, 0.0, 0.0) by default.</p></li>
+<li><p><strong>n_params</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>, </em><em>optional</em>) – Number of parameters of the distortion model. If not specified,
+it is inferred from the length of <code class="docutils literal notranslate"><span class="pre">parameters</span></code>. The given number of parameters
+must match a valid number of parameters for the Zernike distortion model,
+which is in [0, 2, 6, 12, 20, 30, …] and given by the formula
+<span class="math notranslate nohighlight">\(N_{params} = (N_{zer}+1)(N_{zer}+2)\)</span>, where <span class="math notranslate nohighlight">\(N_{zer}\)</span>
+is the order of the Zernike polynomials.</p></li>
+<li><p><strong>n_zer</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>, </em><em>optional</em>) – Order of the Zernike polynomials. If not specified, it is inferred
+from the length of <code class="docutils literal notranslate"><span class="pre">parameters</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 </section>
-<section id="accessing-the-parameters-of-zernikedistortion-objects">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Accessing the parameters of ZernikeDistortion objects</a><a class="headerlink" href="#accessing-the-parameters-of-zernikedistortion-objects" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">constants</span></code> properties can be accessing using <a class="reference internal" href="transform.html#pycvcam.core.Transform" title="pycvcam.core.Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Transform</span></code></a> methods.
-Some additional convenience methods are provided to access commonly used parameters of the Cv2Distortion model:</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
+<section id="accessing-parameters">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Accessing Parameters</a><a class="headerlink" href="#accessing-parameters" title="Link to this heading">#</a></h2>
+<p>The distortion parameters and constants can be accessed via the base class
+<a class="reference internal" href="transform.html#pycvcam.Transform" title="pycvcam.Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.Transform</span></code></a>:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.parameters.html#pycvcam.core.Transform.parameters" title="pycvcam.core.Transform.parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.parameters()</span></code></a></p></li>
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.constants.html#pycvcam.core.Transform.constants" title="pycvcam.core.Transform.constants"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.constants()</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code>: returns a vector of distortion coefficients <cite>[C_x(0,0), C_y(0,0), …]</cite>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">constants</span></code>: returns a unit disk definition vector <cite>[R_x, R_y, x0, y0]</cite>.</p></li>
 </ul>
-</div>
+<p>Convenience properties are provided for direct access:</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center.html#pycvcam.ZernikeDistortion.center" title="pycvcam.ZernikeDistortion.center"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZernikeDistortion.center</span></code></a></p></td>
@@ -695,7 +789,7 @@ Some additional convenience methods are provided to access commonly used paramet
 <td><p>Get or set the y coordinate of the center of the unit circle in which the normalized points are defined.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.n_zer.html#pycvcam.ZernikeDistortion.n_zer" title="pycvcam.ZernikeDistortion.n_zer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZernikeDistortion.n_zer</span></code></a></p></td>
-<td><p>Get or set the order of the Zernike polynomials.</p></td>
+<td><p>[Get/Set] the order of the Zernike polynomials.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.parameters_x.html#pycvcam.ZernikeDistortion.parameters_x" title="pycvcam.ZernikeDistortion.parameters_x"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZernikeDistortion.parameters_x</span></code></a></p></td>
 <td><p>Get  or set the Zernike coefficients for the x coordinate.</p></td>
@@ -717,6 +811,9 @@ Some additional convenience methods are provided to access commonly used paramet
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_y.html#pycvcam.ZernikeDistortion.radius_y" title="pycvcam.ZernikeDistortion.radius_y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZernikeDistortion.radius_y</span></code></a></p></td>
 <td><p>Get or set the radius of the unit circle in the y direction.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.set_zero.html#pycvcam.ZernikeDistortion.set_zero" title="pycvcam.ZernikeDistortion.set_zero"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZernikeDistortion.set_zero</span></code></a>()</p></td>
+<td><p>Set all the distortion parameters to zero.</p></td>
 </tr>
 </tbody>
 </table>
@@ -744,17 +841,19 @@ using the convenience methods based on Zernike polynomials indexing:</p>
 </table>
 </div>
 </section>
-<section id="performing-distortion-with-zernikedistortion-objects">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Performing distortion with ZernikeDistortion objects</a><a class="headerlink" href="#performing-distortion-with-zernikedistortion-objects" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">transform</span></code> and <code class="docutils literal notranslate"><span class="pre">inverse_transform</span></code> methods can be used to perform distortion and undistortion using the Cv2Distortion model (as described in the <a class="reference internal" href="transform.html#pycvcam.core.Transform" title="pycvcam.core.Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Transform</span></code></a> documentation).</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
+<section id="performing-distortion">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Performing Distortion</a><a class="headerlink" href="#performing-distortion" title="Link to this heading">#</a></h2>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">transform</span></code> and <code class="docutils literal notranslate"><span class="pre">inverse_transform</span></code> methods from
+<a class="reference internal" href="transform.html#pycvcam.Transform" title="pycvcam.Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.Transform</span></code></a> to perform distortion and undistortion:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.transform.html#pycvcam.core.Transform.transform" title="pycvcam.core.Transform.transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.transform()</span></code></a></p></li>
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.inverse_transform.html#pycvcam.core.Transform.inverse_transform" title="pycvcam.core.Transform.inverse_transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.inverse_transform()</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transform</span></code>: maps <code class="docutils literal notranslate"><span class="pre">normalized_points</span></code> → <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inverse_transform</span></code>: maps <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> → <code class="docutils literal notranslate"><span class="pre">normalized_points</span></code>.</p></li>
 </ul>
-</div>
-<p>The implementation of theses transformations and more details on the options available can be found in the following methods:</p>
+<p>Jacobian computation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dx=True</span></code>: compute ∂distorted_points / ∂normalized_points</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dp=True</span></code>: compute ∂distorted_points / ∂distortion_parameters</p></li>
+</ul>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion._transform.html#pycvcam.ZernikeDistortion._transform" title="pycvcam.ZernikeDistortion._transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZernikeDistortion._transform</span></code></a>(...[, dx, dp])</p></td>
@@ -817,7 +916,7 @@ using the convenience methods based on Zernike polynomials indexing:</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pycvcam</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZernikeDistortion</span>
 
 <span class="c1"># Load the image</span>
-<span class="n">image</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">&#39;image.jpg&#39;</span><span class="p">)</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'image.jpg'</span><span class="p">)</span>
 <span class="n">image_height</span><span class="p">,</span> <span class="n">image_width</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
 
 <span class="c1"># Compute the center and radius of the unit disk in the image plane</span>
@@ -853,12 +952,12 @@ using the convenience methods based on Zernike polynomials indexing:</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../_autosummary/pycvcam.Cv2Distortion._inverse_transform_opencv.html"
+       href="../_autosummary/pycvcam.Cv2Distortion._compute_tilt_matrix.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pycvcam.Cv2Distortion._inverse_transform_opencv</p>
+        <p class="prev-next-title">pycvcam.Cv2Distortion._compute_tilt_matrix</p>
       </div>
     </a>
     <a class="right-next"
@@ -877,7 +976,7 @@ using the convenience methods based on Zernike polynomials indexing:</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -887,28 +986,28 @@ using the convenience methods based on Zernike polynomials indexing:</p>
     class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zernikedistortion-class">ZernikeDistortion Class</a><ul class="nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pycvcam.ZernikeDistortion"><code class="docutils literal notranslate"><span class="pre">ZernikeDistortion</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-the-parameters-of-zernikedistortion-objects">Accessing the parameters of ZernikeDistortion objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-parameters">Accessing Parameters</a><ul class="nav section-nav flex-column">
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performing-distortion-with-zernikedistortion-objects">Performing distortion with ZernikeDistortion objects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performing-distortion">Performing Distortion</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="../_sources/_docs/zernike_distortion.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div></div>
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/_docs/zernike_distortion.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
 
 </div></div>
               
@@ -923,8 +1022,8 @@ using the convenience methods based on Zernike polynomials indexing:</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -945,7 +1044,6 @@ using the convenience methods based on Zernike polynomials indexing:</p>
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
   </p>
 </div>
       
@@ -958,7 +1056,7 @@ using the convenience methods based on Zernike polynomials indexing:</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

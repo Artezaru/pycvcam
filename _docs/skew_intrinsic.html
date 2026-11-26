@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -8,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pycvcam.SkewIntrinsic &#8212; pycvcam 2.1.9 documentation</title>
+    <title>SkewIntrinsic Class &#8212; pycvcam 3.1.0 documentation</title>
   
   
   
@@ -27,52 +26,61 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=d2d258e8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a7898dfc"></script>
+    <script src="../_static/documentation_options.js?v=dd1205ac"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_docs/skew_intrinsic';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="pycvcam.SkewIntrinsic.from_matrix" href="../_autosummary/pycvcam.SkewIntrinsic.from_matrix.html" />
     <link rel="prev" title="pycvcam.Cv2Intrinsic._inverse_transform" href="../_autosummary/pycvcam.Cv2Intrinsic._inverse_transform.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
+  
+  
+  
   
   <dialog id="pst-search-dialog">
     
@@ -98,9 +106,9 @@
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -120,7 +128,7 @@
   
   
   
-    <p class="title logo__title">pycvcam 2.1.9 documentation</p>
+    <p class="title logo__title">pycvcam 3.1.0 documentation</p>
   
 </a></div>
     
@@ -165,7 +173,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -175,11 +183,18 @@
       
         <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
       
     </div>
     
@@ -188,7 +203,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -197,7 +212,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -211,7 +226,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -259,77 +274,85 @@
         
           <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
         
       </div>
     
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
         <div class="sidebar-primary-item">
+
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="transform.html">pycvcam.core.Transform</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.input_dim.html">pycvcam.core.Transform.input_dim</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.output_dim.html">pycvcam.core.Transform.output_dim</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.parameters.html">pycvcam.core.Transform.parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.n_params.html">pycvcam.core.Transform.n_params</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.parameter_names.html">pycvcam.core.Transform.parameter_names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.constants.html">pycvcam.core.Transform.constants</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.n_constants.html">pycvcam.core.Transform.n_constants</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.constant_names.html">pycvcam.core.Transform.constant_names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.transform.html">pycvcam.core.Transform.transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.inverse_transform.html">pycvcam.core.Transform.inverse_transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.copy.html">pycvcam.core.Transform.copy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.to_dict.html">pycvcam.core.Transform.to_dict</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.from_dict.html">pycvcam.core.Transform.from_dict</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.to_json.html">pycvcam.core.Transform.to_json</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.from_json.html">pycvcam.core.Transform.from_json</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._get_jacobian_shorthands.html">pycvcam.core.Transform._get_jacobian_shorthands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._get_transform_aliases.html">pycvcam.core.Transform._get_transform_aliases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._get_inverse_transform_aliases.html">pycvcam.core.Transform._get_inverse_transform_aliases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.is_set.html">pycvcam.core.Transform.is_set</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._return_transform_result.html">pycvcam.core.Transform._return_transform_result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._return_inverse_transform_result.html">pycvcam.core.Transform._return_inverse_transform_result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._transform.html">pycvcam.core.Transform._transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Transform._inverse_transform.html">pycvcam.core.Transform._inverse_transform</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="transform.html">ABC Transform</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.input_dim.html">pycvcam.Transform.input_dim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.output_dim.html">pycvcam.Transform.output_dim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.parameters.html">pycvcam.Transform.parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.n_params.html">pycvcam.Transform.n_params</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.parameter_names.html">pycvcam.Transform.parameter_names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.constants.html">pycvcam.Transform.constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.n_constants.html">pycvcam.Transform.n_constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.constant_names.html">pycvcam.Transform.constant_names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.__repr__.html">pycvcam.Transform.__repr__</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.transform.html">pycvcam.Transform.transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.inverse_transform.html">pycvcam.Transform.inverse_transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.copy.html">pycvcam.Transform.copy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.to_dict.html">pycvcam.Transform.to_dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.from_dict.html">pycvcam.Transform.from_dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.to_json.html">pycvcam.Transform.to_json</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Transform.from_json.html">pycvcam.Transform.from_json</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="transform_result.html">pycvcam.core.TransformResult</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="transform_composition.html">pycvcam.core.TransformComposition</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.TransformComposition._transform.html">pycvcam.core.TransformComposition._transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.TransformComposition._inverse_transform.html">pycvcam.core.TransformComposition._inverse_transform</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="intrinsic.html">ABC Intrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Intrinsic.scale.html">pycvcam.Intrinsic.scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Intrinsic.unscale.html">pycvcam.Intrinsic.unscale</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="intrinsic.html">pycvcam.core.Intrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Intrinsic.scale.html">pycvcam.core.Intrinsic.scale</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Intrinsic.unscale.html">pycvcam.core.Intrinsic.unscale</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="distortion.html">ABC Distortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Distortion.distort.html">pycvcam.Distortion.distort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Distortion.undistort.html">pycvcam.Distortion.undistort</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="distortion.html">pycvcam.core.Distortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Distortion.distort.html">pycvcam.core.Distortion.distort</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Distortion.undistort.html">pycvcam.core.Distortion.undistort</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extrinsic.html">ABC Extrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Extrinsic.project.html">pycvcam.Extrinsic.project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Extrinsic.unproject.html">pycvcam.Extrinsic.unproject</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.Extrinsic.compute_rays.html">pycvcam.Extrinsic.compute_rays</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="extrinsic.html">pycvcam.core.Extrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic.project.html">pycvcam.core.Extrinsic.project</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic.unproject.html">pycvcam.core.Extrinsic.unproject</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic.compute_rays.html">pycvcam.core.Extrinsic.compute_rays</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.core.Extrinsic._compute_rays.html">pycvcam.core.Extrinsic._compute_rays</a></li>
 </ul>
-</details></li>
-<li class="toctree-l1"><a class="reference internal" href="rays.html">pycvcam.core.Rays</a></li>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="transform_result.html">Data Class TransformResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rays.html">Data Class Rays</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="implemented_extrinsic.html">Implemented Extrinsic Transformations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="no_extrinsic.html">pycvcam.NoExtrinsic</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_extrinsic.html">pycvcam.Cv2Extrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="no_extrinsic.html">NoExtrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoExtrinsic._transform.html">pycvcam.NoExtrinsic._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoExtrinsic._inverse_transform.html">pycvcam.NoExtrinsic._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_extrinsic.html">Cv2Extrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_frame.html">pycvcam.Cv2Extrinsic.from_frame</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_rt.html">pycvcam.Cv2Extrinsic.from_rt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_tmatrix.html">pycvcam.Cv2Extrinsic.from_tmatrix</a></li>
@@ -342,7 +365,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic._compute_rays.html">pycvcam.Cv2Extrinsic._compute_rays</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="orthographic_extrinsic.html">pycvcam.OrthographicExtrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="orthographic_extrinsic.html">OrthographicExtrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.OrthographicExtrinsic.from_frame.html">pycvcam.OrthographicExtrinsic.from_frame</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.OrthographicExtrinsic.from_rt.html">pycvcam.OrthographicExtrinsic.from_rt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.OrthographicExtrinsic.from_tmatrix.html">pycvcam.OrthographicExtrinsic.from_tmatrix</a></li>
@@ -358,8 +381,12 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="implemented_distortion.html">Implemented Distortion Transformations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="no_distortion.html">pycvcam.NoDistortion</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_distortion.html">pycvcam.Cv2Distortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="no_distortion.html">NoDistortion Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoDistortion._transform.html">pycvcam.NoDistortion._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoDistortion._inverse_transform.html">pycvcam.NoDistortion._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_distortion.html">Cv2Distortion Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.k1.html">pycvcam.Cv2Distortion.k1</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.k2.html">pycvcam.Cv2Distortion.k2</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.k3.html">pycvcam.Cv2Distortion.k3</a></li>
@@ -374,14 +401,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.s4.html">pycvcam.Cv2Distortion.s4</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.tau_x.html">pycvcam.Cv2Distortion.tau_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.tau_y.html">pycvcam.Cv2Distortion.tau_y</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._compute_tilt_matrix.html">pycvcam.Cv2Distortion._compute_tilt_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion.set_zero.html">pycvcam.Cv2Distortion.set_zero</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._transform.html">pycvcam.Cv2Distortion._transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._transform_opencv.html">pycvcam.Cv2Distortion._transform_opencv</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._inverse_transform.html">pycvcam.Cv2Distortion._inverse_transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._inverse_transform_opencv.html">pycvcam.Cv2Distortion._inverse_transform_opencv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Distortion._compute_tilt_matrix.html">pycvcam.Cv2Distortion._compute_tilt_matrix</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="zernike_distortion.html">pycvcam.ZernikeDistortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="zernike_distortion.html">ZernikeDistortion Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center.html">pycvcam.ZernikeDistortion.center</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_x.html">pycvcam.ZernikeDistortion.center_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_y.html">pycvcam.ZernikeDistortion.center_y</a></li>
@@ -393,6 +421,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius.html">pycvcam.ZernikeDistortion.radius</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_x.html">pycvcam.ZernikeDistortion.radius_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_y.html">pycvcam.ZernikeDistortion.radius_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.set_zero.html">pycvcam.ZernikeDistortion.set_zero</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.get_index.html">pycvcam.ZernikeDistortion.get_index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.get_Cx.html">pycvcam.ZernikeDistortion.get_Cx</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.get_Cy.html">pycvcam.ZernikeDistortion.get_Cy</a></li>
@@ -402,42 +431,74 @@
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.ZernikeDistortion._inverse_transform.html">pycvcam.ZernikeDistortion._inverse_transform</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="fisheye_distortion.html">pycvcam.FisheyeDistortion</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion.get_di.html">pycvcam.FisheyeDistortion.get_di</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion.set_di.html">pycvcam.FisheyeDistortion.set_di</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._cartesian_to_polar.html">pycvcam.FisheyeDistortion._cartesian_to_polar</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._polar_to_cartesian.html">pycvcam.FisheyeDistortion._polar_to_cartesian</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._transform.html">pycvcam.FisheyeDistortion._transform</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.FisheyeDistortion._inverse_transform.html">pycvcam.FisheyeDistortion._inverse_transform</a></li>
-</ul>
-</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="implemented_intrinsic.html">Implemented Intrinsic Transformations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="no_intrinsic.html">pycvcam.NoIntrinsic</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_intrinsic.html">pycvcam.Cv2Intrinsic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="no_intrinsic.html">NoIntrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoIntrinsic._transform.html">pycvcam.NoIntrinsic._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.NoIntrinsic._inverse_transform.html">pycvcam.NoIntrinsic._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="cv2_intrinsic.html">Cv2Intrinsic Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.from_matrix.html">pycvcam.Cv2Intrinsic.from_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.from_vector.html">pycvcam.Cv2Intrinsic.from_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.focal_length_x.html">pycvcam.Cv2Intrinsic.focal_length_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.focal_length_y.html">pycvcam.Cv2Intrinsic.focal_length_y</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_matrix.html">pycvcam.Cv2Intrinsic.intrinsic_matrix</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_vector.html">pycvcam.Cv2Intrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.principal_point_x.html">pycvcam.Cv2Intrinsic.principal_point_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.principal_point_y.html">pycvcam.Cv2Intrinsic.principal_point_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_matrix.html">pycvcam.Cv2Intrinsic.intrinsic_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.intrinsic_vector.html">pycvcam.Cv2Intrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic._transform.html">pycvcam.Cv2Intrinsic._transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic._inverse_transform.html">pycvcam.Cv2Intrinsic._inverse_transform</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">pycvcam.SkewIntrinsic</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">SkewIntrinsic Class</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_matrix.html">pycvcam.SkewIntrinsic.from_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_vector.html">pycvcam.SkewIntrinsic.from_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.focal_length_x.html">pycvcam.SkewIntrinsic.focal_length_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.focal_length_y.html">pycvcam.SkewIntrinsic.focal_length_y</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_matrix.html">pycvcam.SkewIntrinsic.intrinsic_matrix</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_vector.html">pycvcam.SkewIntrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.principal_point_x.html">pycvcam.SkewIntrinsic.principal_point_x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.principal_point_y.html">pycvcam.SkewIntrinsic.principal_point_y</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.skew.html">pycvcam.SkewIntrinsic.skew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_matrix.html">pycvcam.SkewIntrinsic.intrinsic_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_vector.html">pycvcam.SkewIntrinsic.intrinsic_vector</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._transform.html">pycvcam.SkewIntrinsic._transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._inverse_transform.html">pycvcam.SkewIntrinsic._inverse_transform</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="implemented_assembly.html">Implemented Transformations Assembly</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="transform_composition.html">TransformComposition Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.n_transforms.html">pycvcam.TransformComposition.n_transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.get_transform.html">pycvcam.TransformComposition.get_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.get_transforms.html">pycvcam.TransformComposition.get_transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.copy.html">pycvcam.TransformComposition.copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.from_dict.html">pycvcam.TransformComposition.from_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.to_dict.html">pycvcam.TransformComposition.to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition.__repr__.html">pycvcam.TransformComposition.__repr__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition._transform.html">pycvcam.TransformComposition._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformComposition._inverse_transform.html">pycvcam.TransformComposition._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="transform_modal.html">TransformModal Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.get_transform.html">pycvcam.TransformModal.get_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.copy.html">pycvcam.TransformModal.copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.from_dict.html">pycvcam.TransformModal.from_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.to_dict.html">pycvcam.TransformModal.to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal.__repr__.html">pycvcam.TransformModal.__repr__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal._transform.html">pycvcam.TransformModal._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformModal._inverse_transform.html">pycvcam.TransformModal._inverse_transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="transform_masked.html">TransformMasked Class</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.get_transform.html">pycvcam.TransformMasked.get_transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.copy.html">pycvcam.TransformMasked.copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.from_dict.html">pycvcam.TransformMasked.from_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.to_dict.html">pycvcam.TransformMasked.to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked.__repr__.html">pycvcam.TransformMasked.__repr__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked._transform.html">pycvcam.TransformMasked._transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../_autosummary/pycvcam.TransformMasked._inverse_transform.html">pycvcam.TransformMasked._inverse_transform</a></li>
 </ul>
 </details></li>
 </ul>
@@ -478,6 +539,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.optimize_chains_gn.html">pycvcam.optimize_chains_gn</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.optimize_chains_trf.html">pycvcam.optimize_chains_trf</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.optimize_chains_lm.html">pycvcam.optimize_chains_lm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../_autosummary/pycvcam.build_optimize_parameters_RJ_functions.html">pycvcam.build_optimize_parameters_RJ_functions</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="optimize_input_points.html">Optimize input points of transformations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -527,7 +589,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -536,7 +598,7 @@
     
     <li class="breadcrumb-item"><a href="implemented_intrinsic.html" class="nav-link">Implemented Intrinsic Transformations</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pycvcam.SkewIntrinsic</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">SkewIntrinsic Class</span></li>
   </ul>
 </nav>
 </div>
@@ -553,148 +615,173 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="pycvcam-skewintrinsic">
-<h1>pycvcam.SkewIntrinsic<a class="headerlink" href="#pycvcam-skewintrinsic" title="Link to this heading">#</a></h1>
+  <section id="skewintrinsic-class">
+<h1>SkewIntrinsic Class<a class="headerlink" href="#skewintrinsic-class" title="Link to this heading">#</a></h1>
 <nav class="contents local" id="table-of-contents">
 <p class="topic-title">Table of Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#skewintrinsic-class" id="id1">SkewIntrinsic Class</a></p></li>
-<li><p><a class="reference internal" href="#instantiate-a-skewintrinsic-object" id="id2">Instantiate a SkewIntrinsic object</a></p></li>
-<li><p><a class="reference internal" href="#accessing-the-parameters-of-skewintrinsic-objects" id="id3">Accessing the parameters of SkewIntrinsic objects</a></p></li>
-<li><p><a class="reference internal" href="#performing-projections-with-skewintrinsic-objects" id="id4">Performing projections with SkewIntrinsic objects</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="#instantiation" id="id2">Instantiation</a></p></li>
+<li><p><a class="reference internal" href="#accessing-parameters" id="id3">Accessing Parameters</a></p></li>
+<li><p><a class="reference internal" href="#performing-projections" id="id4">Performing Projections</a></p></li>
 <li><p><a class="reference internal" href="#examples" id="id5">Examples</a></p></li>
 </ul>
 </nav>
-<section id="skewintrinsic-class">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">SkewIntrinsic Class</a><a class="headerlink" href="#skewintrinsic-class" title="Link to this heading">#</a></h2>
+<section id="overview">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="pycvcam.SkewIntrinsic">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SkewIntrinsic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pycvcam/intrinsic_objects/skew_intrinsic.html#SkewIntrinsic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pycvcam.SkewIntrinsic" title="Link to this definition">#</a></dt>
-<dd><p>Subclass of the <a class="reference internal" href="intrinsic.html#pycvcam.core.Intrinsic" title="pycvcam.core.Intrinsic"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Intrinsic</span></code></a> class that represents the OpenCV intrinsic model with an additional skew parameter.</p>
+<dd><p>Subclass of the <code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Intrinsic</span></code> class that represents the OpenCV
+intrinsic model with skew parameter.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This class represents the intrinsic transformation, which is the last step of the process from the <code class="docutils literal notranslate"><span class="pre">world_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p>
+<p>This class represents the intrinsic transformation, which is the last step of the
+process from the <code class="docutils literal notranslate"><span class="pre">world_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">SkewIntrinsic</span></code> model used an intrinsic matrix to transform the <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p>
-<p>The equation used for the intrinsic transformation is:</p>
+<p>Let <span class="math notranslate nohighlight">\(\vec{x}_d = (x_d, y_d)\)</span> be a point in distorted normalized
+camera coordinates. The corresponding image point
+<span class="math notranslate nohighlight">\(\vec{x}_i = (x_i, y_i)\)</span> is obtained using the intrinsic matrix
+<span class="math notranslate nohighlight">\(K\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{align*}
-\vec{x}_i &amp;= K \cdot \vec{x}_d \\
-\end{align*}\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\vec{x}_d\)</span> is the distorted points, <span class="math notranslate nohighlight">\(\vec{x}_i\)</span> is the image points, and <span class="math notranslate nohighlight">\(K\)</span> is the intrinsic matrix defined as:</p>
+\[\vec{x}_i = K \vec{x}_d\]</div>
+<p>where the intrinsic matrix is defined as</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}K = \begin{bmatrix}
+\[\begin{split}K =
+\begin{bmatrix}
 f_x &amp; s &amp; c_x \\
 0 &amp; f_y &amp; c_y \\
 0 &amp; 0 &amp; 1
 \end{bmatrix}\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(f_x\)</span> and <span class="math notranslate nohighlight">\(f_y\)</span> are the focal lengths in pixels in x and y direction, <span class="math notranslate nohighlight">\(c_x\)</span> and <span class="math notranslate nohighlight">\(c_y\)</span> are the principal point coordinates in pixels in x and y direction, and <span class="math notranslate nohighlight">\(s\)</span> is the skew parameter.</p>
+<p>with</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f_x, f_y\)</span> the focal lengths expressed in pixels,</p></li>
+<li><p><span class="math notranslate nohighlight">\(c_x, c_y\)</span> the principal point coordinates in pixels,</p></li>
+<li><p><span class="math notranslate nohighlight">\(s\)</span> the skew parameter.</p></li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If no distortion is applied, the <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> are equal to the <code class="docutils literal notranslate"><span class="pre">normalized_points</span></code>.</p>
+<p>If no distortion model is used, the distorted coordinates
+<span class="math notranslate nohighlight">\(\vec{x}_d\)</span> are identical to the normalized coordinates
+<span class="math notranslate nohighlight">\(\vec{x}_n\)</span>.</p>
 </div>
-<p>This transformation is caracterized by 5 parameters and 0 constants:</p>
+<p>The transformation is parameterized by <strong>5 parameters</strong> and <strong>0 constants</strong>:</p>
 <ul class="simple">
-<li><p>2 parameters as focal length <span class="math notranslate nohighlight">\(\vec{f} = (f_x, f_y)\)</span>.</p></li>
-<li><p>2 parameters as principal point <span class="math notranslate nohighlight">\(\vec{c} = (c_x, c_y)\)</span>.</p></li>
-<li><p>1 parameter as skew <span class="math notranslate nohighlight">\(s\)</span>.</p></li>
+<li><p>focal length parameters <span class="math notranslate nohighlight">\((f_x, f_y)\)</span></p></li>
+<li><p>principal point parameters <span class="math notranslate nohighlight">\((c_x, c_y)\)</span></p></li>
+<li><p>skew parameter <span class="math notranslate nohighlight">\(s\)</span></p></li>
 </ul>
-<p>Two short-hand notations are provided to access the jacobian with respect to the focal length and principal point in the results class:</p>
+<p>Two shorthand views of the Jacobian matrix are available in the result
+object:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">jacobian_df</span></code>: The Jacobian of the image points with respect to the focal length parameters. It has shape (…, 2, 2), where the last dimension represents (df_x, df_y).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">jacobian_dc</span></code>: The Jacobian of the image points with respect to the principal point parameters. It has shape (…, 2, 2), where the last dimension represents (dc_x, dc_y).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">jacobian_ds</span></code>: The Jacobian of the image points with respect to the skew parameter. It has shape (…, 2, 1), where the last dimension represents (ds).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jacobian_df</span></code> :
+Jacobian of the image points with respect to the focal lengths.
+Shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">2,</span> <span class="pre">2)</span></code> corresponding to <span class="math notranslate nohighlight">\((f_x, f_y)\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jacobian_dc</span></code> :
+Jacobian of the image points with respect to the principal point.
+Shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">2,</span> <span class="pre">2)</span></code> corresponding to <span class="math notranslate nohighlight">\((c_x, c_y)\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jacobian_ds</span></code> :
+Jacobian of the image points with respect to the skew parameter.
+Shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">2,</span> <span class="pre">1)</span></code> corresponding to <span class="math notranslate nohighlight">\(s\)</span>.</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">SkewIntrinsic</span></code> class can be instantiated with 2 different ways:</p>
+<p>The class can be instantiated in two ways:</p>
 <ul class="simple">
-<li><p>Setting directly the parameters as a numpy array of shape (5,) (__init__ method) containing the focal length, principal point, and skew concatenated.</p></li>
-<li><p>Using the classmethod <code class="docutils literal notranslate"><span class="pre">from_matrix</span></code> to set the intrinsic matrix.</p></li>
+<li><p>providing the parameters directly as a numpy array of shape <code class="docutils literal notranslate"><span class="pre">(5,)</span></code>
+containing <code class="docutils literal notranslate"><span class="pre">(f_x,</span> <span class="pre">f_y,</span> <span class="pre">c_x,</span> <span class="pre">c_y,</span> <span class="pre">s)</span></code>,</p></li>
+<li><p>using the <a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_matrix.html#pycvcam.SkewIntrinsic.from_matrix" title="pycvcam.SkewIntrinsic.from_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_matrix()</span></code></a> class method to initialize the
+transformation from an intrinsic matrix.</p></li>
 </ul>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parameters</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.4)"><em>numpy.ndarray</em></a><em>]</em>) – The parameters of the intrinsic transformation. It should be a numpy array of shape (5,) containing the focal length, principal point, and skew concatenated.</p></li>
-<li><p><strong>constants</strong> (<em>Optional</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.4)"><em>numpy.ndarray</em></a><em>]</em>)</p></li>
+<li><p><strong>parameters</strong> (<em>Optional</em><em>[</em><em>ArrayLike</em><em>]</em>) – Intrinsic parameters of shape <code class="docutils literal notranslate"><span class="pre">(5,)</span></code> ordered as
+<code class="docutils literal notranslate"><span class="pre">(f_x,</span> <span class="pre">f_y,</span> <span class="pre">c_x,</span> <span class="pre">c_y,</span> <span class="pre">s)</span></code>.</p></li>
+<li><p><strong>constants</strong> (<em>Optional</em><em>[</em><em>None</em><em>]</em>)</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 
 </section>
-<section id="instantiate-a-skewintrinsic-object">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Instantiate a SkewIntrinsic object</a><a class="headerlink" href="#instantiate-a-skewintrinsic-object" title="Link to this heading">#</a></h2>
-<p>The <a class="reference internal" href="#pycvcam.SkewIntrinsic" title="pycvcam.SkewIntrinsic"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.SkewIntrinsic</span></code></a> class can be instantiated using :</p>
+<section id="instantiation">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Instantiation</a><a class="headerlink" href="#instantiation" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="#pycvcam.SkewIntrinsic" title="pycvcam.SkewIntrinsic"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.SkewIntrinsic</span></code></a> class can be instantiated in two ways:</p>
 <ul class="simple">
-<li><p>a <span class="math notranslate nohighlight">\(3 \times 3\)</span> intrinsic matrix.</p></li>
+<li><p><strong>From a 3×3 intrinsic matrix</strong> using the classmethod <code class="xref py py-meth docutils literal notranslate"><span class="pre">from_matrix()</span></code>.</p></li>
+<li><p><strong>From a parameter vector</strong> using the classmethod <code class="xref py py-meth docutils literal notranslate"><span class="pre">from_vector()</span></code>.</p></li>
 </ul>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_matrix.html#pycvcam.SkewIntrinsic.from_matrix" title="pycvcam.SkewIntrinsic.from_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.from_matrix</span></code></a>(intrinsic_matrix)</p></td>
 <td><p>Class method to create a SkewIntrinsic object from an intrinsic matrix.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.from_vector.html#pycvcam.SkewIntrinsic.from_vector" title="pycvcam.SkewIntrinsic.from_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.from_vector</span></code></a>(intrinsic_vector)</p></td>
+<td><p>Class method to create a SkewIntrinsic object from an intrinsic vector.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="accessing-the-parameters-of-skewintrinsic-objects">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Accessing the parameters of SkewIntrinsic objects</a><a class="headerlink" href="#accessing-the-parameters-of-skewintrinsic-objects" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">constants</span></code> properties can be accessing using <a class="reference internal" href="transform.html#pycvcam.core.Transform" title="pycvcam.core.Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Transform</span></code></a> methods.
-Some additional convenience methods are provided to access commonly used parameters of the SkewIntrinsic model:</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
+<section id="accessing-parameters">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Accessing Parameters</a><a class="headerlink" href="#accessing-parameters" title="Link to this heading">#</a></h2>
+<p>The intrinsic parameters and constants can be accessed via the base class
+<code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Transform</span></code>:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.parameters.html#pycvcam.core.Transform.parameters" title="pycvcam.core.Transform.parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.parameters()</span></code></a></p></li>
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.constants.html#pycvcam.core.Transform.constants" title="pycvcam.core.Transform.constants"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.constants()</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code>: returns a vector of intrinsic parameters <cite>[f_x, f_y, c_x, c_y, s]</cite>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">constants</span></code>: returns any constants (none for SkewIntrinsic).</p></li>
 </ul>
-</div>
+<p>Convenience properties are provided for direct access:</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.focal_length_x.html#pycvcam.SkewIntrinsic.focal_length_x" title="pycvcam.SkewIntrinsic.focal_length_x"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.focal_length_x</span></code></a></p></td>
-<td><p>Get or set the focal length <code class="docutils literal notranslate"><span class="pre">fx</span></code> of the intrinsic transformation.</p></td>
+<td><p>[Get/Set] the focal length <code class="docutils literal notranslate"><span class="pre">fx</span></code> of the intrinsic transformation.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.focal_length_y.html#pycvcam.SkewIntrinsic.focal_length_y" title="pycvcam.SkewIntrinsic.focal_length_y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.focal_length_y</span></code></a></p></td>
-<td><p>Get or set the focal length <code class="docutils literal notranslate"><span class="pre">fy</span></code> of the intrinsic transformation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_matrix.html#pycvcam.SkewIntrinsic.intrinsic_matrix" title="pycvcam.SkewIntrinsic.intrinsic_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.intrinsic_matrix</span></code></a></p></td>
-<td><p>Get or set the intrinsic matrix of the intrinsic transformation.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_vector.html#pycvcam.SkewIntrinsic.intrinsic_vector" title="pycvcam.SkewIntrinsic.intrinsic_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.intrinsic_vector</span></code></a></p></td>
-<td><p>Get or set the intrinsic vector of the intrinsic transformation.</p></td>
+<td><p>[Get/Set] the focal length <code class="docutils literal notranslate"><span class="pre">fy</span></code> of the intrinsic transformation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.principal_point_x.html#pycvcam.SkewIntrinsic.principal_point_x" title="pycvcam.SkewIntrinsic.principal_point_x"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.principal_point_x</span></code></a></p></td>
-<td><p>Get or set the principal point <code class="docutils literal notranslate"><span class="pre">cx</span></code> of the intrinsic transformation.</p></td>
+<td><p>[Get/Set] the principal point <code class="docutils literal notranslate"><span class="pre">cx</span></code> of the intrinsic transformation.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.principal_point_y.html#pycvcam.SkewIntrinsic.principal_point_y" title="pycvcam.SkewIntrinsic.principal_point_y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.principal_point_y</span></code></a></p></td>
-<td><p>Get or set the principal point <code class="docutils literal notranslate"><span class="pre">cy</span></code> of the intrinsic transformation.</p></td>
+<td><p>[Get/Set] the principal point <code class="docutils literal notranslate"><span class="pre">cy</span></code> of the intrinsic transformation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.skew.html#pycvcam.SkewIntrinsic.skew" title="pycvcam.SkewIntrinsic.skew"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.skew</span></code></a></p></td>
-<td><p>Get or set the skew parameter <code class="docutils literal notranslate"><span class="pre">s</span></code> of the intrinsic transformation.</p></td>
+<td><p>[Get/Set] the skew parameter <code class="docutils literal notranslate"><span class="pre">s</span></code> of the intrinsic transformation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_matrix.html#pycvcam.SkewIntrinsic.intrinsic_matrix" title="pycvcam.SkewIntrinsic.intrinsic_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.intrinsic_matrix</span></code></a></p></td>
+<td><p>Get or set the intrinsic matrix of the intrinsic transformation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic.intrinsic_vector.html#pycvcam.SkewIntrinsic.intrinsic_vector" title="pycvcam.SkewIntrinsic.intrinsic_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic.intrinsic_vector</span></code></a></p></td>
+<td><p>Get or set the intrinsic vector of the intrinsic transformation.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="performing-projections-with-skewintrinsic-objects">
-<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Performing projections with SkewIntrinsic objects</a><a class="headerlink" href="#performing-projections-with-skewintrinsic-objects" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">transform</span></code> and <code class="docutils literal notranslate"><span class="pre">inverse_transform</span></code> methods can be used to perform intrinsic transformations using the SkewIntrinsic model (as described in the <a class="reference internal" href="transform.html#pycvcam.core.Transform" title="pycvcam.core.Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Transform</span></code></a> documentation).</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
+<section id="performing-projections">
+<h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Performing Projections</a><a class="headerlink" href="#performing-projections" title="Link to this heading">#</a></h2>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">transform</span></code> and <code class="docutils literal notranslate"><span class="pre">inverse_transform</span></code> methods from
+<code class="xref py py-class docutils literal notranslate"><span class="pre">pycvcam.core.Transform</span></code> to perform intrinsic projections:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.transform.html#pycvcam.core.Transform.transform" title="pycvcam.core.Transform.transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.transform()</span></code></a></p></li>
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.core.Transform.inverse_transform.html#pycvcam.core.Transform.inverse_transform" title="pycvcam.core.Transform.inverse_transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.core.Transform.inverse_transform()</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transform</span></code>: maps <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> → <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inverse_transform</span></code>: maps <code class="docutils literal notranslate"><span class="pre">image_points</span></code> → <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code>.</p></li>
 </ul>
-</div>
-<p>The implementation of theses transformations and more details on the options available can be found in the following methods:</p>
+<p>Jacobians with respect to the input points and intrinsic parameters
+can be computed by enabling the <code class="docutils literal notranslate"><span class="pre">dx</span></code> and <code class="docutils literal notranslate"><span class="pre">dp</span></code> flags:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dx=True</span></code>: compute ∂image_points / ∂distorted_points</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dp=True</span></code>: compute ∂image_points / ∂intrinsic_parameters</p></li>
+</ul>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._transform.html#pycvcam.SkewIntrinsic._transform" title="pycvcam.SkewIntrinsic._transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic._transform</span></code></a>(distorted_points, *)</p></td>
-<td><p>Compute the transformation from the <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p></td>
+<td><p>Apply the intrinsic projection from distorted normalized coordinates to image pixel coordinates.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._inverse_transform.html#pycvcam.SkewIntrinsic._inverse_transform" title="pycvcam.SkewIntrinsic._inverse_transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SkewIntrinsic._inverse_transform</span></code></a>(image_points, *)</p></td>
-<td><p>Compute the inverse transformation from the <code class="docutils literal notranslate"><span class="pre">image_points</span></code> to the <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code>.</p></td>
+<td><p>Apply the inverse of the intrinsic projection from image pixel coordinates to distorted normalized coordinates.</p></td>
 </tr>
 </tbody>
 </table>
@@ -702,45 +789,40 @@ Some additional convenience methods are provided to access commonly used paramet
 </section>
 <section id="examples">
 <h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Examples</a><a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
-<p>Create an intrinsic object with a given intrinsic matrix:</p>
+<p>Create an intrinsic object from a matrix:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pycvcam</span><span class="w"> </span><span class="kn">import</span> <span class="n">SkewIntrinsic</span>
 
-<span class="n">intrinsic_matrix</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">320</span><span class="p">],</span>
-                              <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">240</span><span class="p">],</span>
-                              <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="n">intrinsic_matrix</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">320</span><span class="p">],</span>
+                                <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">240</span><span class="p">],</span>
+                                <span class="p">[</span><span class="mi">0</span><span class="p">,</span>    <span class="mi">0</span><span class="p">,</span>   <span class="mi">1</span><span class="p">]])</span>
 <span class="n">intrinsic</span> <span class="o">=</span> <span class="n">SkewIntrinsic</span><span class="o">.</span><span class="n">from_matrix</span><span class="p">(</span><span class="n">intrinsic_matrix</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Then you can use the intrinsic object to transform <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> to <code class="docutils literal notranslate"><span class="pre">image_points</span></code>:</p>
+<p>Transform distorted points to image points:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">distorted_points</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">],</span>
-                              <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">250</span><span class="p">],</span>
-                              <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">]])</span> <span class="c1"># Shape (n_points, 2)</span>
+                                <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">250</span><span class="p">],</span>
+                                <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">]])</span>
+
+<span class="c1"># Forward projection</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">distorted_points</span><span class="p">)</span>
-<span class="n">image_points</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">image_points</span> <span class="c1"># Shape (n_points, 2)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">image_points</span><span class="p">)</span>
+<span class="n">image_points</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">image_points</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Image points:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">image_points</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>You can also access to the jacobian of the intrinsic transformation:</p>
+<p>Compute Jacobians:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">distorted_points</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dp</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">image_points_dx</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">jacobian_dx</span>  <span class="c1"># Jacobian of the image points with respect to the distorted points</span>
-<span class="n">image_points_dp</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">jacobian_dp</span>  <span class="c1"># Jacobian of the image points with respect to the intrinsic parameters</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">image_points_dx</span><span class="p">)</span>
+<span class="n">jacobian_dx</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">jacobian_dx</span>
+<span class="n">jacobian_dp</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">jacobian_dp</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jacobian w.r.t input points:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">jacobian_dx</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jacobian w.r.t intrinsic parameters:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">jacobian_dp</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The inverse transformation can be computed using the <cite>inverse_transform</cite> method:</p>
+<p>Inverse transformation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">inverse_result</span> <span class="o">=</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">inverse_transform</span><span class="p">(</span><span class="n">image_points</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dp</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">distorted_points</span> <span class="o">=</span> <span class="n">inverse_result</span><span class="o">.</span><span class="n">distorted_points</span>  <span class="c1"># Shape (n_points, 2)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">distorted_points</span><span class="p">)</span>
+<span class="n">recovered_distorted</span> <span class="o">=</span> <span class="n">inverse_result</span><span class="o">.</span><span class="n">distorted_points</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Recovered distorted points:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">recovered_distorted</span><span class="p">)</span>
 </pre></div>
-</div>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<p>For more information about the transformation process, see:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._transform.html#pycvcam.SkewIntrinsic._transform" title="pycvcam.SkewIntrinsic._transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.SkewIntrinsic._transform()</span></code></a> to transform the <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code> to <code class="docutils literal notranslate"><span class="pre">image_points</span></code>.</p></li>
-<li><p><a class="reference internal" href="../_autosummary/pycvcam.SkewIntrinsic._inverse_transform.html#pycvcam.SkewIntrinsic._inverse_transform" title="pycvcam.SkewIntrinsic._inverse_transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pycvcam.SkewIntrinsic._inverse_transform()</span></code></a> to transform the <code class="docutils literal notranslate"><span class="pre">image_points</span></code> back to <code class="docutils literal notranslate"><span class="pre">distorted_points</span></code>.</p></li>
-</ul>
 </div>
 </section>
 </section>
@@ -780,7 +862,7 @@ Some additional convenience methods are provided to access commonly used paramet
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -790,27 +872,27 @@ Some additional convenience methods are provided to access commonly used paramet
     class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#skewintrinsic-class">SkewIntrinsic Class</a><ul class="nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pycvcam.SkewIntrinsic"><code class="docutils literal notranslate"><span class="pre">SkewIntrinsic</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instantiate-a-skewintrinsic-object">Instantiate a SkewIntrinsic object</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-the-parameters-of-skewintrinsic-objects">Accessing the parameters of SkewIntrinsic objects</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performing-projections-with-skewintrinsic-objects">Performing projections with SkewIntrinsic objects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instantiation">Instantiation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-parameters">Accessing Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performing-projections">Performing Projections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="../_sources/_docs/skew_intrinsic.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div></div>
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/_docs/skew_intrinsic.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
 
 </div></div>
               
@@ -825,8 +907,8 @@ Some additional convenience methods are provided to access commonly used paramet
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -847,7 +929,6 @@ Some additional convenience methods are provided to access commonly used paramet
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
   </p>
 </div>
       
@@ -860,7 +941,7 @@ Some additional convenience methods are provided to access commonly used paramet
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

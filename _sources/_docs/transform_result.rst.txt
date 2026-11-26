@@ -1,10 +1,9 @@
-.. currentmodule:: pycvcam.core
+.. currentmodule:: pycvcam
 
-pycvcam.core.TransformResult
+Data Class TransformResult
 =============================
 
 .. autoclass:: TransformResult
-    :members:
-    :show-inheritance:
+
 
 

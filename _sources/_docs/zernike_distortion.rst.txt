@@ -1,6 +1,6 @@
 .. currentmodule:: pycvcam
 
-pycvcam.ZernikeDistortion
+ZernikeDistortion Class
 =============================
 
 .. contents:: Table of Contents
@@ -8,22 +8,23 @@ pycvcam.ZernikeDistortion
    :depth: 2
    :backlinks: top
 
-ZernikeDistortion Class
+Overview
 ------------------------
 
 .. autoclass:: ZernikeDistortion
+   :no-members:
 
 
-Accessing the parameters of ZernikeDistortion objects
+Accessing Parameters
 -------------------------------------------------------
 
-The ``parameters`` and ``constants`` properties can be accessing using :class:`pycvcam.core.Transform` methods.
-Some additional convenience methods are provided to access commonly used parameters of the Cv2Distortion model:
+The distortion parameters and constants can be accessed via the base class
+:class:`pycvcam.Transform`:
 
-.. seealso::
+- ``parameters``: returns a vector of distortion coefficients `[C_x(0,0), C_y(0,0), ...]`.
+- ``constants``: returns a unit disk definition vector `[R_x, R_y, x0, y0]`.
 
-    - :meth:`pycvcam.core.Transform.parameters`
-    - :meth:`pycvcam.core.Transform.constants`
+Convenience properties are provided for direct access:
 
 .. autosummary::
    :toctree: ../_autosummary/
@@ -39,6 +40,7 @@ Some additional convenience methods are provided to access commonly used paramet
    ZernikeDistortion.radius
    ZernikeDistortion.radius_x
    ZernikeDistortion.radius_y
+   ZernikeDistortion.set_zero
 
 Optionnaly, the parameters of the ZernikeDistortion can be accessed using set 
 using the convenience methods based on Zernike polynomials indexing:
@@ -53,18 +55,19 @@ using the convenience methods based on Zernike polynomials indexing:
    ZernikeDistortion.set_Cy
 
 
+Performing Distortion
+---------------------
 
-Performing distortion with ZernikeDistortion objects
------------------------------------------------------
+Use the ``transform`` and ``inverse_transform`` methods from
+:class:`pycvcam.Transform` to perform distortion and undistortion:
 
-The ``transform`` and ``inverse_transform`` methods can be used to perform distortion and undistortion using the Cv2Distortion model (as described in the :class:`pycvcam.core.Transform` documentation).
+- ``transform``: maps ``normalized_points`` → ``distorted_points``.
+- ``inverse_transform``: maps ``distorted_points`` → ``normalized_points``.
 
-.. seealso::
+Jacobian computation:
 
-    - :meth:`pycvcam.core.Transform.transform`
-    - :meth:`pycvcam.core.Transform.inverse_transform`
-
-The implementation of theses transformations and more details on the options available can be found in the following methods:
+- ``dx=True``: compute ∂distorted_points / ∂normalized_points
+- ``dp=True``: compute ∂distorted_points / ∂distortion_parameters
 
 .. autosummary::
    :toctree: ../_autosummary/

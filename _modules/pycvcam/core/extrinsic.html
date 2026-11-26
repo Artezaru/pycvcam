@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -7,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pycvcam.core.extrinsic &#8212; pycvcam 2.1.9 documentation</title>
+    <title>pycvcam.core.extrinsic &#8212; pycvcam 3.1.0 documentation</title>
   
   
   
@@ -26,49 +25,58 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=d2d258e8" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=a7898dfc"></script>
+    <script src="../../../_static/documentation_options.js?v=dd1205ac"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pycvcam/core/extrinsic';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
+  
+  
+  
   
   <dialog id="pst-search-dialog">
     
@@ -94,9 +102,9 @@
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -116,7 +124,7 @@
   
   
   
-    <p class="title logo__title">pycvcam 2.1.9 documentation</p>
+    <p class="title logo__title">pycvcam 3.1.0 documentation</p>
   
 </a></div>
     
@@ -161,7 +169,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -171,11 +179,18 @@
       
         <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
       
     </div>
     
@@ -184,7 +199,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -205,7 +220,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -253,11 +268,18 @@
         
           <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
         
       </div>
     
@@ -295,7 +317,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -319,21 +341,25 @@
                 <article class="bd-article">
                   
   <h1>Source code for pycvcam.core.extrinsic</h1><div class="highlight"><pre>
-<span></span><span class="c1"># Copyright 2025 Artezaru</span>
-<span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
-<span class="c1"># you may not use this file except in compliance with the License.</span>
-<span class="c1"># You may obtain a copy of the License at</span>
-<span class="c1">#</span>
-<span class="c1"># http://www.apache.org/licenses/LICENSE-2.0</span>
-<span class="c1">#</span>
-<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
-<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
-<span class="c1"># See the License for the specific language governing permissions and</span>
-<span class="c1"># limitations under the License.</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">pycvcam - Python Computer Vision Cameras Operations and Models.</span>
+<span class="sd">Copyright (C) 2026 Artezaru, artezaru.github@proton.me</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">List</span>
+<span class="sd">This program is free software: you can redistribute it and/or modify</span>
+<span class="sd">it under the terms of the GNU General Public License as published by</span>
+<span class="sd">the Free Software Foundation, either version 3 of the License, or</span>
+<span class="sd">(at your option) any later version.</span>
+
+<span class="sd">This program is distributed in the hope that it will be useful,</span>
+<span class="sd">but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="sd">GNU General Public License for more details.</span>
+
+<span class="sd">You should have received a copy of the GNU General Public License</span>
+<span class="sd">along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
@@ -343,34 +369,83 @@
 
 
 <div class="viewcode-block" id="Extrinsic">
-<a class="viewcode-back" href="../../../_docs/extrinsic.html#pycvcam.core.Extrinsic">[docs]</a>
+<a class="viewcode-back" href="../../../_docs/extrinsic.html#pycvcam.Extrinsic">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Extrinsic</span><span class="p">(</span><span class="n">Transform</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    .. note::</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">    Abstract base class for extrinsic camera transformations.</span>
 
-<span class="sd">        This class represents the extrinsic transformation, which is the first step of the process from the ``world_points`` to the ``image_points``.</span>
-<span class="sd">        This is the abstract class that defines the interface for extrinsic transformations.</span>
+<span class="sd">    This class represents the **extrinsic transformation**, which is typically the</span>
+<span class="sd">    first step in the camera projection pipeline:</span>
 
-<span class="sd">    This base class, set the ``input_dim`` and ``output_dim`` to 3 and 2 respectively and add the aliases :</span>
+<span class="sd">        world_points → normalized_points → distorted_points → image_points</span>
 
-<span class="sd">    - ``normalized_points`` and ``x_n`` for the result of the transformation.</span>
-<span class="sd">    - ``world_points`` and ``x_w`` for the result of the inverse transformation.</span>
+<span class="sd">    The purpose of an extrinsic transformation is to map **world coordinates**</span>
+<span class="sd">    to **normalized camera coordinates** in the camera frame.</span>
 
-<span class="sd">    To process the transformation, the method ``project`` and ``unproject`` are provided, which are aliases for the ``transform`` and ``inverse_transform`` methods respectively.</span>
+<span class="sd">    Attributes &amp; Aliases</span>
+<span class="sd">    ---------------------</span>
+<span class="sd">    - ``input_dim`` : int</span>
+<span class="sd">        The input dimension of the transformation. Always 3 (X, Y, Z).</span>
 
-<span class="sd">    The extrinsic transformation also implement the method ``compute_rays`` to compute the rays emitted by the camera from the world points, which is useful for ray tracing or other applications.</span>
-<span class="sd">    The subclass must implement the ``_compute_rays`` method to define how to compute the rays from the normalized points.</span>
+<span class="sd">    - ``output_dim`` : int</span>
+<span class="sd">        The output dimension of the transformation. Always 2 (x, y).</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    - ``normalized_points`` / ``x_n`` :</span>
+<span class="sd">        Alias for the forward transformation result (from world points to</span>
+<span class="sd">        normalized camera coordinates).</span>
+
+<span class="sd">    - ``world_points`` / ``x_w`` :</span>
+<span class="sd">        Alias for the inverse transformation result (from normalized points</span>
+<span class="sd">        back to world coordinates).</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    - The methods ``project`` and ``unproject`` are provided as convenient aliases</span>
+<span class="sd">      for ``transform`` and ``inverse_transform``, respectively.</span>
+<span class="sd">    - The extrinsic transformation also implements a method ``compute_rays``</span>
+<span class="sd">      to compute rays originating from the camera passing through the world points,</span>
+<span class="sd">      useful for ray tracing and related applications.</span>
+<span class="sd">    - Subclasses must implement ``_transform``, ``_inverse_transform``, and</span>
+<span class="sd">      ``_compute_rays`` to define the actual mappings and ray computations.</span>
+<span class="sd">    """</span>
 
     <span class="n">_input_dim</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span>
     <span class="n">_output_dim</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
 
     <span class="c1"># =============================================</span>
-    <span class="c1"># Addind aliases for the transformation</span>
+    <span class="c1"># Properties</span>
+    <span class="c1"># =============================================</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">input_dim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">        The input dimension of the transformation, which is 3 for the extrinsic transformation.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            The input dimension of the transformation.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_dim</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">output_dim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">        The output dimension of the transformation, which is 2 for the extrinsic transformation.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            The output dimension of the transformation.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_output_dim</span>
+
+    <span class="c1"># =============================================</span>
+    <span class="c1"># Adding aliases for the transformation</span>
     <span class="c1"># =============================================</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_transform_aliases</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Property to return a list of aliases for the transformed points.</span>
 
 <span class="sd">        - ``normalized_points`` and ``x_n`` for the result of the transformation.</span>
@@ -379,11 +454,11 @@
 <span class="sd">        -------</span>
 <span class="sd">        List[str]</span>
 <span class="sd">            A list of aliases for the transformed points.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;normalized_points&quot;</span><span class="p">,</span> <span class="s2">&quot;x_n&quot;</span><span class="p">]</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"normalized_points"</span><span class="p">,</span> <span class="s2">"x_n"</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_inverse_transform_aliases</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Property to return a list of aliases for the inverse transformed points.</span>
 
 <span class="sd">        - ``world_points`` and ``x_w`` are added.</span>
@@ -392,11 +467,11 @@
 <span class="sd">        -------</span>
 <span class="sd">        List[str]</span>
 <span class="sd">            A list of aliases for the inverse transformed points.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="s2">&quot;world_points&quot;</span><span class="p">,</span> <span class="s2">&quot;x_w&quot;</span><span class="p">]</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"world_points"</span><span class="p">,</span> <span class="s2">"x_w"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="Extrinsic.project">
-<a class="viewcode-back" href="../../../_autosummary/pycvcam.core.Extrinsic.project.html#pycvcam.core.Extrinsic.project">[docs]</a>
+<a class="viewcode-back" href="../../../_autosummary/pycvcam.Extrinsic.project.html#pycvcam.Extrinsic.project">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">world_points</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
@@ -406,60 +481,19 @@
         <span class="n">dp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TransformResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Alias for the ``transform`` method, which applies the extrinsic transformation to the points.</span>
 
 <span class="sd">        .. seealso::</span>
 
-<span class="sd">            - :meth:`pycvcam.core.Transform.transform` for applying the transformation to points.</span>
+<span class="sd">            - :meth:`pycvcam.Transform.transform` for applying the transformation to points.</span>
 
-<span class="sd">        .. note::</span>
-
-<span class="sd">            The :obj:`world_points`  is converted to a numpy array of ``dtype=numpy.float64``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        world_points : ArrayLike</span>
-<span class="sd">            The world points to be transformed. Shape (..., 3).</span>
-
-<span class="sd">        transpose : bool, optional</span>
-<span class="sd">            If True, the input points are assumed to have shape (3, ...) instead of (..., 3) and the output points will have shape (2, ...). Default is False.</span>
-
-<span class="sd">        dx : bool, optional</span>
-<span class="sd">            If True, the jacobian with respect to the world points is computed. Default is False</span>
-
-<span class="sd">        dp : bool, optional</span>
-<span class="sd">            If True, the jacobian with respect to the distortion parameters is computed. Default is False</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        :class:`TransformResult`</span>
-<span class="sd">            The result of the transformation, which includes the ``normalized_points`` and the Jacobian matrices if available.</span>
-
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-
-<span class="sd">        .. code-block:: python</span>
-
-<span class="sd">            extrinsic = ... # An instance of a subclass of Extrinsic</span>
-
-<span class="sd">            import numpy</span>
-
-<span class="sd">            world_points = numpy.array([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [2.0, 2.0, 2.0]]) # shape (n_points, 3)</span>
-<span class="sd">            result = extrinsic.project(world_points)</span>
-<span class="sd">            normalized_points = result.normalized_points  # shape (n_points, 2)</span>
-
-<span class="sd">            # SAME AS:</span>
-<span class="sd">            result = extrinsic.transform(world_points)</span>
-<span class="sd">            normalized_points = result.transformed_points  # shape (n_points, 2)</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">world_points</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="n">transpose</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="n">dx</span><span class="p">,</span> <span class="n">dp</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Extrinsic.unproject">
-<a class="viewcode-back" href="../../../_autosummary/pycvcam.core.Extrinsic.unproject.html#pycvcam.core.Extrinsic.unproject">[docs]</a>
+<a class="viewcode-back" href="../../../_autosummary/pycvcam.Extrinsic.unproject.html#pycvcam.Extrinsic.unproject">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unproject</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">normalized_points</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
@@ -469,55 +503,14 @@
         <span class="n">dp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TransformResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Alias for the ``inverse_transform`` method, which applies the inverse extrinsic transformation to the points.</span>
 
 <span class="sd">        .. seealso::</span>
 
-<span class="sd">            - :meth:`pycvcam.core.Transform.inverse_transform` for applying the inverse transformation to points.</span>
+<span class="sd">            - :meth:`pycvcam.Transform.inverse_transform` for applying the inverse transformation to points.</span>
 
-<span class="sd">        .. note::</span>
-
-<span class="sd">            The :obj:`normalized_points`  is converted to a numpy array of ``dtype=numpy.float64``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        normalized_points : ArrayLike</span>
-<span class="sd">            The normalized points in the camera coordinate system to be transformed. Shape (..., 2).</span>
-
-<span class="sd">        transpose : bool, optional</span>
-<span class="sd">            If True, the input points are assumed to have shape (2, ...) instead of (..., 2) and the output points will have shape (3, ...). Default is False.</span>
-
-<span class="sd">        dx : bool, optional</span>
-<span class="sd">            If True, the jacobian with respect to the normalized points is computed. Default is False</span>
-
-<span class="sd">        dp : bool, optional</span>
-<span class="sd">            If True, the jacobian with respect to the extrinsic parameters is computed. Default is False</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        :class:`TransformResult`</span>
-<span class="sd">            The result of the transformation, which includes the ``world_points`` and the Jacobian matrices if available.</span>
-
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-
-<span class="sd">        .. code-block:: python</span>
-
-<span class="sd">            extrinsic = ... # An instance of a subclass of Extrinsic</span>
-
-<span class="sd">            import numpy</span>
-
-<span class="sd">            normalized_points = numpy.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]) # shape (n_points, 2)</span>
-<span class="sd">            result = extrinsic.unproject(normalized_points)</span>
-<span class="sd">            world_points = result.world_points  # shape (n_points, 3)</span>
-
-<span class="sd">            # SAME AS:</span>
-<span class="sd">            result = extrinsic.inverse_transform(normalized_points)</span>
-<span class="sd">            world_points = result.transformed_points  # shape (n_points, 3)</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse_transform</span><span class="p">(</span>
             <span class="n">normalized_points</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="n">transpose</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="n">dx</span><span class="p">,</span> <span class="n">dp</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
         <span class="p">)</span></div>
@@ -527,7 +520,7 @@
     <span class="c1"># Implementing the rays computation</span>
     <span class="c1"># =============================================</span>
 <div class="viewcode-block" id="Extrinsic.compute_rays">
-<a class="viewcode-back" href="../../../_autosummary/pycvcam.core.Extrinsic.compute_rays.html#pycvcam.core.Extrinsic.compute_rays">[docs]</a>
+<a class="viewcode-back" href="../../../_autosummary/pycvcam.Extrinsic.compute_rays.html#pycvcam.Extrinsic.compute_rays">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_rays</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">normalized_points</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
@@ -536,55 +529,54 @@
         <span class="n">_skip</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rays</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Compute the rays emitted from the camera to the scene.</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">        Compute rays originating from the camera passing through given normalized points.</span>
 
-<span class="sd">        The rays are the concatenation of the ``normalized_points`` converted in the world coordinates and the direction of the rays.</span>
+<span class="sd">        In a camera model, each point in the image corresponds to a ray in 3D space.</span>
+<span class="sd">        This method computes the rays in world coordinates corresponding to the</span>
+<span class="sd">        provided **normalized camera coordinates**.</span>
+
+<span class="sd">        Each ray is represented by its **origin** (camera center) and **direction**</span>
+<span class="sd">        in world coordinates. The output is concatenated as a single array with</span>
+<span class="sd">        the last dimension of size 6: (origin_x, origin_y, origin_z, dir_x, dir_y, dir_z).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        normalized_points : ArrayLike</span>
-<span class="sd">            The normalized points in the camera coordinate system. Shape (..., 2).</span>
+<span class="sd">            Normalized points in the camera coordinate system. Shape (..., 2).</span>
 
 <span class="sd">        transpose : bool, optional</span>
-<span class="sd">            If True, the input and output arrays are transposed to shape (2, ...) and (6, ...), respectively. Default is False.</span>
+<span class="sd">            If True, the input and output arrays are transposed to shape (2, ...)</span>
+<span class="sd">            for inputs and (6, ...) for outputs. Default is False.</span>
 
 <span class="sd">        _skip : bool, optional</span>
-<span class="sd">            If True, skip the checks and transformations. Default is False.</span>
+<span class="sd">            If True, skip internal checks and transformations for efficiency. Default is False.</span>
 
-<span class="sd">        kwargs : dict</span>
-<span class="sd">            Additional arguments to be passed to the transformation method.</span>
+<span class="sd">        **kwargs : dict</span>
+<span class="sd">            Additional arguments to be passed to the underlying transformation method.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        :class:`Rays`</span>
-<span class="sd">            The rays in the world coordinate system. The shape is (..., 6), where the last dimension represents the origin and direction of the rays.</span>
+<span class="sd">            Rays in world coordinates, with shape (..., 6), where the last dimension</span>
+<span class="sd">            encodes the ray origin and direction.</span>
 
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-
-<span class="sd">        .. code-block:: python</span>
-
-<span class="sd">            result = compute_rays(normalized_points)</span>
-<span class="sd">            rays = result.rays  # (..., 6)</span>
-
-<span class="sd">            # The last dimension is the ray structure: (origin_x, origin_y, origin_z, direction_x, direction_y, direction_z)</span>
-<span class="sd">            # Where the coordinates of the origin and the direction are in the world coordinate system.</span>
-
-<span class="sd">            result.origins  # (..., 3)  # The origins of the rays in the world coordinate system</span>
-<span class="sd">            result.directions  # (..., 3)  # The directions of the rays in the world coordinate system</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        - This method relies on the subclass implementation of ``_compute_rays`` to</span>
+<span class="sd">          define how normalized points map to rays in the world frame.</span>
+<span class="sd">        - Useful for ray tracing, 3D reconstruction, or geometric computations</span>
+<span class="sd">          involving camera rays.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">_skip</span><span class="p">:</span>
             <span class="c1"># Check the boolean flags</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">transpose</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;transpose must be a boolean, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">transpose</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"transpose must be a boolean, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">transpose</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># Check if the transformation is set</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Transformation parameters are not set. Please set the parameters before transforming points.&quot;</span>
+                    <span class="s2">"Transformation parameters are not set. Please set the parameters before transforming points."</span>
                 <span class="p">)</span>
 
             <span class="c1"># Convert input points to float</span>
@@ -593,7 +585,7 @@
             <span class="c1"># Check the shape of the input points</span>
             <span class="k">if</span> <span class="n">points</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Input points must have at least 2 dimensions, got </span><span class="si">{</span><span class="n">points</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> dimensions.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Input points must have at least 2 dimensions, got </span><span class="si">{</span><span class="n">points</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> dimensions."</span>
                 <span class="p">)</span>
 
             <span class="c1"># Transpose the input points if requested</span>
@@ -608,7 +600,7 @@
             <span class="c1"># Check the last dimension of the input points</span>
             <span class="k">if</span> <span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_dim</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Input points must have </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dim</span><span class="si">}</span><span class="s2"> dimensions, got </span><span class="si">{</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> dimensions.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Input points must have </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">output_dim</span><span class="si">}</span><span class="s2"> dimensions, got </span><span class="si">{</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> dimensions."</span>
                 <span class="p">)</span>
 
             <span class="c1"># Flatten the input points to 2D for processing</span>
@@ -629,34 +621,39 @@
         <span class="k">return</span> <span class="n">Rays</span><span class="p">(</span><span class="n">rays</span><span class="p">,</span> <span class="n">transpose</span><span class="o">=</span><span class="n">transpose</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Extrinsic._compute_rays">
-<a class="viewcode-back" href="../../../_autosummary/pycvcam.core.Extrinsic._compute_rays.html#pycvcam.core.Extrinsic._compute_rays">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_compute_rays</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">normalized_points</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Computes the rays in the world coordinate system for the given normalized points.</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">        Compute rays in world coordinates for the given normalized camera points.</span>
 
-<span class="sd">        A ray is the concatenation of the normalized points with a z-coordinate of 1.0 representing the origin of the ray in the world coordinate system and a direction vector of (0, 0, 1) representing the direction of the ray in the world coordinate system.</span>
+<span class="sd">        Each ray consists of an **origin** and a **direction** in 3D space:</span>
 
-<span class="sd">        The ray structure is as follows:</span>
+<span class="sd">        - The **origin** is the normalized point lifted to 3D by adding z = 1.</span>
 
-<span class="sd">        - The first 3 elements are the origin of the ray in the world coordinate system (the normalized points with z=1).</span>
-<span class="sd">        - The last 3 elements are the direction of the ray in the world coordinate system, which is always (0, 0, 1) for this model. The direction vector is normalized.</span>
+<span class="sd">        The rays are stored as a concatenated array with shape ``(n_points, 6)``:</span>
+
+<span class="sd">            [..., 0:3] → origin (x, y, z)</span>
+<span class="sd">            [..., 3:6] → direction (dx, dy, dz)</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        normalized_points : numpy.ndarray</span>
-<span class="sd">            The normalized points in the camera coordinate system. Shape (n_points, 2).</span>
+<span class="sd">            Camera normalized coordinates. Shape ``(n_points, 2)``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
-<span class="sd">            The rays in the world coordinate system. Shape (n_points, 6).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;This method should be implemented by subclasses.&quot;</span><span class="p">)</span></div>
-</div>
+<span class="sd">            Rays in world coordinates. Shape ``(n_points, 6)``, with each row</span>
+<span class="sd">            representing [origin_x, origin_y, origin_z, dir_x, dir_y, dir_z].</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        - This is an abstract method and must be implemented by subclasses.</span>
+<span class="sd">        - The default convention assumes the ray direction is along the positive z-axis.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"This method should be implemented by subclasses."</span><span class="p">)</span></div>
 
 </pre></div>
 
@@ -687,8 +684,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -709,7 +706,6 @@
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
   </p>
 </div>
       
@@ -722,7 +718,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

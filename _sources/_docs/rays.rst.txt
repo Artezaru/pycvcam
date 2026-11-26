@@ -1,6 +1,6 @@
-.. currentmodule:: pycvcam.core
+.. currentmodule:: pycvcam
 
-pycvcam.core.Rays
+Data Class Rays
 =============================
 
 .. autoclass:: Rays

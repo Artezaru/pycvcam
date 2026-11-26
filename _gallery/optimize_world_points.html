@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -8,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Optimizing world points from two images projections &#8212; pycvcam 2.1.9 documentation</title>
+    <title>Optimizing world points from two images projections &#8212; pycvcam 3.1.0 documentation</title>
   
   
   
@@ -27,51 +26,60 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=d2d258e8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a7898dfc"></script>
+    <script src="../_static/documentation_options.js?v=dd1205ac"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_gallery/optimize_world_points';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Optimizing distortion parameters with least squares" href="optimize_parameters.html" />
     <link rel="prev" title="Computing optical flow between two images" href="optical_flow.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
+  
+  
+  
   
   <dialog id="pst-search-dialog">
     
@@ -97,9 +105,9 @@
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -119,7 +127,7 @@
   
   
   
-    <p class="title logo__title">pycvcam 2.1.9 documentation</p>
+    <p class="title logo__title">pycvcam 3.1.0 documentation</p>
   
 </a></div>
     
@@ -164,7 +172,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -174,11 +182,18 @@
       
         <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
       
     </div>
     
@@ -187,7 +202,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -196,7 +211,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -210,7 +225,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -258,18 +273,33 @@
         
           <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
         
       </div>
     
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
         <div class="sidebar-primary-item">
+
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
@@ -277,7 +307,7 @@
 <li class="toctree-l1"><a class="reference internal" href="project_points.html">Projecting 3D points to 2D image points with <code class="docutils literal notranslate"><span class="pre">project_points</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="distorting_image.html">Distorting an image with <code class="docutils literal notranslate"><span class="pre">distort_image</span></code> and <code class="docutils literal notranslate"><span class="pre">undistort_image</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="optical_flow.html">Computing optical flow between two images</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Optimizing world points from two images projections</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Optimizing world points from two images projections</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimize_parameters.html">Optimizing distortion parameters with least squares</a></li>
 </ul>
 </div>
@@ -316,7 +346,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -363,115 +393,114 @@ the projected points or with a computed flow between the two images.</p>
 <p>In this example, we will optimize the world points from two images projections using the <code class="docutils literal notranslate"><span class="pre">optimize_chains_input_points_gn</span></code> function. We will use a simple pinhole camera model for the transformations.
 We will create two transformations, one for each image, and then use the optimization function to find the world points that best fit the projections in both images.</p>
 <p>Lets consider a set of 100 random world points in a 3D space, and two camera transformations at different positions and orientations.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pycvcam</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3dframe</span>
-
-<span class="n">world_x</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,))</span>
-<span class="n">world_y</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,))</span>
-<span class="n">world_z</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,))</span>
-<span class="n">world_points</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">world_x</span><span class="p">,</span> <span class="n">world_y</span><span class="p">,</span> <span class="n">world_z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape (100, 3)</span>
-
-<span class="n">camera_1_position</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
-<span class="n">camera_2_position</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
-<span class="n">camera_target</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">75.0</span><span class="p">])</span>
-
-<span class="n">camera_1_z_axis</span> <span class="o">=</span> <span class="n">camera_target</span> <span class="o">-</span> <span class="n">camera_1_position</span>
-<span class="n">camera_1_z_axis</span> <span class="o">/=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">camera_1_z_axis</span><span class="p">)</span>
-<span class="n">camera_1_x_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
-<span class="n">camera_1_x_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">camera_1_x_axis</span><span class="p">,</span> <span class="n">camera_1_z_axis</span><span class="p">)</span>
-<span class="n">camera_1_y_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">camera_1_z_axis</span><span class="p">,</span> <span class="n">camera_1_x_axis</span><span class="p">)</span>
-
-<span class="n">camera_2_z_axis</span> <span class="o">=</span> <span class="n">camera_target</span> <span class="o">-</span> <span class="n">camera_2_position</span>
-<span class="n">camera_2_z_axis</span> <span class="o">/=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">camera_2_z_axis</span><span class="p">)</span>
-<span class="n">camera_2_x_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
-<span class="n">camera_2_x_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">camera_2_x_axis</span><span class="p">,</span> <span class="n">camera_2_z_axis</span><span class="p">)</span>
-<span class="n">camera_2_y_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">camera_2_z_axis</span><span class="p">,</span> <span class="n">camera_2_x_axis</span><span class="p">)</span>
-
-<span class="n">camera_1_frame</span> <span class="o">=</span> <span class="n">py3dframe</span><span class="o">.</span><span class="n">Frame</span><span class="o">.</span><span class="n">from_axes</span><span class="p">(</span>
-    <span class="n">origin</span><span class="o">=</span><span class="n">camera_1_position</span><span class="p">,</span>
-    <span class="n">x_axis</span><span class="o">=</span><span class="n">camera_1_x_axis</span><span class="p">,</span>
-    <span class="n">y_axis</span><span class="o">=</span><span class="n">camera_1_y_axis</span><span class="p">,</span>
-    <span class="n">z_axis</span><span class="o">=</span><span class="n">camera_1_z_axis</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">camera_2_frame</span> <span class="o">=</span> <span class="n">py3dframe</span><span class="o">.</span><span class="n">Frame</span><span class="o">.</span><span class="n">from_axes</span><span class="p">(</span>
-    <span class="n">origin</span><span class="o">=</span><span class="n">camera_2_position</span><span class="p">,</span>
-    <span class="n">x_axis</span><span class="o">=</span><span class="n">camera_2_x_axis</span><span class="p">,</span>
-    <span class="n">y_axis</span><span class="o">=</span><span class="n">camera_2_y_axis</span><span class="p">,</span>
-    <span class="n">z_axis</span><span class="o">=</span><span class="n">camera_2_z_axis</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">extrinsic_1</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">Cv2Extrinsic</span><span class="o">.</span><span class="n">from_frame</span><span class="p">(</span><span class="n">camera_1_frame</span><span class="p">)</span>
-<span class="n">extrinsic_2</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">Cv2Extrinsic</span><span class="o">.</span><span class="n">from_frame</span><span class="p">(</span><span class="n">camera_2_frame</span><span class="p">)</span>
-
-<span class="n">image_height</span><span class="p">,</span> <span class="n">image_width</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">3000</span><span class="p">)</span>
-<span class="n">intrinsic</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">Cv2Intrinsic</span><span class="o">.</span><span class="n">from_matrix</span><span class="p">(</span>
-    <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-        <span class="p">[</span>
-            <span class="p">[</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">(</span><span class="n">image_width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">],</span>
-            <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="p">(</span><span class="n">image_height</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">],</span>
-            <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
-        <span class="p">]</span>
-    <span class="p">)</span>
-<span class="p">)</span>
-
-<span class="n">distortion</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">ZernikeDistortion</span><span class="p">(</span>
-    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
-        <span class="mf">0.8541972545746392</span><span class="p">,</span>
-        <span class="o">-</span><span class="mf">5.468596289790535</span><span class="p">,</span>
-        <span class="o">-</span><span class="mf">5.974287819021697</span><span class="p">,</span>
-        <span class="mf">14.292956075116104</span><span class="p">,</span>
-        <span class="mf">2.1403205479372627</span><span class="p">,</span>
-        <span class="mf">4.544169430137205</span><span class="p">,</span>
-        <span class="o">-</span><span class="mf">0.10099732464199339</span><span class="p">,</span>
-        <span class="mf">0.4363509204067417</span><span class="p">,</span>
-        <span class="o">-</span><span class="mf">0.5106374355681896</span><span class="p">,</span>
-        <span class="o">-</span><span class="mf">5.770087687650705</span><span class="p">,</span>
-        <span class="o">-</span><span class="mf">0.39147505788710696</span><span class="p">,</span>
-        <span class="mf">11.699411273002498</span><span class="p">,</span>
-    <span class="p">]</span>  <span class="c1"># In pixels units, example values for a small distortion</span>
-<span class="p">)</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="p">((</span><span class="n">image_width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">image_height</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
-    <span class="p">(</span><span class="n">distortion</span><span class="o">.</span><span class="n">center</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">distortion</span><span class="o">.</span><span class="n">center</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span>
-<span class="p">)</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">parameters_x</span> <span class="o">=</span> <span class="n">distortion</span><span class="o">.</span><span class="n">parameters_x</span> <span class="o">/</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">fx</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">parameters_y</span> <span class="o">=</span> <span class="n">distortion</span><span class="o">.</span><span class="n">parameters_y</span> <span class="o">/</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">fy</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">radius_x</span> <span class="o">=</span> <span class="n">distortion</span><span class="o">.</span><span class="n">radius_x</span> <span class="o">/</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">fx</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">radius_y</span> <span class="o">=</span> <span class="n">distortion</span><span class="o">.</span><span class="n">radius_y</span> <span class="o">/</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">fy</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">center_x</span> <span class="o">=</span> <span class="p">(</span><span class="n">distortion</span><span class="o">.</span><span class="n">center_x</span> <span class="o">-</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">cx</span><span class="p">)</span> <span class="o">/</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">fx</span>
-<span class="n">distortion</span><span class="o">.</span><span class="n">center_y</span> <span class="o">=</span> <span class="p">(</span><span class="n">distortion</span><span class="o">.</span><span class="n">center_y</span> <span class="o">-</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">cy</span><span class="p">)</span> <span class="o">/</span> <span class="n">intrinsic</span><span class="o">.</span><span class="n">fy</span>
-
-<span class="n">image_points_1</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">project_points</span><span class="p">(</span>
-    <span class="n">world_points</span><span class="o">=</span><span class="n">world_points</span><span class="p">,</span>
-    <span class="n">intrinsic</span><span class="o">=</span><span class="n">intrinsic</span><span class="p">,</span>
-    <span class="n">distortion</span><span class="o">=</span><span class="n">distortion</span><span class="p">,</span>
-    <span class="n">extrinsic</span><span class="o">=</span><span class="n">extrinsic_1</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">image_points</span>
-<span class="n">image_points_2</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">project_points</span><span class="p">(</span>
-    <span class="n">world_points</span><span class="o">=</span><span class="n">world_points</span><span class="p">,</span>
-    <span class="n">intrinsic</span><span class="o">=</span><span class="n">intrinsic</span><span class="p">,</span>
-    <span class="n">distortion</span><span class="o">=</span><span class="n">distortion</span><span class="p">,</span>
-    <span class="n">extrinsic</span><span class="o">=</span><span class="n">extrinsic_2</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">image_points</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Image points 1 shape:&quot;</span><span class="p">,</span> <span class="n">image_points_1</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Image points 2 shape:&quot;</span><span class="p">,</span> <span class="n">image_points_2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Image points 1 range:&quot;</span><span class="p">,</span> <span class="n">image_points_1</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">image_points_1</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Image points 2 range:&quot;</span><span class="p">,</span> <span class="n">image_points_2</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">image_points_2</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
-
-
-<span class="c1"># Ensure all points are within the image boundaries</span>
-<span class="k">assert</span> <span class="n">numpy</span><span class="o">.</span><span class="n">all</span><span class="p">((</span><span class="n">image_points_1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">image_points_1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">image_width</span><span class="p">))</span>
-<span class="k">assert</span> <span class="n">numpy</span><span class="o">.</span><span class="n">all</span><span class="p">((</span><span class="n">image_points_1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">image_points_1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">image_height</span><span class="p">))</span>
-<span class="k">assert</span> <span class="n">numpy</span><span class="o">.</span><span class="n">all</span><span class="p">((</span><span class="n">image_points_2</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">image_points_2</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">image_width</span><span class="p">))</span>
-<span class="k">assert</span> <span class="n">numpy</span><span class="o">.</span><span class="n">all</span><span class="p">((</span><span class="n">image_points_2</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">image_points_2</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">image_height</span><span class="p">))</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">pycvcam</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">py3dframe</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_x</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html#numpy.random.uniform" title="numpy.random.uniform"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span></a><span class="p">(</span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_y</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html#numpy.random.uniform" title="numpy.random.uniform"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span></a><span class="p">(</span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_z</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html#numpy.random.uniform" title="numpy.random.uniform"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span></a><span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html#numpy.stack" title="numpy.stack"><span class="n">numpy</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_x</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_y</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_z</span></a><span class="p">)</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape (100, 3)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_position</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">numpy</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_position</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">numpy</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_target</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">numpy</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">75.0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_z_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_target</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_position</span></a><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_z_axis</span></a> <span class="o">/</span><span class="o">=</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_z_axis</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_x_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">numpy</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_x_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cross.html#numpy.cross" title="numpy.cross"><span class="n">numpy</span><span class="o">.</span><span class="n">cross</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_x_axis</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_z_axis</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_y_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cross.html#numpy.cross" title="numpy.cross"><span class="n">numpy</span><span class="o">.</span><span class="n">cross</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_z_axis</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_x_axis</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_z_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_target</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_position</span></a><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_z_axis</span></a> <span class="o">/</span><span class="o">=</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_z_axis</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_x_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">numpy</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_x_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cross.html#numpy.cross" title="numpy.cross"><span class="n">numpy</span><span class="o">.</span><span class="n">cross</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_x_axis</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_z_axis</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_y_axis</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.cross.html#numpy.cross" title="numpy.cross"><span class="n">numpy</span><span class="o">.</span><span class="n">cross</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_z_axis</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_x_axis</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">camera_1_frame</span> <span class="o">=</span> <span class="n">py3dframe</span><span class="o">.</span><span class="n">Frame</span><span class="o">.</span><span class="n">from_axes</span><span class="p">(</span><span class="w">
+</span>    <span class="n">origin</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_position</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x_axis</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_x_axis</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">y_axis</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_y_axis</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">z_axis</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_1_z_axis</span></a><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">camera_2_frame</span> <span class="o">=</span> <span class="n">py3dframe</span><span class="o">.</span><span class="n">Frame</span><span class="o">.</span><span class="n">from_axes</span><span class="p">(</span><span class="w">
+</span>    <span class="n">origin</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_position</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">x_axis</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_x_axis</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">y_axis</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_y_axis</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">z_axis</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">camera_2_z_axis</span></a><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_1</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-method reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_frame.html#pycvcam.Cv2Extrinsic.from_frame" title="pycvcam.Cv2Extrinsic.from_frame"><span class="n">pycvcam</span><span class="o">.</span><span class="n">Cv2Extrinsic</span><span class="o">.</span><span class="n">from_frame</span></a><span class="p">(</span><span class="n">camera_1_frame</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_2</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-method reference internal" href="../_autosummary/pycvcam.Cv2Extrinsic.from_frame.html#pycvcam.Cv2Extrinsic.from_frame" title="pycvcam.Cv2Extrinsic.from_frame"><span class="n">pycvcam</span><span class="o">.</span><span class="n">Cv2Extrinsic</span><span class="o">.</span><span class="n">from_frame</span></a><span class="p">(</span><span class="n">camera_2_frame</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_height</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_width</span></a> <span class="o">=</span> <span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">3000</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-method reference internal" href="../_autosummary/pycvcam.Cv2Intrinsic.from_matrix.html#pycvcam.Cv2Intrinsic.from_matrix" title="pycvcam.Cv2Intrinsic.from_matrix"><span class="n">pycvcam</span><span class="o">.</span><span class="n">Cv2Intrinsic</span><span class="o">.</span><span class="n">from_matrix</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">numpy</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">[</span><span class="w">
+</span>            <span class="p">[</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_width</span></a> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>            <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_height</span></a> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>            <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>        <span class="p">]</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">pycvcam</span><span class="o">.</span><span class="n">ZernikeDistortion</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="w">
+</span>        <span class="mf">0.8541972545746392</span><span class="p">,</span><span class="w">
+</span>        <span class="o">-</span><span class="mf">5.468596289790535</span><span class="p">,</span><span class="w">
+</span>        <span class="o">-</span><span class="mf">5.974287819021697</span><span class="p">,</span><span class="w">
+</span>        <span class="mf">14.292956075116104</span><span class="p">,</span><span class="w">
+</span>        <span class="mf">2.1403205479372627</span><span class="p">,</span><span class="w">
+</span>        <span class="mf">4.544169430137205</span><span class="p">,</span><span class="w">
+</span>        <span class="o">-</span><span class="mf">0.10099732464199339</span><span class="p">,</span><span class="w">
+</span>        <span class="mf">0.4363509204067417</span><span class="p">,</span><span class="w">
+</span>        <span class="o">-</span><span class="mf">0.5106374355681896</span><span class="p">,</span><span class="w">
+</span>        <span class="o">-</span><span class="mf">5.770087687650705</span><span class="p">,</span><span class="w">
+</span>        <span class="o">-</span><span class="mf">0.39147505788710696</span><span class="p">,</span><span class="w">
+</span>        <span class="mf">11.699411273002498</span><span class="p">,</span><span class="w">
+</span>    <span class="p">]</span>  <span class="c1"># In pixels units, example values for a small distortion</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center.html#pycvcam.ZernikeDistortion.center" title="pycvcam.ZernikeDistortion.center"><span class="n">distortion</span><span class="o">.</span><span class="n">center</span></a> <span class="o">=</span> <span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_width</span></a> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_height</span></a> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius.html#pycvcam.ZernikeDistortion.radius" title="pycvcam.ZernikeDistortion.radius"><span class="n">distortion</span><span class="o">.</span><span class="n">radius</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><span class="w">
+</span>    <span class="p">(</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center.html#pycvcam.ZernikeDistortion.center" title="pycvcam.ZernikeDistortion.center"><span class="n">distortion</span><span class="o">.</span><span class="n">center</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center.html#pycvcam.ZernikeDistortion.center" title="pycvcam.ZernikeDistortion.center"><span class="n">distortion</span><span class="o">.</span><span class="n">center</span></a><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span><span class="o">*</span> <span class="mi">2</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.parameters_x.html#pycvcam.ZernikeDistortion.parameters_x" title="pycvcam.ZernikeDistortion.parameters_x"><span class="n">distortion</span><span class="o">.</span><span class="n">parameters_x</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.parameters_x.html#pycvcam.ZernikeDistortion.parameters_x" title="pycvcam.ZernikeDistortion.parameters_x"><span class="n">distortion</span><span class="o">.</span><span class="n">parameters_x</span></a> <span class="o">/</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">fx</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.parameters_y.html#pycvcam.ZernikeDistortion.parameters_y" title="pycvcam.ZernikeDistortion.parameters_y"><span class="n">distortion</span><span class="o">.</span><span class="n">parameters_y</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.parameters_y.html#pycvcam.ZernikeDistortion.parameters_y" title="pycvcam.ZernikeDistortion.parameters_y"><span class="n">distortion</span><span class="o">.</span><span class="n">parameters_y</span></a> <span class="o">/</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">fy</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_x.html#pycvcam.ZernikeDistortion.radius_x" title="pycvcam.ZernikeDistortion.radius_x"><span class="n">distortion</span><span class="o">.</span><span class="n">radius_x</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_x.html#pycvcam.ZernikeDistortion.radius_x" title="pycvcam.ZernikeDistortion.radius_x"><span class="n">distortion</span><span class="o">.</span><span class="n">radius_x</span></a> <span class="o">/</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">fx</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_y.html#pycvcam.ZernikeDistortion.radius_y" title="pycvcam.ZernikeDistortion.radius_y"><span class="n">distortion</span><span class="o">.</span><span class="n">radius_y</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.radius_y.html#pycvcam.ZernikeDistortion.radius_y" title="pycvcam.ZernikeDistortion.radius_y"><span class="n">distortion</span><span class="o">.</span><span class="n">radius_y</span></a> <span class="o">/</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">fy</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_x.html#pycvcam.ZernikeDistortion.center_x" title="pycvcam.ZernikeDistortion.center_x"><span class="n">distortion</span><span class="o">.</span><span class="n">center_x</span></a> <span class="o">=</span> <span class="p">(</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_x.html#pycvcam.ZernikeDistortion.center_x" title="pycvcam.ZernikeDistortion.center_x"><span class="n">distortion</span><span class="o">.</span><span class="n">center_x</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">cx</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">fx</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_y.html#pycvcam.ZernikeDistortion.center_y" title="pycvcam.ZernikeDistortion.center_y"><span class="n">distortion</span><span class="o">.</span><span class="n">center_y</span></a> <span class="o">=</span> <span class="p">(</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-property reference internal" href="../_autosummary/pycvcam.ZernikeDistortion.center_y.html#pycvcam.ZernikeDistortion.center_y" title="pycvcam.ZernikeDistortion.center_y"><span class="n">distortion</span><span class="o">.</span><span class="n">center_y</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">cy</span><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">.</span><span class="n">fy</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_docs/project_points.html#pycvcam.project_points" title="pycvcam.project_points"><span class="n">pycvcam</span><span class="o">.</span><span class="n">project_points</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">extrinsic</span><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_1</span></a><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">image_points</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_docs/project_points.html#pycvcam.project_points" title="pycvcam.project_points"><span class="n">pycvcam</span><span class="o">.</span><span class="n">project_points</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">extrinsic</span><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_2</span></a><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">image_points</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Image points 1 shape:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">image_points_1</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Image points 2 shape:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">image_points_2</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Image points 1 range:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Image points 2 range:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Ensure all points are within the image boundaries</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.all.html#numpy.all" title="numpy.all"><span class="n">numpy</span><span class="o">.</span><span class="n">all</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_width</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.all.html#numpy.all" title="numpy.all"><span class="n">numpy</span><span class="o">.</span><span class="n">all</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_height</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.all.html#numpy.all" title="numpy.all"><span class="n">numpy</span><span class="o">.</span><span class="n">all</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_width</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.all.html#numpy.all" title="numpy.all"><span class="n">numpy</span><span class="o">.</span><span class="n">all</span></a><span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">image_height</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Image points 1 shape: (100, 2)
 Image points 2 shape: (100, 2)
-Image points 1 range: [1413.696738    889.94556662] [1582.97414149 1068.11204983]
-Image points 2 range: [1418.12840468  885.62048023] [1587.57769736 1065.29669608]
+Image points 1 range: [1418.81176829  878.01135291] [1598.61023155 1071.00830903]
+Image points 2 range: [1402.69782139  881.00057501] [1582.36553305 1072.2966808 ]
 </pre></div>
 </div>
 <p>Now assume that we pair the image points from both images,
@@ -483,70 +512,69 @@ We can use the <code class="docutils literal notranslate"><span class="pre">opti
 <span class="go">Chain 2: world_points -&gt; extrinsic_2 -&gt; distortion -&gt; intrinsic -&gt; image_points_2</span>
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">transforms</span> <span class="o">=</span> <span class="p">[</span><span class="n">extrinsic_1</span><span class="p">,</span> <span class="n">extrinsic_2</span><span class="p">,</span> <span class="n">distortion</span><span class="p">,</span> <span class="n">intrinsic</span><span class="p">]</span>
-<span class="n">chains</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
-<span class="n">outputs</span> <span class="o">=</span> <span class="p">[</span><span class="n">image_points_1</span><span class="p">,</span> <span class="n">image_points_2</span><span class="p">]</span>
-
-<span class="n">optimized_world_points</span><span class="p">,</span> <span class="n">conv</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_chains_input_points_gn</span><span class="p">(</span>
-    <span class="n">seq_transforms</span><span class="o">=</span><span class="n">transforms</span><span class="p">,</span>
-    <span class="n">seq_chains</span><span class="o">=</span><span class="n">chains</span><span class="p">,</span>
-    <span class="n">seq_outputs</span><span class="o">=</span><span class="n">outputs</span><span class="p">,</span>
-    <span class="n">guess</span><span class="o">=</span><span class="n">world_points</span> <span class="o">+</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">world_points</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
-    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
-    <span class="n">ftol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
-    <span class="n">gtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
-    <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
-    <span class="n">eps</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span>  <span class="c1"># Precision at 0.01 pixels projection (but add ftol, xtol, gtol to stop if cannot reach this precision)</span>
-    <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">return_convergence</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">error</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">optimized_world_points</span> <span class="o">-</span> <span class="n">world_points</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape (100,)</span>
-<span class="n">rms_error</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">error</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RMS error in world points:&quot;</span><span class="p">,</span> <span class="n">rms_error</span><span class="p">)</span>
-
-<span class="c1"># With noise added to the image points, the optimization should still converge to a solution close to the original world points.</span>
-<span class="n">noised_image_points_1</span> <span class="o">=</span> <span class="n">image_points_1</span> <span class="o">+</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span>
-    <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">image_points_1</span><span class="o">.</span><span class="n">shape</span>
-<span class="p">)</span>
-<span class="n">noised_image_points_2</span> <span class="o">=</span> <span class="n">image_points_2</span> <span class="o">+</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span>
-    <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">image_points_2</span><span class="o">.</span><span class="n">shape</span>
-<span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="n">optimized_world_points_noised</span><span class="p">,</span> <span class="n">conv</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_chains_input_points_gn</span><span class="p">(</span>
-    <span class="n">seq_transforms</span><span class="o">=</span><span class="n">transforms</span><span class="p">,</span>
-    <span class="n">seq_chains</span><span class="o">=</span><span class="n">chains</span><span class="p">,</span>
-    <span class="n">seq_outputs</span><span class="o">=</span><span class="p">[</span><span class="n">noised_image_points_1</span><span class="p">,</span> <span class="n">noised_image_points_2</span><span class="p">],</span>
-    <span class="n">guess</span><span class="o">=</span><span class="n">world_points</span> <span class="o">+</span> <span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">world_points</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span>
-    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-    <span class="n">ftol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
-    <span class="n">gtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
-    <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span>
-    <span class="n">eps</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span>
-    <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">return_convergence</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">error_noised</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">optimized_world_points_noised</span> <span class="o">-</span> <span class="n">world_points</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">rms_error_noised</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">error_noised</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RMS error in world points with noise:&quot;</span><span class="p">,</span> <span class="n">rms_error_noised</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">transforms</span></a> <span class="o">=</span> <span class="p">[</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_1</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_2</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">chains</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">outputs</span></a> <span class="o">=</span> <span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">conv</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_autosummary/pycvcam.optimize_chains_input_points_gn.html#pycvcam.optimize_chains_input_points_gn" title="pycvcam.optimize_chains_input_points_gn"><span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_chains_input_points_gn</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">seq_transforms</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">transforms</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">seq_chains</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">chains</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">seq_outputs</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">outputs</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">guess</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">world_points</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ftol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">gtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">eps</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span>  <span class="c1"># Precision at 0.01 pixels projection (but add ftol, xtol, gtol to stop if cannot reach this precision)</span><span class="w">
+</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">return_convergence</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape (100,)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error</span></a><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">RMS error in world points:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># With noise added to the image points, the optimization should still converge to a solution close to the original world points.</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noised_image_points_1</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">image_points_1</span><span class="o">.</span><span class="n">shape</span></a><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noised_image_points_2</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">image_points_2</span><span class="o">.</span><span class="n">shape</span></a><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points_noised</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">conv</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_autosummary/pycvcam.optimize_chains_input_points_gn.html#pycvcam.optimize_chains_input_points_gn" title="pycvcam.optimize_chains_input_points_gn"><span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_chains_input_points_gn</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">seq_transforms</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">transforms</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">seq_chains</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">chains</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">seq_outputs</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noised_image_points_1</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noised_image_points_2</span></a><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">guess</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html#numpy.random.normal" title="numpy.random.normal"><span class="n">numpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">world_points</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ftol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">gtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="n">eps</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span><span class="w">
+</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span>    <span class="n">return_convergence</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error_noised</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points_noised</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_noised</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error_noised</span></a><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">RMS error in world points with noise:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_noised</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> Iteration    Total nfev   N points     Cost /point    Step norm /points   Optimality /points
-     0            1           100          5.538e+00                           5.341e+01
-     1            1           100          2.073e-05         1.800e-01         8.743e-02
+     0            1           100          5.345e+00                           5.433e+01
+     1            1           100          3.379e-05         1.750e-01         9.705e-02
 All points have converged, stopping optimization at iteration 1.
-RMS error in world points: 0.0003196927296624374
+RMS error in world points: 0.0003329659299323098
 
 
  Iteration    Total nfev   N points     Cost /point    Step norm /points   Optimality /points
-     0            1           100          6.670e+00                           5.612e+01
-     1            1           100          2.196e-01         5.747e-01         3.103e-01
-     2            2            78          2.486e-01         5.530e-03         2.994e-05
-     3            3            77          2.502e-01         9.356e-07         6.342e-10
+     0            1           100          6.987e+00                           6.056e+01
+     1            1           100          2.155e-01         5.264e-01         3.250e-01
+     2            2            81          2.393e-01         6.069e-03         3.139e-05
+     3            3            79          2.423e-01         1.907e-06         8.944e-10
 All points have converged, stopping optimization at iteration 3.
-RMS error in world points with noise: 0.5500164544295266
+RMS error in world points with noise: 0.5019745743779621
 </pre></div>
 </div>
 </section>
@@ -554,74 +582,73 @@ RMS error in world points with noise: 0.5500164544295266
 <h2>Extract the optimized world points from the Rays intersection<a class="headerlink" href="#extract-the-optimized-world-points-from-the-rays-intersection" title="Link to this heading">#</a></h2>
 <p>AN other method consist in computing the rays from the camera centers to the image points,
 and then optimizing the intersection point of these rays using the <code class="docutils literal notranslate"><span class="pre">optimize_rays_intersect</span></code> function.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">rays_1</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span><span class="p">(</span>
-    <span class="n">image_points</span><span class="o">=</span><span class="n">image_points_1</span><span class="p">,</span>
-    <span class="n">intrinsic</span><span class="o">=</span><span class="n">intrinsic</span><span class="p">,</span>
-    <span class="n">distortion</span><span class="o">=</span><span class="n">distortion</span><span class="p">,</span>
-    <span class="n">extrinsic</span><span class="o">=</span><span class="n">extrinsic_1</span><span class="p">,</span>
-    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;max_iterations&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-        <span class="s2">&quot;ftol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;gtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;xtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-    <span class="p">},</span>
-<span class="p">)</span>
-<span class="n">rays_2</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span><span class="p">(</span>
-    <span class="n">image_points</span><span class="o">=</span><span class="n">image_points_2</span><span class="p">,</span>
-    <span class="n">intrinsic</span><span class="o">=</span><span class="n">intrinsic</span><span class="p">,</span>
-    <span class="n">distortion</span><span class="o">=</span><span class="n">distortion</span><span class="p">,</span>
-    <span class="n">extrinsic</span><span class="o">=</span><span class="n">extrinsic_2</span><span class="p">,</span>
-    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;max_iterations&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-        <span class="s2">&quot;ftol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;gtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;xtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-    <span class="p">},</span>
-<span class="p">)</span>
-<span class="n">optimized_world_points_rays</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_rays_intersect</span><span class="p">([</span><span class="n">rays_1</span><span class="p">,</span> <span class="n">rays_2</span><span class="p">])</span>
-<span class="n">error_rays</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">optimized_world_points_rays</span> <span class="o">-</span> <span class="n">world_points</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">rms_error_rays</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">error_rays</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RMS error in world points from rays intersection:&quot;</span><span class="p">,</span> <span class="n">rms_error_rays</span><span class="p">)</span>
-
-<span class="n">rays_noise_1</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span><span class="p">(</span>
-    <span class="n">image_points</span><span class="o">=</span><span class="n">noised_image_points_1</span><span class="p">,</span>
-    <span class="n">intrinsic</span><span class="o">=</span><span class="n">intrinsic</span><span class="p">,</span>
-    <span class="n">distortion</span><span class="o">=</span><span class="n">distortion</span><span class="p">,</span>
-    <span class="n">extrinsic</span><span class="o">=</span><span class="n">extrinsic_1</span><span class="p">,</span>
-    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;max_iterations&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-        <span class="s2">&quot;ftol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;gtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;xtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-    <span class="p">},</span>
-<span class="p">)</span>
-<span class="n">rays_noise_2</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span><span class="p">(</span>
-    <span class="n">image_points</span><span class="o">=</span><span class="n">noised_image_points_2</span><span class="p">,</span>
-    <span class="n">intrinsic</span><span class="o">=</span><span class="n">intrinsic</span><span class="p">,</span>
-    <span class="n">distortion</span><span class="o">=</span><span class="n">distortion</span><span class="p">,</span>
-    <span class="n">extrinsic</span><span class="o">=</span><span class="n">extrinsic_2</span><span class="p">,</span>
-    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;max_iterations&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-        <span class="s2">&quot;ftol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;gtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-        <span class="s2">&quot;xtol&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
-    <span class="p">},</span>
-<span class="p">)</span>
-<span class="n">optimized_world_points_rays_noised</span> <span class="o">=</span> <span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_rays_intersect</span><span class="p">(</span>
-    <span class="p">[</span><span class="n">rays_noise_1</span><span class="p">,</span> <span class="n">rays_noise_2</span><span class="p">]</span>
-<span class="p">)</span>
-<span class="n">error_rays_noised</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span>
-    <span class="n">optimized_world_points_rays_noised</span> <span class="o">-</span> <span class="n">world_points</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
-<span class="p">)</span>
-<span class="n">rms_error_rays_noised</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">error_rays_noised</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;RMS error in world points from rays intersection with noise:&quot;</span><span class="p">,</span>
-    <span class="n">rms_error_rays_noised</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>RMS error in world points from rays intersection: 4.4454018757859106e-10
-RMS error in world points from rays intersection with noise: 0.5519418766234718
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_1</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_docs/compute_rays.html#pycvcam.compute_rays" title="pycvcam.compute_rays"><span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">image_points</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_1</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">extrinsic</span><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_1</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">max_iterations</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">ftol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">gtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">xtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_2</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_docs/compute_rays.html#pycvcam.compute_rays" title="pycvcam.compute_rays"><span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">image_points</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">image_points_2</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">extrinsic</span><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_2</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">max_iterations</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">ftol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">gtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">xtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points_rays</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_autosummary/pycvcam.optimize_rays_intersect.html#pycvcam.optimize_rays_intersect" title="pycvcam.optimize_rays_intersect"><span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_rays_intersect</span></a><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_1</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_2</span></a><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error_rays</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points_rays</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_rays</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error_rays</span></a><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">RMS error in world points from rays intersection:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_rays</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_noise_1</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_docs/compute_rays.html#pycvcam.compute_rays" title="pycvcam.compute_rays"><span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">image_points</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noised_image_points_1</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">extrinsic</span><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_1</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">max_iterations</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">ftol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">gtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">xtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_noise_2</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_docs/compute_rays.html#pycvcam.compute_rays" title="pycvcam.compute_rays"><span class="n">pycvcam</span><span class="o">.</span><span class="n">compute_rays</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">image_points</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noised_image_points_2</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_intrinsic.html#pycvcam.Cv2Intrinsic" title="pycvcam.Cv2Intrinsic"><span class="n">intrinsic</span></a><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/zernike_distortion.html#pycvcam.ZernikeDistortion" title="pycvcam.ZernikeDistortion"><span class="n">distortion</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">extrinsic</span><span class="o">=</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/cv2_extrinsic.html#pycvcam.Cv2Extrinsic" title="pycvcam.Cv2Extrinsic"><span class="n">extrinsic_2</span></a><span class="p">,</span><span class="w">
+</span>    <span class="n">inverse_distortion_kwargs</span><span class="o">=</span><span class="p">{</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">max_iterations</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">ftol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">gtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">xtol</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points_rays_noised</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-function reference internal" href="../_autosummary/pycvcam.optimize_rays_intersect.html#pycvcam.optimize_rays_intersect" title="pycvcam.optimize_rays_intersect"><span class="n">pycvcam</span><span class="o">.</span><span class="n">optimize_rays_intersect</span></a><span class="p">(</span><span class="w">
+</span>    <span class="p">[</span><a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_noise_1</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-pycvcam sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_docs/rays.html#pycvcam.Rays" title="pycvcam.Rays"><span class="n">rays_noise_2</span></a><span class="p">]</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error_rays_noised</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">optimized_world_points_rays_noised</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">world_points</span></a><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_rays_noised</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">numpy</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">error_rays_noised</span></a><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">RMS error in world points from rays intersection with noise:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_rays_noised</span></a><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>RMS error in world points from rays intersection: 4.1352808603973425e-10
+RMS error in world points from rays intersection with noise: 0.5026535305438118
 </pre></div>
 </div>
 </section>
@@ -633,24 +660,23 @@ transformation chains can provide a more accurate solution, especially when the 
 while the optimization of the rays intersection can be more robust to noise but may have a higher error in the estimated world points.</p>
 <p>The first method can avoid inverse transformations computation.
 The second is faster to compute but can be less accurate.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RMS error in world points from chains optimization:&quot;</span><span class="p">,</span> <span class="n">rms_error</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RMS error in world points from rays intersection:&quot;</span><span class="p">,</span> <span class="n">rms_error_rays</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;RMS error in world points from chains optimization with noise:&quot;</span><span class="p">,</span> <span class="n">rms_error_noised</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span>
-    <span class="s2">&quot;RMS error in world points from rays intersection with noise:&quot;</span><span class="p">,</span>
-    <span class="n">rms_error_rays_noised</span><span class="p">,</span>
-<span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">RMS error in world points from chains optimization:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">RMS error in world points from rays intersection:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_rays</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">RMS error in world points from chains optimization with noise:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_noised</span></a><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">RMS error in world points from rays intersection with noise:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">rms_error_rays_noised</span></a><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>RMS error in world points from chains optimization: 0.0003329659299323098
+RMS error in world points from rays intersection: 4.1352808603973425e-10
+RMS error in world points from chains optimization with noise: 0.5019745743779621
+RMS error in world points from rays intersection with noise: 0.5026535305438118
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>RMS error in world points from chains optimization: 0.0003196927296624374
-RMS error in world points from rays intersection: 4.4454018757859106e-10
-RMS error in world points from chains optimization with noise: 0.5500164544295266
-RMS error in world points from rays intersection with noise: 0.5519418766234718
-</pre></div>
-</div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.018 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.017 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-docs-source-gallery-optimize-world-points-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/84365dd89eb4a1e09fb5f09e65bf939d/optimize_world_points.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">optimize_world_points.ipynb</span></code></a></p>
@@ -701,7 +727,7 @@ RMS error in world points from rays intersection with noise: 0.5519418766234718
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -711,8 +737,8 @@ RMS error in world points from rays intersection with noise: 0.5519418766234718
     class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizing-input-points-from-two-images-projections">Optimizing Input Points from Two Images Projections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extract-the-optimized-world-points-from-the-rays-intersection">Extract the optimized world points from the Rays intersection</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusion</a></li>
@@ -720,13 +746,13 @@ RMS error in world points from rays intersection with noise: 0.5519418766234718
   </nav></div>
 
   <div class="sidebar-secondary-item">
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="../_sources/_gallery/optimize_world_points.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div></div>
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/_gallery/optimize_world_points.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
 
 </div></div>
               
@@ -741,8 +767,8 @@ RMS error in world points from rays intersection with noise: 0.5519418766234718
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -763,7 +789,6 @@ RMS error in world points from rays intersection with noise: 0.5519418766234718
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
   </p>
 </div>
       
@@ -776,7 +801,7 @@ RMS error in world points from rays intersection with noise: 0.5519418766234718
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>
