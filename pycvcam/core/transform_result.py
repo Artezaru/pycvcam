@@ -1,16 +1,20 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
 
 from dataclasses import dataclass, field
 from typing import Optional, Dict, Tuple, List
@@ -22,46 +26,62 @@ class TransformResult:
     r"""
     A class to represent the result of a transformation.
 
-    This class is used to store the results of a transformation, including the transformed points and the Jacobian matrices.
+    This class is used to store the results of a transformation, including the
+    transformed points and the Jacobian matrices.
 
     .. seealso::
 
-        - :class:`pycvcam.core.Transform` for the base class of all transformations.
-        - :meth:`pycvcam.core.Transform.transform` for applying the transformation to points.
-        - :meth:`pycvcam.core.Transform.inverse_transform` for applying the inverse transformation to points (``output_dim`` and ``input_dim`` are swapped).
+        - :class:`pycvcam.Transform` for the base class of all transformations.
+        - :meth:`pycvcam.Transform.transform` for applying the transformation to points.
+        - :meth:`pycvcam.Transform.inverse_transform` for applying the inverse
+          transformation to points (``output_dim`` and ``input_dim`` are swapped).
 
-    For a transformation from :math:`\mathbb{R}^{\text{input\_dim}}` to :math:`\mathbb{R}^{\text{output\_dim}}`, the input points are assumed to have shape (..., input_dim) and the output points will have shape (..., output_dim).
+    For a transformation from :math:`\mathbb{R}^{\text{input dim}}` to
+    :math:`\mathbb{R}^{\text{output dim}}`, the input points are assumed to have
+    shape (..., input_dim) and the output points will have shape (..., output_dim).
 
-    The Jacobian matrices are computed with respect to the input points and the parameters of the transformation:
+    The Jacobian matrices are computed with respect to the input points and the
+    parameters of the transformation:
 
     - The Jacobian with respect to the input points has shape (..., output_dim, input_dim).
-    - The Jacobian with respect to the parameters has shape (..., output_dim, n_params), where n_params is the number of parameters of the transformation.
+    - The Jacobian with respect to the parameters has shape (..., output_dim, n_params),
+      where n_params is the number of parameters of the transformation.
 
     .. note::
 
-        If ``transpose`` is set to True during the transformation, the output points will have shape (output_dim, ...) instead of (..., output_dim), same for the Jacobian matrices (ie. shape (output_dim, ..., input_dim) and (output_dim, ..., n_params) respectively).
+        If ``transpose`` is set to True during the transformation, the output points
+        will have shape (output_dim, ...) instead of (..., output_dim), same for the
+        Jacobian matrices (ie. shape (output_dim, ..., input_dim) and
+        (output_dim, ..., n_params) respectively).
 
     Attributes
     ----------
     transformed_points : numpy.ndarray
         The transformed points after applying the transformation.
+        Can be accessed using the ``x`` alias.
         Shape (..., output_dim).
 
     jacobian_dx : Optional[numpy.ndarray]
         The Jacobian matrix with respect to the input points.
+        Can be None if not computed and accessed using the ``dx`` alias.
         Shape (..., output_dim, input_dim).
 
     jacobian_dp : Optional[numpy.ndarray]
         The Jacobian matrix with respect to the parameters of the transformation.
+        Can be None if not computed and accessed using the ``dp`` alias.
         Shape (..., output_dim, n_params).
 
     transpose : bool
-        If True, the output points and Jacobian matrices will have shape (output_dim, ...) instead of (..., output_dim). True if set during the transformation, otherwise False.
+        If True, the output points and Jacobian matrices will have shape (output_dim, ...)
+        instead of (..., output_dim). True if set during the transformation, otherwise False.
 
 
     Jacobians Short-hand Notations
     -------------------------------
-    Short-hand notations for the Jacobian matrices can be added to the :class:`TransformResult` class using the :meth:`add_jacobian` method. This allows adding custom views of the ``jacobian_dp`` matrix with respect to the parameters of the transformation.
+    Short-hand notations for the Jacobian matrices can be added to the
+    :class:`TransformResult` class using the :meth:`add_jacobian` method.
+    This allows adding custom views of the ``jacobian_dp`` matrix with respect
+    to the parameters of the transformation.
 
     .. code-block:: python
 
@@ -73,7 +93,9 @@ class TransformResult:
 
     Aliases for Transformed Points
     -------------------------------
-    Aliases can be added to the :class:`TransformResult` class to provide more convenient access to the transformed points, depending on the context of the transformation, via the :meth:`add_alias` method.
+    Aliases can be added to the :class:`TransformResult` class to provide more convenient
+    access to the transformed points, depending on the context of the transformation,
+    via the :meth:`add_alias` method.
 
     .. code-block:: python
 
@@ -82,8 +104,12 @@ class TransformResult:
 
         result.image_points  # Returns the transformed_points array
 
-    By default ``x`` is an alias for the transformed points, but additional aliases can be added using the :meth:`add_alias` method.
-    This allows to access the transformed points using a more convenient name depending on the context of the transformation (e.g., "image_points" for transformations related to image processing, "world_points" for transformations related to 3D world coordinates, etc.).
+    By default ``x`` is an alias for the transformed points, but additional aliases can
+    be added using the :meth:`add_alias` method.
+    This allows to access the transformed points using a more convenient name depending
+    on the context of the transformation (e.g., "image_points" for transformations
+    related to image processing, "world_points" for transformations related to 3D
+    world coordinates, etc.).
 
     """
 
@@ -103,13 +129,28 @@ class TransformResult:
         """
         return self.transformed_points
 
+    @property
+    def dx(self):
+        r"""
+        Alias for the Jacobian matrix with respect to the input points.
+        """
+        return self.jacobian_dx
+
+    @property
+    def dp(self):
+        r"""
+        Alias for the Jacobian matrix with respect to the parameters of the transformation.
+        """
+        return self.jacobian_dp
+
     def add_jacobian(
         self, name: str, start: int, end: int, doc: Optional[str] = None
     ) -> None:
         r"""
         Add a custom view of the ``jacobian_dp`` matrix to the :class:`TransformResult` object.
 
-        This method allows to add custom views of the ``jacobian_dp`` matrix with respect to the parameters of the transformation.
+        This method allows to add custom views of the ``jacobian_dp`` matrix with respect
+        to the parameters of the transformation.
         The custom Jacobian can be accessed using the :obj:`name` attribute.
 
         Parameters
@@ -152,7 +193,8 @@ class TransformResult:
         r"""
         Add an alias for the transformed points in the :class:`TransformResult` object.
 
-        This method allows to add an alias for the transformed points, which can be used to access the transformed points using a more convenient name.
+        This method allows to add an alias for the transformed points, which can be used
+        to access the transformed points using a more convenient name.
 
         Parameters
         ----------
@@ -193,7 +235,8 @@ class TransformResult:
         r"""
         Print the descriptions of the properties and custom Jacobian views.
 
-        This method prints the names and documentation strings of the custom Jacobian views added to the :class:`TransformResult` object.
+        This method prints the names and documentation strings of the custom Jacobian
+        views added to the :class:`TransformResult` object.
         """
         print(
             "transformed_points: The transformed points after applying the transformation with shape (..., output_dim)"
@@ -209,6 +252,7 @@ class TransformResult:
             "jacobian_dp: The Jacobian matrix with respect to the parameters of the transformation with shape (..., output_dim, n_params) [or None if not computed]"
         )
         for name, (start, end, doc) in self._custom_jacobians.items():
-            print(
-                f"jacobian_{name}: {doc if doc is not None else 'No description provided'} with shape (..., output_dim, {end - start}) [or None if not computed], view of jacobian_dp[..., {start}:{end}]"
-            )
+            out = f"jacobian_{name}: Custom view of jacobian_dp[..., {start}:{end}]"
+            out += f" with shape (..., output_dim, {end - start}) [or None if not computed],"
+            out += f" view of jacobian_dp[..., {start}:{end}]"
+            print(out)

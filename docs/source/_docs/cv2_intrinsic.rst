@@ -1,66 +1,68 @@
 .. currentmodule:: pycvcam
 
-pycvcam.Cv2Intrinsic
-=============================
+Cv2Intrinsic Class
+==================
 
 .. contents:: Table of Contents
    :local:
    :depth: 2
    :backlinks: top
-
-Cv2Intrinsic Class
----------------------
+   
+Overview
+--------
 
 .. autoclass:: Cv2Intrinsic
+   :no-members:
 
+Instantiation
+-------------
 
-Instantiate a Cv2Intrinsic object
------------------------------------
+The :class:`pycvcam.Cv2Intrinsic` class can be instantiated in two ways:
 
-The :class:`pycvcam.Cv2Intrinsic` class can be instantiated using :
-
-- a :math:`3 \times 3` intrinsic matrix.
+- **From a 3×3 intrinsic matrix** using the classmethod :meth:`from_matrix`.
+- **From a parameter vector** using the classmethod :meth:`from_vector`.
 
 .. autosummary::
    :toctree: ../_autosummary/
 
    Cv2Intrinsic.from_matrix
+   Cv2Intrinsic.from_vector
 
+Accessing Parameters
+--------------------
 
+The intrinsic parameters and constants can be accessed via the base class
+:class:`pycvcam.core.Transform`:
 
-Accessing the parameters of Cv2Intrinsic objects
--------------------------------------------------
+- ``parameters``: returns a vector of intrinsic parameters `[f_x, f_y, c_x, c_y]`.
+- ``constants``: returns any constants (none for Cv2Intrinsic).
 
-The ``parameters`` and ``constants`` properties can be accessing using :class:`pycvcam.core.Transform` methods.
-Some additional convenience methods are provided to access commonly used parameters of the Cv2Intrinsic model:
-
-.. seealso::
-
-    - :meth:`pycvcam.core.Transform.parameters`
-    - :meth:`pycvcam.core.Transform.constants`
+Convenience properties are provided for direct access:
 
 .. autosummary::
    :toctree: ../_autosummary/
 
    Cv2Intrinsic.focal_length_x
    Cv2Intrinsic.focal_length_y
-   Cv2Intrinsic.intrinsic_matrix
-   Cv2Intrinsic.intrinsic_vector
    Cv2Intrinsic.principal_point_x
    Cv2Intrinsic.principal_point_y
+   Cv2Intrinsic.intrinsic_matrix
+   Cv2Intrinsic.intrinsic_vector
 
+Performing Projections
+----------------------
 
-Performing projections with Cv2Intrinsic objects
--------------------------------------------------
+Use the ``transform`` and ``inverse_transform`` methods from
+:class:`pycvcam.core.Transform` to perform intrinsic projections:
 
-The ``transform`` and ``inverse_transform`` methods can be used to perform intrinsic transformations using the Cv2Intrinsic model (as described in the :class:`pycvcam.core.Transform` documentation).
+- ``transform``: maps ``distorted_points`` → ``image_points``.
+- ``inverse_transform``: maps ``image_points`` → ``distorted_points``.
 
-.. seealso::
+Jacobians with respect to the input points and intrinsic parameters
+can be computed by enabling the ``dx`` and ``dp`` flags:
 
-    - :meth:`pycvcam.core.Transform.transform`
-    - :meth:`pycvcam.core.Transform.inverse_transform`
-
-The implementation of theses transformations and more details on the options available can be found in the following methods:
+- ``dx=True``: compute ∂image_points / ∂distorted_points
+- ``dp=True``: compute ∂image_points / ∂intrinsic_parameters
 
 .. autosummary::
    :toctree: ../_autosummary/
@@ -68,11 +70,10 @@ The implementation of theses transformations and more details on the options ava
    Cv2Intrinsic._transform
    Cv2Intrinsic._inverse_transform
 
-
-
 Examples
 --------
-Create an intrinsic object with a given intrinsic matrix:
+
+Create an intrinsic object from a matrix:
 
 .. code-block:: python
 
@@ -80,41 +81,37 @@ Create an intrinsic object with a given intrinsic matrix:
    from pycvcam import Cv2Intrinsic
 
    intrinsic_matrix = numpy.array([[1000, 0, 320],
-                                 [0, 1000, 240],
-                                 [0, 0, 1]])
+                                   [0, 1000, 240],
+                                   [0,    0,   1]])
    intrinsic = Cv2Intrinsic.from_matrix(intrinsic_matrix)
 
-Then you can use the intrinsic object to transform ``distorted_points`` to ``image_points``:
+Transform distorted points to image points:
 
 .. code-block:: python
 
    distorted_points = numpy.array([[100, 200],
-                                 [150, 250],
-                                 [200, 300]]) # Shape (n_points, 2)
-   result = intrinsic.transform(distorted_points)
-   image_points = result.image_points # Shape (n_points, 2)
-   print(image_points)
+                                   [150, 250],
+                                   [200, 300]])
 
-You can also access to the jacobian of the intrinsic transformation:
+   # Forward projection
+   result = intrinsic.transform(distorted_points)
+   image_points = result.image_points
+   print("Image points:\n", image_points)
+
+Compute Jacobians:
 
 .. code-block:: python
 
    result = intrinsic.transform(distorted_points, dx=True, dp=True)
-   image_points_dx = result.jacobian_dx  # Jacobian of the image points with respect to the distorted points
-   image_points_dp = result.jacobian_dp  # Jacobian of the image points with respect to the intrinsic parameters
-   print(image_points_dx)
+   jacobian_dx = result.jacobian_dx
+   jacobian_dp = result.jacobian_dp
+   print("Jacobian w.r.t input points:\n", jacobian_dx)
+   print("Jacobian w.r.t intrinsic parameters:\n", jacobian_dp)
 
-The inverse transformation can be computed using the `inverse_transform` method:
+Inverse transformation:
 
 .. code-block:: python
 
    inverse_result = intrinsic.inverse_transform(image_points, dx=True, dp=True)
-   distorted_points = inverse_result.distorted_points  # Shape (n_points, 2)
-   print(distorted_points)
-
-.. seealso::
-
-   For more information about the transformation process, see:
-
-   - :meth:`pycvcam.Cv2Intrinsic._transform` to transform the ``distorted_points`` to ``image_points``.
-   - :meth:`pycvcam.Cv2Intrinsic._inverse_transform` to transform the ``image_points`` back to ``distorted_points``.
+   recovered_distorted = inverse_result.distorted_points
+   print("Recovered distorted points:\n", recovered_distorted)

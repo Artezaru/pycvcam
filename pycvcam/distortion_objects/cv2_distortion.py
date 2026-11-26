@@ -1,44 +1,53 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
 
-from typing import Optional, Tuple, List
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
+from __future__ import annotations
+from typing import Optional, Tuple, List, ClassVar
 from numpy.typing import ArrayLike
 import numpy
-from numbers import Number, Integral
+from numbers import Real, Integral
 import cv2
 
-from ..core import Distortion
+from ..core.distortion import Distortion
 
 
 class Cv2Distortion(Distortion):
     r"""
-
-    Subclass of the :class:`pycvcam.core.Distortion` class that represents the OpenCV distortion model.
+    Subclass of the :class:`pycvcam.Distortion` class that represents the OpenCV 
+    distortion model.
 
     .. note::
 
-        This class represents the distortion transformation, which is the middle step of the process from the ``world_points`` to the ``image_points``.
+        This class represents the distortion transformation, which is the middle step 
+        of the process from the ``world_points`` to the ``image_points``.
 
-    The ``Cv2Distortion`` model in the OpenCV model with radial, tangential and prism distortion.
+    The ``Cv2Distortion`` model in the OpenCV model with radial, tangential and prism 
+    distortion.
 
-    Lets consider ``normalized_points`` in the camera normalized coordinate system :math:`\vec{x}_n = (x_n, y_n)`, the corresponding ``distorted_points`` in the camera normalized coordinate system are given :math:`\vec{x}_d` can be obtained by :
+    Let :math:`\vec{x}_n = (x_n, y_n)` be a point in normalized camera
+    coordinates. The distorted point :math:`\vec{x}_d = (x_d, y_d)` is obtained
+    by applying the OpenCV distortion model.
+
+    Radial, tangential, and thin prism distortions are defined as:
 
     .. math::
 
-        \vec{x}_d = \text{distort}(\vec{x}_n, \lambda_1, \lambda_2, \lambda_3, \ldots)
-
-    The model of OpenCV is the following one:
+        r^2 = x_n^2 + y_n^2
 
     .. math::
 
@@ -48,73 +57,89 @@ class Cv2Distortion(Distortion):
         \end{bmatrix}
         =
         \begin{bmatrix}
-        x_n \frac{1+k_1 r^2 + k_2 r^4 + k_3 r^6}{1 + k_4 r^2 + k_5 r^4 + k_6 r^6} + 2p_1 x_n y_n + p_2 (r^2 + 2x_n^2) + s_1 r^2 + s_2 r^4 \\
-        y_n \frac{1+k_1 r^2 + k_2 r^4 + k_3 r^6}{1 + k_4 r^2 + k_5 r^4 + k_6 r^6} + p_1 (r^2 + 2y_n^2) + 2p_2 x_n y_n + s_3 r^2 + s_4 r^4
+        x_n \frac{1+k_1 r^2 + k_2 r^4 + k_3 r^6}{1 + k_4 r^2 + k_5 r^4 + k_6 r^6}
+        + 2p_1 x_n y_n + p_2 (r^2 + 2x_n^2)
+        + s_1 r^2 + s_2 r^4
+        \\
+        y_n \frac{1+k_1 r^2 + k_2 r^4 + k_3 r^6}{1 + k_4 r^2 + k_5 r^4 + k_6 r^6}
+        + p_1 (r^2 + 2y_n^2) + 2p_2 x_n y_n
+        + s_3 r^2 + s_4 r^4
         \end{bmatrix}
 
-    where :math:`r^2 = x_n^2 + y_n^2` and :math:`k_i` are the radial distortion coefficients, :math:`p_i` are the tangential distortion coefficients and :math:`s_i` are the thin prism distortion coefficients.
+    where
 
-    Then a perspective transformation is applied using :math:`\tau_x` and :math:`\tau_y` to obtain the final distorted points.
+    - :math:`k_i` are the radial distortion coefficients,
+    - :math:`p_i` are the tangential distortion coefficients,
+    - :math:`s_i` are the thin prism distortion coefficients.
+
+    When tilt parameters :math:`(\tau_x, \tau_y)` are present, an additional
+    perspective transformation is applied using the rotation matrix
+    :math:`R(\tau)`:
 
     .. math::
 
+        R(\tau) =
         \begin{bmatrix}
-        x_d \\
-        y_d \\
-        1
+        \cos(\tau_y) & \sin(\tau_x)\sin(\tau_y) & -\cos(\tau_x)\sin(\tau_y) \\
+        0 & \cos(\tau_x) & \sin(\tau_x) \\
+        \sin(\tau_y) & -\sin(\tau_x)\cos(\tau_y) & \cos(\tau_x)\cos(\tau_y)
         \end{bmatrix}
-        =
-        \begin{bmatrix}
-        R_{33}(\tau) & 0 & -R_{13}(\tau) \\
-        0 & R_{33}(\tau) & -R_{23}(\tau) \\
-        0 & 0 & 1
-        \end{bmatrix}
-        R(\tau)
-        \begin{bmatrix}
-        x_d \\
-        y_d \\
-        1
-        \end{bmatrix}
-    
-    where :
 
-    .. math::
-
-        R(\tau) = \begin{bmatrix}
-        cos(\tau_y) & sin(\tau_x)sin(\tau_y) & -cos(\tau_x)sin(\tau_y) \\
-        0 & cos(\tau_x) & sin(\tau_x) \\
-        sin(\tau_y) & -sin(\tau_x)cos(\tau_y) & cos(\tau_x)cos(\tau_y)
-        \end{bmatrix}
-    
-    and :math:`R_{ij}(\tau)` are the elements of the rotation matrix.
+    The distorted homogeneous coordinates are then obtained by applying the
+    tilt projection described in the OpenCV documentation.
 
     .. seealso::
 
-        - https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html for the OpenCV documentation
+        OpenCV calibration documentation:
+        https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html
 
-    OpenCV can use various models for distortion,
+    OpenCV supports several distortion configurations depending on the number
+    of parameters:
 
-    - N = 4 parameters : :math:`(k_1, k_2, p_1, p_2)` : radial and tangential distortion
-    - N = 5 parameters : :math:`(k_1, k_2, p_1, p_2, k_3)` : radial and tangential distortion with third order radial distortion
-    - N = 8 parameters : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6)` : radial and tangential distortion with fractional radial distortion
-    - N = 12 parameters : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6, s_1, s_2, s_3, s_4)` : radial and tangential distortion with thin prism distortion
-    - N = 14 parameters : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6, s_1, s_2, s_3, s_4, \tau_x, \tau_y)` : radial and tangential distortion with thin prism distortion and perspective transformation
+    - **N = 0** : no distortion
+    - **N = 4** : :math:`(k_1, k_2, p_1, p_2)` — radial and tangential distortion
+    - **N = 5** : :math:`(k_1, k_2, p_1, p_2, k_3)` — additional radial term
+    - **N = 8** : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6)` — rational radial model
+    - **N = 12** : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6, s_1, s_2, s_3, s_4)`
+      — adds thin prism distortion
+    - **N = 14** : previous parameters plus :math:`(\tau_x, \tau_y)` — tilt distortion
+    
+        
+    .. important::
+    
+        To update the number of parameters after initialization, set the ``n_params`` property. 
+        The internal parameters array will be set to ``None`` after changing the number of parameters, 
+        and must be re-initialized with the new number of parameters before use.
+        
+        During instantiation:
+        
+        - If both ``parameters`` and ``n_params`` are provided, the length of 
+          ``parameters`` must match ``n_params``.
+        - If only ``n_params`` is provided, the parameters array will be None and must 
+          be set before use. 
+        - If only ``parameters`` is provided, the number of parameters is 
+          inferred from the length of the array.
+        - If neither is provided, ``n_params`` defaults to 0 
+          and the parameters array is None.
 
-    If the number of input parameters is not equal to the number of parameters required by the model, the other parameters are set to 0.
-
-    .. warning::
-
-        If the number of parameters ``n_params`` is given during instantiation, the given parameters are truncated or extended to the given number of parameters.
 
     Parameters
     ----------
     parameters : Optional[ArrayLike], optional
-        The parameters of the distortion transformation. It should be a numpy array of shape (n_params,) containing the distortion coefficients ordered as described above. Default is None, which means no distortion is setted.
+        Distortion parameters of shape ``(n_params,)`` ordered according to
+        the selected OpenCV model.
 
-    n_params : Optional[Integral], optional
-        The number of parameters for the distortion model. If not specified, it will be inferred from the shape of the `parameters` array.
+        If ``None`` (default), the parameters can be set later.
 
+    constants : Optional[ArrayLike], optional
+        Must be ``None`` or empty, as this model does not use constants.
+
+    n_params : Optional[int], optional
+        Number of parameters of the distortion model. If not specified,
+        it is inferred from the length of ``parameters``.
     """
+
+    _n_constants: ClassVar[int] = 0
 
     def __init__(
         self,
@@ -122,139 +147,78 @@ class Cv2Distortion(Distortion):
         constants: Optional[None] = None,
         n_params: Optional[Integral] = None,
     ) -> None:
-        if constants is not None:
-            raise ValueError(
-                "Cv2Distortion model has no constants, must be set to None."
-            )
-        # Initialize the Transform base class
-        super().__init__(parameters=parameters, constants=None)
-        if n_params is not None:
+        self._parameters = None
+        self._n_params = None
+
+        if parameters is None and n_params is None:
+            self.n_params = 0
+        elif parameters is not None and n_params is None:
+            parameters = numpy.asarray(parameters, dtype=numpy.float64)
+            if parameters.ndim != 1:
+                raise ValueError("Parameters should be a 1D array.")
+            self.n_params = parameters.size
+        elif parameters is None and n_params is not None:
             self.n_params = n_params
+        else:
+            self.n_params = n_params
+
+        # Initialize the Transform base class
+        super().__init__(parameters=parameters, constants=constants)
+
+    def copy(self) -> Cv2Distortion:
+        r"""
+        Return a deep copy of the transformation with the same parameters and constants.
+
+        Returns
+        -------
+        Cv2Distortion
+            A deep copy of the transformation,  with the same parameters and constants.
+
+        """
+        parameters = self.parameters.copy() if self.parameters is not None else None
+        constants = self.constants.copy() if self.constants is not None else None
+        n_params = self.n_params
+        return self.__class__(
+            parameters=parameters, constants=constants, n_params=n_params
+        )
 
     # =============================================
     # Overwrite some properties from the base class
     # =============================================
     @property
-    def parameters(self) -> Optional[numpy.ndarray]:
-        r"""
-        Get or set the parameters of the distortion model.
-
-        If None, no distortion is applied.
-
-        The number of parameters should be 4, 5, 8, 12 or 14.
-        If the number of input parameters is not equal to the number of parameters required by the model, the other parameters are set to 0.
-
-        The parameters are set in the following order:
-
-        - N = 0 parameters : similar than None
-        - N = 4 parameters : :math:`(k_1, k_2, p_1, p_2)` : radial and tangential distortion
-        - N = 5 parameters : :math:`(k_1, k_2, p_1, p_2, k_3)` : radial and tangential distortion with third order radial distortion
-        - N = 8 parameters : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6)` : radial and tangential distortion with fractional radial distortion
-        - N = 12 parameters : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6, s_1, s_2, s_3, s_4)` : radial and tangential distortion with thin prism distortion
-        - N = 14 parameters : :math:`(k_1, k_2, p_1, p_2, k_3, k_4, k_5, k_6, s_1, s_2, s_3, s_4, \tau_x, \tau_y)` : radial and tangential distortion with thin prism distortion and perspective transformation
-
-        Parameters
-        ----------
-        parameters : ArrayLike, optional
-            The parameters of the distortion model. If None, no distortion is applied. The default is None.
-
-        Raises
-        -------
-        ValueError
-            If the parameters is not a 1D numpy array.
-            If more than 14 parameters are given.
-        """
-        return self._parameters
-
-    @parameters.setter
-    def parameters(self, parameters: Optional[ArrayLike]) -> None:
-        if parameters is not None:
-            parameters = numpy.asarray(parameters, dtype=numpy.float64)
-            if parameters.ndim != 1:
-                raise ValueError("The parameters should be a 1D numpy array.")
-            if parameters.size > 14:
-                raise ValueError(
-                    "The number of parameters of CV2 distortion should be less than or equal to 14."
-                )
-            # Extend the number of parameters to a valid number
-            valid_sizes = [0, 4, 5, 8, 12, 14]
-            index = 0
-            while valid_sizes[index] < parameters.size:
-                index += 1
-            n_params = valid_sizes[index]
-            # Extend the parameters to the next valid size
-            if n_params > parameters.size:
-                parameters = numpy.concatenate(
-                    (parameters, numpy.zeros(n_params - parameters.size))
-                )
-            # Set to None if the number of parameters is 0
-            if parameters.size == 0:
-                parameters = None
-        self._parameters = parameters
-
-    @property
-    def constants(self) -> Optional[numpy.ndarray]:
-        r"""
-        Always returns None for the Cv2Distortion class, as it does not have any constants.
-        """
-        return None
-
-    @constants.setter
-    def constants(self, value: Optional[numpy.ndarray]) -> None:
-        if value is not None:
-            raise ValueError(
-                "Cv2Distortion model has no constants, must be set to None."
-            )
-        self._constants = None
-
-    @property
     def n_params(self) -> int:
         r"""
-        Get or set the number of parameters of the distortion model.
+        [Get/Set] the number of parameters of the distortion model.
 
-        The given number of parameters must be in [0, 4, 5, 8, 12, 14].
+        .. important::
 
-        If the given number of parameters is less than the current number of parameters, the parameters are truncated.
-        If the given number of parameters is greater than the current number of parameters, the parameters are extended with zeros.
+            Setting this property will reset the parameters array to ``None``.
 
         Returns
         -------
         int
             The number of parameters of the distortion model.
         """
-        if self.parameters is None:
-            return 0
-        else:
-            return self.parameters.size
+        return self._n_params
 
     @n_params.setter
     def n_params(self, value: Integral) -> None:
         if not isinstance(value, Integral):
             raise TypeError("The number of parameters should be an integer.")
-        if value not in [0, 4, 5, 8, 12, 14]:
+        if int(value) not in [0, 4, 5, 8, 12, 14]:
             raise ValueError(
                 "The number of parameters should be in [0, 4, 5, 8, 12, 14]."
             )
 
-        # If parameters is None, create a new array of zeros
-        if self.parameters is None:
-            self.parameters = numpy.zeros(value)
-            return
-
-        # Update the number of parameters instead of creating a new array
-        if value == 0:
-            self.parameters = None
-        elif value < self.n_params:
-            self.parameters = self.parameters[:value]
-        elif value > self.n_params:
-            self.parameters = numpy.concatenate(
-                (self.parameters, numpy.zeros(value - self.n_params))
-            )
+        self._n_params = int(value)
+        self.parameters = (
+            None  # Reset parameters when changing the number of parameters
+        )
 
     @property
     def parameter_names(self) -> List[str]:
         r"""
-        Get the names of the parameters of the distortion transformation : ["k_1", "k_2", "p_1", "p_2", "k_3", ...]
+        [Get] the names of the parameters of the distortion transformation : ["k_1", "k_2", "p_1", "p_2", "k_3", ...]
 
         Returns
         -------
@@ -280,797 +244,628 @@ class Cv2Distortion(Distortion):
         return params[: self.n_params]
 
     @property
-    def constant_names(self) -> List[str]:
-        r"""
-        Always returns an empty list for the Cv2Distortion class, as it does not have any constants.
-        """
-        return []
-
-    def is_set(self) -> bool:
-        r"""
-        Check if the distortion parameters are set (always True for Cv2Distortion).
-
-        Returns
-        -------
-        bool
-            True if the distortion parameters are set, False otherwise.
-        """
-        return True
+    def n_constants(self):
+        return self._n_constants
 
     # =================================================================
     # Distortion Model Coefficients
     # =================================================================
     @property
-    def k1(self) -> float:
+    def k1(self) -> Optional[float]:
         r"""
-        Get the first radial distortion coefficient.
+        [Get/Set] the first radial distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 4.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+
+        Parameters
+        ----------
+        value : Real
+            The first radial distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The first radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
         """
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before getting the k1 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[0]
 
     @k1.setter
-    def k1(self, value: float) -> None:
-        r"""
-        Set the first radial distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The first radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def k1(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before setting the k1 value."
             )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the k1 value."
+            )
         self.parameters[0] = float(value)
 
     @property
-    def k2(self) -> float:
+    def k2(self) -> Optional[float]:
         r"""
-        Get the second radial distortion coefficient.
+        [Get/Set] the second radial distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 4.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The second radial distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The second radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
         """
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before getting the k2 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[1]
 
     @k2.setter
-    def k2(self, value: float) -> None:
-        r"""
-        Set the second radial distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The second radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def k2(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before setting the k2 value."
             )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the k2 value."
+            )
         self.parameters[1] = float(value)
 
     @property
-    def p1(self) -> float:
+    def p1(self) -> Optional[float]:
         r"""
-        Get the first tangential distortion coefficient.
+        [Get/Set] the first tangential distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 4.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The first tangential distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The first tangential distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
         """
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before getting the p1 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[2]
 
     @p1.setter
-    def p1(self, value: float) -> None:
-        r"""
-        Set the first tangential distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The first tangential distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def p1(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before setting the p1 value."
             )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the p1 value."
+            )
         self.parameters[2] = float(value)
 
     @property
-    def p2(self) -> float:
+    def p2(self) -> Optional[float]:
         r"""
-        Get the second tangential distortion coefficient.
+        [Get/Set] the second tangential distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 4.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The second tangential distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The second tangential distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
         """
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before getting the p2 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[3]
 
     @p2.setter
-    def p2(self, value: float) -> None:
-        r"""
-        Set the second tangential distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 4.
-            Set the number of parameters to 4 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The second tangential distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 4.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def p2(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 4:
             raise ValueError(
                 "The number of parameters is less than 4. Set the number of parameters to 4 or more before setting the p2 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the p2 value."
             )
         self.parameters[3] = float(value)
 
     @property
     def k3(self) -> Optional[float]:
         r"""
-        Get the third radial distortion coefficient.
+        [Get/Set] the third radial distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 5.
-            Set the number of parameters to 5 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 5.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The third radial distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The third radial distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 5.
         """
         if self.n_params < 5:
             raise ValueError(
                 "The number of parameters is less than 5. Set the number of parameters to 5 or more before getting the k3 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[4]
 
     @k3.setter
-    def k3(self, value: float) -> None:
-        r"""
-        Set the third radial distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 5.
-            Set the number of parameters to 5 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The third radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 5.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def k3(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 5:
             raise ValueError(
                 "The number of parameters is less than 5. Set the number of parameters to 5 or more before setting the k3 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the k3 value."
             )
         self.parameters[4] = float(value)
 
     @property
     def k4(self) -> Optional[float]:
         r"""
-        Get the first fractional radial distortion coefficient.
+        [Get/Set] the fourth radial distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 8.
-            Set the number of parameters to 8 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 8.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The fourth radial distortion coefficient.
 
         Returns
         -------
-        float
-            The first fractional radial distortion coefficient.
+        Optional[float]
+            The fourth radial distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 8.
         """
         if self.n_params < 8:
             raise ValueError(
                 "The number of parameters is less than 8. Set the number of parameters to 8 or more before getting the k4 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[5]
 
     @k4.setter
-    def k4(self, value: float) -> None:
-        r"""
-        Set the first fractional radial distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 8.
-            Set the number of parameters to 8 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The first fractional radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 8.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def k4(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 8:
             raise ValueError(
                 "The number of parameters is less than 8. Set the number of parameters to 8 or more before setting the k4 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the k4 value."
             )
         self.parameters[5] = float(value)
 
     @property
     def k5(self) -> Optional[float]:
         r"""
-        Get the second fractional radial distortion coefficient.
+        [Get/Set] the fifth radial distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 8.
-            Set the number of parameters to 8 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 8.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The fifth radial distortion coefficient.
 
         Returns
         -------
-        float
-            The second fractional radial distortion coefficient.
+        Optional[float]
+            The fifth radial distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 8.
         """
         if self.n_params < 8:
             raise ValueError(
                 "The number of parameters is less than 8. Set the number of parameters to 8 or more before getting the k5 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[6]
 
     @k5.setter
-    def k5(self, value: float) -> None:
-        r"""
-        Set the second fractional radial distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 8.
-            Set the number of parameters to 8 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The second fractional radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 8.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def k5(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 8:
             raise ValueError(
                 "The number of parameters is less than 8. Set the number of parameters to 8 or more before setting the k5 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the k5 value."
             )
         self.parameters[6] = float(value)
 
     @property
     def k6(self) -> Optional[float]:
         r"""
-        Get the third fractional radial distortion coefficient.
+        [Get/Set] the sixth radial distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 8.
-            Set the number of parameters to 8 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 8.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The sixth radial distortion coefficient.
 
         Returns
         -------
-        float
-            The third fractional radial distortion coefficient.
+        Optional[float]
+            The sixth radial distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 8.
         """
         if self.n_params < 8:
             raise ValueError(
                 "The number of parameters is less than 8. Set the number of parameters to 8 or more before getting the k6 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[7]
 
     @k6.setter
-    def k6(self, value: float) -> None:
-        r"""
-        Set the third fractional radial distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 8.
-            Set the number of parameters to 8 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The third fractional radial distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 8.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def k6(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 8:
             raise ValueError(
                 "The number of parameters is less than 8. Set the number of parameters to 8 or more before setting the k6 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the k6 value."
             )
         self.parameters[7] = float(value)
 
     @property
     def s1(self) -> Optional[float]:
         r"""
-        Get the first thin prism distortion coefficient.
+        [Get/Set] the first thin prism distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 12.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The first thin prism distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The first thin prism distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
         """
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before getting the s1 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[8]
 
     @s1.setter
-    def s1(self, value: float) -> None:
-        r"""
-        Set the first thin prism distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The first thin prism distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def s1(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before setting the s1 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the s1 value."
             )
         self.parameters[8] = float(value)
 
     @property
     def s2(self) -> Optional[float]:
         r"""
-        Get the second thin prism distortion coefficient.
+        [Get/Set] the second thin prism distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 12.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The second thin prism distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The second thin prism distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
         """
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before getting the s2 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[9]
 
     @s2.setter
-    def s2(self, value: float) -> None:
-        r"""
-        Set the second thin prism distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The second thin prism distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def s2(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before setting the s2 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the s2 value."
             )
         self.parameters[9] = float(value)
 
     @property
     def s3(self) -> Optional[float]:
         r"""
-        Get the third thin prism distortion coefficient.
+        [Get/Set] the third thin prism distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 12.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The third thin prism distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The third thin prism distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
         """
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before getting the s3 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[10]
 
     @s3.setter
-    def s3(self, value: float) -> None:
-        r"""
-        Set the third thin prism distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The third thin prism distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def s3(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before setting the s3 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the s3 value."
             )
         self.parameters[10] = float(value)
 
     @property
     def s4(self) -> Optional[float]:
         r"""
-        Get the fourth thin prism distortion coefficient.
+        [Get/Set] the fourth thin prism distortion coefficient.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before getting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 12.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
+
+        Parameters
+        ----------
+        value : Real
+            The fourth thin prism distortion coefficient.
 
         Returns
         -------
-        float
+        Optional[float]
             The fourth thin prism distortion coefficient.
 
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
         """
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before getting the s4 value."
             )
+        if self.parameters is None:
+            return None
         return self.parameters[11]
 
     @s4.setter
-    def s4(self, value: float) -> None:
-        r"""
-        Set the fourth thin prism distortion coefficient.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 12.
-            Set the number of parameters to 12 or more before setting the value.
-
-        Parameters
-        ----------
-        value : float
-            The fourth thin prism distortion coefficient.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 12.
-            If the value is not a number.
-        """
-        if not isinstance(value, Number):
+    def s4(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 12:
             raise ValueError(
                 "The number of parameters is less than 12. Set the number of parameters to 12 or more before setting the s4 value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the s4 value."
             )
         self.parameters[11] = float(value)
 
     @property
     def tau_x(self) -> Optional[float]:
         r"""
-        Get the x component of the perspective transformation.
+        [Get/Set] the tilt parameter along the x-axis.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 14.
-            Set the number of parameters to 14 or more before getting the value.
-
-        Returns
-        -------
-        float
-            The x component of the perspective transformation.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 14.
-        """
-        if self.n_params < 14:
-            raise ValueError(
-                "The number of parameters is less than 14. Set the number of parameters to 14 or more before getting the tau_x value."
-            )
-        return self.parameters[12]
-
-    @tau_x.setter
-    def tau_x(self, value: float) -> None:
-        r"""
-        Set the x component of the perspective transformation.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 14.
-            Set the number of parameters to 14 or more before setting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 14.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
 
         Parameters
         ----------
-        value : float
-            The x component of the perspective transformation.
+        value : Real
+            The tilt parameter along the x-axis.
 
-        Raises
+        Returns
         -------
-        ValueError
-            If the number of parameters is less than 14.
-            If the value is not a number.
+        Optional[float]
+            The tilt parameter along the x-axis.
+
         """
-        if not isinstance(value, Number):
+        if self.n_params < 14:
+            raise ValueError(
+                "The number of parameters is less than 14. Set the number of parameters to 14 before getting the tau_x value."
+            )
+        if self.parameters is None:
+            return None
+        return self.parameters[12]
+
+    @tau_x.setter
+    def tau_x(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 14:
             raise ValueError(
-                "The number of parameters is less than 14. Set the number of parameters to 14 or more before setting the tau_x value."
+                "The number of parameters is less than 14. Set the number of parameters to 14 before setting the tau_x value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the tau_x value."
             )
         self.parameters[12] = float(value)
 
     @property
     def tau_y(self) -> Optional[float]:
         r"""
-        Get the y component of the perspective transformation.
+        [Get/Set] the tilt parameter along the y-axis.
 
-        .. warning::
+        .. important::
 
-            An error is raised if the number of parameters is less than 14.
-            Set the number of parameters to 14 or more before getting the value.
-
-        Returns
-        -------
-        float
-            The y component of the perspective transformation.
-
-        Raises
-        -------
-        ValueError
-            If the number of parameters is less than 14.
-        """
-        if self.n_params < 14:
-            raise ValueError(
-                "The number of parameters is less than 14. Set the number of parameters to 14 or more before getting the tau_y value."
-            )
-        return self.parameters[13]
-
-    @tau_y.setter
-    def tau_y(self, value: float) -> None:
-        r"""
-        Set the y component of the perspective transformation.
-
-        .. warning::
-
-            An error is raised if the number of parameters is less than 14.
-            Set the number of parameters to 14 or more before setting the value.
+            - The getter and the setter will raise an error if the number of parameters is less than 14.
+            - The setter will raise an error if the ``parameters`` array is not initialized,
+              consider :meth:`pycvcam.Cv2Distortion.set_zero` to initialize the parameters array with zeros.
 
         Parameters
         ----------
-        value : float
-            The y component of the perspective transformation.
+        value : Real
+            The tilt parameter along the y-axis.
 
-        Raises
+        Returns
         -------
-        ValueError
-            If the number of parameters is less than 14.
-            If the value is not a number.
+        Optional[float]
+            The tilt parameter along the y-axis.
+
         """
-        if not isinstance(value, Number):
+        if self.n_params < 14:
+            raise ValueError(
+                "The number of parameters is less than 14. Set the number of parameters to 14 before getting the tau_y value."
+            )
+        if self.parameters is None:
+            return None
+        return self.parameters[13]
+
+    @tau_y.setter
+    def tau_y(self, value: Real) -> None:
+        if not isinstance(value, Real):
             raise TypeError("The value should be a number.")
         if self.n_params < 14:
             raise ValueError(
-                "The number of parameters is less than 14. Set the number of parameters to 14 or more before setting the tau_y value."
+                "The number of parameters is less than 14. Set the number of parameters to 14 before setting the tau_y value."
+            )
+        if self.parameters is None:
+            raise ValueError(
+                "The parameters array is not initialized. Set the number of parameters and initialize the parameters array before setting the tau_y value."
             )
         self.parameters[13] = float(value)
 
-    def make_empty(self) -> None:
+    def set_zero(self) -> None:
         r"""
         Set to zero the parameters of the distortion model.
         """
@@ -1349,7 +1144,7 @@ class Cv2Distortion(Distortion):
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
+            This method is not intended to be used directly, but rather through the :meth:`pycvcam.Transform.transform` method.
             Please ensure, the shape of the input ``normalized_points`` is (n_points, 2) before calling this method.
 
         To achieve the distortion transformation using openCV, set the ``opencv`` parameter to True. (``jacobian_dx`` will not be computed in this case).
@@ -1688,7 +1483,7 @@ class Cv2Distortion(Distortion):
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
+            This method is not intended to be used directly, but rather through the :meth:`pycvcam.Transform.transform` method.
             Please ensure, the shape of the input ``normalized_points`` is (n_points, 2) before calling this method.
 
             The jacobian with respect to the normalized points is not computed in this case (always None).
@@ -1812,7 +1607,7 @@ class Cv2Distortion(Distortion):
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
+            This method is not intended to be used directly, but rather through the :meth:`pycvcam.Transform.transform` method.
             Please ensure, the shape of the input ``image_points`` is (n_points, 2) before calling this method.
 
             The jacobians with respect to the distortion parameters and the distorted points are always None, since it is an iterative algorithm.
@@ -1992,7 +1787,7 @@ class Cv2Distortion(Distortion):
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
+            This method is not intended to be used directly, but rather through the :meth:`pycvcam.Transform.transform` method.
             Please ensure, the shape of the input ``distorted_points`` is (n_points, 2) with float type.
 
             The jacobian with respect to the distorted points and the distortion parameters is not computed in this case (always None).

@@ -1,6 +1,6 @@
-.. currentmodule:: pycvcam.core
+.. currentmodule:: pycvcam
 
-pycvcam.core.Distortion
+ABC Distortion
 =============================
 
 .. contents:: Table of Contents
@@ -8,23 +8,12 @@ pycvcam.core.Distortion
    :depth: 2
    :backlinks: top
 
-.. note::
-
-    See the main :class:`pycvcam.core.Transform` documentation for more details on how to use transformations.
-
-.. seealso::
-
-    The implemented distortion models are:
-
-    - :class:`pycvcam.NoDistortion` (does not apply any distortion transformation)
-    - :class:`pycvcam.Cv2Distortion` (OpenCV distortion model)
-    - :class:`pycvcam.FisheyeDistortion` (OpenCV fisheye distortion model)
-    - :class:`pycvcam.ZernikeDistortion` (Zernike polynomial based distortion model)
-
-Distortion Class
+Overview    
 ---------------------
 
 .. autoclass:: Distortion
+    :no-members:
+
 
 Adding Public Methods of Distortion subclasses
 ----------------------------------------------
@@ -34,3 +23,10 @@ Adding Public Methods of Distortion subclasses
 
    Distortion.distort
    Distortion.undistort
+
+
+Implemented Distortion Models
+----------------------------------------------
+
+See the documentation :doc:`Distortion Models <implemented_distortion>` for the implemented distortion models in the package.
+

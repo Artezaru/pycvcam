@@ -162,7 +162,7 @@ ax6 = fig.add_subplot(2, 3, 6)
 ax6.imshow(tfy, cmap="inferno", vmin=tfy_min, vmax=tfy_max)
 ax6.set_title("True Flow Y Component")
 ax6.axis("off")
-# plt.show()
+plt.show()
 
 
 # %%
@@ -189,7 +189,7 @@ initial_distortion = distortion.copy()
 initial_distortion.parameters = numpy.zeros_like(distortion.parameters)
 
 print("\n")
-parameters, result = pycvcam.optimize_parameters_lm(
+parameters, result = pycvcam.optimize_parameters_trf(
     initial_distortion,
     normalized_points,
     distorted_points,

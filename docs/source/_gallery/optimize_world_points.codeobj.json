@@ -1626,7 +1626,7 @@
    "is_class": true,
    "is_explicit": false,
    "module": "pycvcam.core.distortion",
-   "module_short": "pycvcam.core",
+   "module_short": "pycvcam.core.distortion",
    "name": "Distortion"
   },
   {
@@ -1647,7 +1647,7 @@
    "is_class": true,
    "is_explicit": false,
    "module": "pycvcam.core.transform",
-   "module_short": "pycvcam.core",
+   "module_short": "pycvcam.core.transform",
    "name": "Transform"
   },
   {
@@ -1778,7 +1778,7 @@
    "is_class": false,
    "is_explicit": false,
    "module": "pycvcam.core.rays",
-   "module_short": "pycvcam.core",
+   "module_short": "pycvcam.core.rays",
    "name": "Rays"
   },
   {
@@ -1801,7 +1801,7 @@
    "is_class": false,
    "is_explicit": false,
    "module": "pycvcam.core.rays",
-   "module_short": "pycvcam.core",
+   "module_short": "pycvcam.core.rays",
    "name": "Rays"
   },
   {
@@ -1824,7 +1824,7 @@
    "is_class": false,
    "is_explicit": false,
    "module": "pycvcam.core.rays",
-   "module_short": "pycvcam.core",
+   "module_short": "pycvcam.core.rays",
    "name": "Rays"
   },
   {
@@ -1847,7 +1847,7 @@
    "is_class": false,
    "is_explicit": false,
    "module": "pycvcam.core.rays",
-   "module_short": "pycvcam.core",
+   "module_short": "pycvcam.core.rays",
    "name": "Rays"
   },
   {

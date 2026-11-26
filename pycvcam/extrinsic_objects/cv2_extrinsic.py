@@ -1,92 +1,126 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
 
 from __future__ import annotations
-from typing import Optional, Tuple, Dict, List
+from typing import Optional, Tuple, Dict, List, ClassVar
+from numpy.typing import ArrayLike
 import numpy
 from py3dframe import Frame
 import cv2
 
-from ..core import Extrinsic
+from ..core.extrinsic import Extrinsic
 
 
 class Cv2Extrinsic(Extrinsic):
     r"""
+    Subclass of :class:`pycvcam.Extrinsic` implementing the OpenCV extrinsic camera model.
 
-    Subclass of the :class:`pycvcam.core.Extrinsic` class that represents the OpenCV extrinsic model.
+    This class represents the **extrinsic transformation**, which is the first step in the
+    camera projection pipeline from ``world_points`` to ``image_points``.
+    The transformation maps points from the **world coordinate system** to the **normalized
+    camera coordinate system**.
 
-    .. note::
-
-        This class represents the extrinsic transformation, which is the first step of the process from the ``world_points`` to the ``image_points``.
-
-    The ``Cv2Extrinsic`` model in the composition of a changement in reference frame and a normalisation.
-
-    Lets consider ``world_points`` in the global coordinate system :math:`\vec{X}_w = (X_w, Y_w, Z_w)`, the corresponding ``normalized_points`` in the camera normalized coordinate system are given :math:`\vec{x}_n` can be optained by :
+    Mathematically, given a 3D point in world coordinates:
 
     .. math::
 
-        \vec{X_c} = R \cdot \vec{X_w} + T
+        \vec{X}_w = (X_w, Y_w, Z_w)^T
+
+    the corresponding point in the camera coordinate system is:
 
     .. math::
 
-        \vec{x}_n = \frac{\vec{X_c}}{Z_c}
+        \vec{X}_c = R \cdot \vec{X}_w + T
 
-    where :math:`R` is the rotation matrix, :math:`T` is the translation vector, and :math:`Z_c` is the depth of the point in the camera coordinate system.
+    where:
+
+    - :math:`R` is a 3×3 rotation matrix.
+    - :math:`T` is a 3×1 translation vector.
+
+    The **normalized coordinates** are then obtained by perspective division:
+
+    .. math::
+
+        \vec{x}_n = \frac{1}{Z_c} \cdot \vec{X}_c
+
+    where :math:`Z_c` is the depth of the point in the camera coordinate system.
 
     .. note::
 
-        To compute the translation vector and the rotation vector, you can use ``cv2.Rodrigues()`` or ``py3dframe.Frame`` with convention 4.
+        To compute the rotation matrix or vector:
+
+        - Use ``cv2.Rodrigues()`` to convert between rotation vectors and matrices.
+        - Or use ``py3dframe.Frame`` (convention 4) for consistent 3D frame handling.
 
     .. seealso::
 
-        Package ``py3dframe`` (https://github.com/Artezaru/py3dframe) for the implementation of the 3D frame and the rotation vector.
-
-    This transformation is caracterized by 6 parameters and 0 constants:
-
-    - 3 parameters as rotation vector :math:`\vec{rvec} = (r_x, r_y, r_z)`.
-    - 3 parameters as translation vector :math:`\vec{tvec} = (t_x, t_y, t_z)`.
-
-    Two short-hand notations are provided to access the jacobian with respect to the rotation vector and translation vector in the results class:
-
-    - ``jacobian_dr``: The Jacobian of the normalized points with respect to the rotation vector. It has shape (..., 2, 3).
-    - ``jacobian_dt``: The Jacobian of the normalized points with respect to the translation vector. It has shape (..., 2, 3).
-
+        `py3dframe <https://github.com/Artezaru/py3dframe>`_ for frame and rotation vector utilities.
 
     Parameters
     ----------
-    parameters : Optional[numpy.ndarray]
-        The parameters of the extrinsic transformation. It should be a numpy array of shape (6,) containing the rotation vector and translation vector concatenated.
+    parameters : Optional[ArrayLike]
+        The extrinsic parameters as a 1D array of shape (6,).
+        The first 3 elements represent the **rotation vector** :math:`\vec{r_{vec}} = (r_x, r_y, r_z)`.
+        The last 3 elements represent the **translation vector** :math:`\vec{t_{vec}} = (t_x, t_y, t_z)`.
 
+
+    Constants
+    ---------
+    This model has **0 constants**.
+
+
+    Jacobians
+    ---------
+    The following convenient aliases are provided in the transformation result:
+
+    - ``jacobian_dr``: Jacobian of normalized points with respect to the rotation vector. Shape (..., 2, 3).
+    - ``jacobian_dt``: Jacobian of normalized points with respect to the translation vector. Shape (..., 2, 3).
+
+
+    Notes
+    -----
+    - The transformation is fully characterized by **6 parameters** (rotation + translation).
+    - Normalized points are always 2D, obtained after dividing by depth.
     """
 
     __slots__ = ["_rvec", "_tvec"]
 
+    _n_params: ClassVar[int] = 6
+    _n_constants: ClassVar[int] = 0
+
     def __init__(
         self,
-        parameters: Optional[numpy.ndarray] = None,
+        parameters: Optional[ArrayLike] = None,
         constants: Optional[None] = None,
     ) -> None:
-        if constants is not None:
-            raise ValueError(
-                "Cv2Extrinsic model has no constants, must be set to None."
-            )
-        # Initialize the Transform base class
-        super().__init__(parameters=parameters, constants=None)
+        super().__init__(parameters=parameters, constants=constants)
 
     # =============================================
-    # Overwrite some properties from the base class
+    # Overwritten properties
     # =============================================
+    @property
+    def n_params(self) -> int:
+        return self._n_params
+
+    @property
+    def n_constants(self) -> int:
+        return self._n_constants
+
     def _get_jacobian_shorthands(self) -> Dict[str, Tuple[int, int, Optional[str]]]:
         r"""
         Short-hand notation for the Jacobian matrices with respect to the extrinsic parameters.
@@ -109,21 +143,9 @@ class Cv2Extrinsic(Extrinsic):
         }
 
     @property
-    def n_params(self) -> int:
-        r"""
-        Get the number of parameters of the extrinsic transformation.
-
-        Returns
-        -------
-        int
-            The number of parameters of the extrinsic transformation. It is always 6 for the Cv2Extrinsic class.
-        """
-        return 6
-
-    @property
     def parameters(self) -> Optional[numpy.ndarray]:
         r"""
-        Get or set the parameters of the extrinsic transformation.
+        [Get/Set] the parameters of the extrinsic transformation.
 
         The parameters are a numpy array of shape (6,) representing the rotation vector and translation vector concatenated.
 
@@ -131,6 +153,13 @@ class Cv2Extrinsic(Extrinsic):
 
             - :meth:`pycvcam.Cv2Extrinsic.rotation_vector` or ``rvec`` to set the rotation vector of the extrinsic transformation.
             - :meth:`pycvcam.Cv2Extrinsic.translation_vector` or ``tvec`` to set the translation vector of the extrinsic transformation.
+
+        Parameters
+        ----------
+        parameters : Optional[ArrayLike]
+            The extrinsic parameters as a 1D array of shape (6,).
+            The first 3 elements represent the rotation vector, and the last 3 elements represent the translation vector.
+            If set to None, both rotation and translation vectors will be set to None.
 
         Returns
         -------
@@ -142,7 +171,7 @@ class Cv2Extrinsic(Extrinsic):
         return numpy.concatenate((self._rvec, self._tvec), axis=0)
 
     @parameters.setter
-    def parameters(self, value: Optional[numpy.ndarray]) -> None:
+    def parameters(self, value: Optional[ArrayLike]) -> None:
         if value is None:
             self._rvec = None
             self._tvec = None
@@ -156,24 +185,9 @@ class Cv2Extrinsic(Extrinsic):
         self._tvec = value[3:]
 
     @property
-    def constants(self) -> Optional[numpy.ndarray]:
-        r"""
-        Always returns None for the Cv2Extrinsic class, as it does not have any constants.
-        """
-        return None
-
-    @constants.setter
-    def constants(self, value: Optional[numpy.ndarray]) -> None:
-        if value is not None:
-            raise ValueError(
-                "Cv2Extrinsic model has no constants, must be set to None."
-            )
-        self._constants = None
-
-    @property
     def parameter_names(self) -> List[str]:
         r"""
-        Get the names of the parameters of the extrinsic transformation : ["r_x", "r_y", "r_z", "t_x", "t_y", "t_z"]
+        [Get] the names of the parameters of the extrinsic transformation : ["r_x", "r_y", "r_z", "t_x", "t_y", "t_z"]
 
         Returns
         -------
@@ -182,31 +196,13 @@ class Cv2Extrinsic(Extrinsic):
         """
         return ["r_x", "r_y", "r_z", "t_x", "t_y", "t_z"]
 
-    @property
-    def constant_names(self) -> List[str]:
-        r"""
-        Always returns an empty list for the Cv2Extrinsic class, as it does not have any constants.
-        """
-        return []
-
-    def is_set(self) -> bool:
-        r"""
-        Check if the extrinsic parameters are set.
-
-        Returns
-        -------
-        bool
-            True if both rotation vector and translation vector are set, False otherwise.
-        """
-        return self._rvec is not None and self._tvec is not None
-
     # =============================================
     # translation vector
     # =============================================
     @property
     def translation_vector(self) -> Optional[numpy.ndarray]:
         r"""
-        Get or set the translation vector ``tvec`` of the extrinsic transformation.
+        [Get/Set] the translation vector ``tvec`` of the extrinsic transformation.
 
         The translation vector is a numpy array of shape (3,) representing the translation of the camera in the world coordinate system.
 
@@ -218,6 +214,12 @@ class Cv2Extrinsic(Extrinsic):
 
             - :meth:`pycvcam.Cv2Extrinsic.rotation_vector` or ``rvec`` to set the rotation vector of the extrinsic transformation.
 
+        Parameters
+        ----------
+        tvec : Optional[ArrayLike]
+            The translation vector of the camera in the world coordinate system. It should be a 1D array of shape (3,).
+            If set to None, the translation vector will be set to None.
+
         Returns
         -------
         Optional[numpy.ndarray]
@@ -226,7 +228,7 @@ class Cv2Extrinsic(Extrinsic):
         return self._tvec
 
     @translation_vector.setter
-    def translation_vector(self, tvec: numpy.ndarray) -> None:
+    def translation_vector(self, tvec: Optional[ArrayLike]) -> None:
         if tvec is None:
             self._tvec = None
             return
@@ -242,7 +244,7 @@ class Cv2Extrinsic(Extrinsic):
         return self.translation_vector
 
     @tvec.setter
-    def tvec(self, tvec: Optional[numpy.ndarray]) -> None:
+    def tvec(self, tvec: Optional[ArrayLike]) -> None:
         self.translation_vector = tvec
 
     # =============================================
@@ -251,7 +253,7 @@ class Cv2Extrinsic(Extrinsic):
     @property
     def rotation_vector(self) -> Optional[numpy.ndarray]:
         r"""
-        Get or set the rotation vector ``rvec`` of the extrinsic transformation.
+        [Get/Set] the rotation vector ``rvec`` of the extrinsic transformation.
 
         The rotation vector is a numpy array of shape (3,) representing the rotation of the camera in the world coordinate system.
 
@@ -263,6 +265,12 @@ class Cv2Extrinsic(Extrinsic):
 
             - :meth:`pycvcam.Cv2Extrinsic.translation_vector` or ``tvec`` to set the translation vector of the extrinsic transformation.
 
+        Parameters
+        ----------
+        rvec : Optional[ArrayLike]
+            The rotation vector of the camera in the world coordinate system. It should be a 1D array of shape (3,).
+            If set to None, the rotation vector will be set to None.
+
         Returns
         -------
         Optional[numpy.ndarray]
@@ -271,7 +279,7 @@ class Cv2Extrinsic(Extrinsic):
         return self._rvec
 
     @rotation_vector.setter
-    def rotation_vector(self, rvec: Optional[numpy.ndarray]) -> None:
+    def rotation_vector(self, rvec: Optional[ArrayLike]) -> None:
         if rvec is None:
             self._rvec = None
             return
@@ -287,7 +295,7 @@ class Cv2Extrinsic(Extrinsic):
         return self.rotation_vector
 
     @rvec.setter
-    def rvec(self, rvec: Optional[numpy.ndarray]) -> None:
+    def rvec(self, rvec: Optional[ArrayLike]) -> None:
         self.rotation_vector = rvec
 
     # =============================================
@@ -296,7 +304,7 @@ class Cv2Extrinsic(Extrinsic):
     @property
     def rotation_matrix(self) -> Optional[numpy.ndarray]:
         r"""
-        Get or set the rotation matrix of the extrinsic transformation.
+        [Get/Set] the rotation matrix of the extrinsic transformation.
 
         The rotation matrix is a numpy array of shape (3, 3) representing the rotation of the camera in the world coordinate system.
 
@@ -304,6 +312,12 @@ class Cv2Extrinsic(Extrinsic):
 
             The rotation matrix is computed using the Rodrigues formula.
             An alias for ``rotation_matrix`` is ``rmat``.
+
+        Parameters
+        ----------
+        rmat : Optional[ArrayLike]
+            The rotation matrix of the camera in the world coordinate system. It should be a 3x3 array.
+            If set to None, the rotation vector will be set to None.
 
         Returns
         -------
@@ -315,7 +329,7 @@ class Cv2Extrinsic(Extrinsic):
         return cv2.Rodrigues(self._rvec)[0]
 
     @rotation_matrix.setter
-    def rotation_matrix(self, rmat: Optional[numpy.ndarray]) -> None:
+    def rotation_matrix(self, rmat: Optional[ArrayLike]) -> None:
         if rmat is None:
             self._rvec = None
             return
@@ -331,7 +345,7 @@ class Cv2Extrinsic(Extrinsic):
         return self.rotation_matrix
 
     @rmat.setter
-    def rmat(self, rmat: Optional[numpy.ndarray]) -> None:
+    def rmat(self, rmat: Optional[ArrayLike]) -> None:
         self.rotation_matrix = rmat
 
     # ===========================================
@@ -340,7 +354,7 @@ class Cv2Extrinsic(Extrinsic):
     @property
     def transformation_matrix(self) -> Optional[numpy.ndarray]:
         r"""
-        Get the 4x4 transformation matrix of the extrinsic transformation.
+        [Get/Set] the 4x4 transformation matrix of the extrinsic transformation.
 
         The transformation matrix is a numpy array of shape (4, 4) representing the rotation and translation of the camera in the world coordinate system.
 
@@ -354,7 +368,13 @@ class Cv2Extrinsic(Extrinsic):
         .. note::
         
             An alias for ``transformation_matrix`` is ``tmatrix``.
-        
+            
+        Parameters
+        ----------
+        tmatrix : Optional[ArrayLike]
+            The 4x4 transformation matrix of the camera in the world coordinate system. It should be a 4x4 array.
+            If set to None, the rotation and translation vectors will be set to None.
+
         Returns
         -------
         Optional[numpy.ndarray]
@@ -369,7 +389,7 @@ class Cv2Extrinsic(Extrinsic):
         return transformation_matrix
 
     @transformation_matrix.setter
-    def transformation_matrix(self, tmatrix: Optional[numpy.ndarray]) -> None:
+    def transformation_matrix(self, tmatrix: Optional[ArrayLike]) -> None:
         if tmatrix is None:
             self._rvec = None
             self._tvec = None
@@ -389,7 +409,7 @@ class Cv2Extrinsic(Extrinsic):
         return self.transformation_matrix
 
     @tmatrix.setter
-    def tmatrix(self, tmatrix: Optional[numpy.ndarray]) -> None:
+    def tmatrix(self, tmatrix: Optional[ArrayLike]) -> None:
         self.transformation_matrix = tmatrix
 
     # =============================================
@@ -398,7 +418,7 @@ class Cv2Extrinsic(Extrinsic):
     @property
     def frame(self) -> Optional[Frame]:
         r"""
-        Get or set the 3D frame of the extrinsic transformation.
+        [Get/Set] the 3D frame of the extrinsic transformation.
 
         The frame is a py3dframe.Frame object representing the 3D frame of the camera in the world coordinate system.
 
@@ -432,17 +452,17 @@ class Cv2Extrinsic(Extrinsic):
     # Instantiation methods
     # =============================================
     @classmethod
-    def from_rt(cls, rvec: numpy.ndarray, tvec: numpy.ndarray) -> Cv2Extrinsic:
+    def from_rt(cls, rvec: ArrayLike, tvec: ArrayLike) -> Cv2Extrinsic:
         r"""
         Class method to create a Cv2Extrinsic object from a rotation vector and a translation vector.
 
         Parameters
         ----------
-        rvec : numpy.ndarray
-            The rotation vector of the camera in the world coordinate system. It should be a numpy array of shape (3,).
+        rvec : ArrayLike
+            The rotation vector of the camera in the world coordinate system. It should be an array-like object of shape (3,).
 
-        tvec : numpy.ndarray
-            The translation vector of the camera in the world coordinate system. It should be a numpy array of shape (3,).
+        tvec : ArrayLike
+            The translation vector of the camera in the world coordinate system. It should be an array-like object of shape (3,).
 
         Returns
         -------
@@ -505,14 +525,14 @@ class Cv2Extrinsic(Extrinsic):
         return extrinsic
 
     @classmethod
-    def from_tmatrix(cls, tmatrix: numpy.ndarray) -> Cv2Extrinsic:
+    def from_tmatrix(cls, tmatrix: ArrayLike) -> Cv2Extrinsic:
         r"""
         Class method to create a Cv2Extrinsic object from a 4x4 transformation matrix.
 
         Parameters
         ----------
-        tmatrix : numpy.ndarray
-            The 4x4 transformation matrix of the camera in the world coordinate system. It should be a numpy array of shape (4, 4).
+        tmatrix : ArrayLike
+            The 4x4 transformation matrix of the camera in the world coordinate system. It should be an array-like object of shape (4, 4).
 
         Returns
         -------
@@ -549,51 +569,70 @@ class Cv2Extrinsic(Extrinsic):
         self, world_points: numpy.ndarray, *, dx: bool = False, dp: bool = False
     ) -> Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]:
         r"""
-        Compute the transformation from the ``world_points`` to the ``normalized_points``.
+        Compute the transformation from 3D **world points** to 2D **normalized camera points**.
 
-        Lets consider ``world_points`` in the global coordinate system :math:`\vec{X}_w = (X_w, Y_w, Z_w)`, the corresponding ``normalized_points`` in the camera normalized coordinate system are given :math:`\vec{x}_n` can be optained by :
+        The transformation consists of a change of reference frame followed by perspective normalization:
+
+        1. **Transform world to camera coordinates**:
 
         .. math::
 
             \vec{X}_c = R \cdot \vec{X}_w + T
 
+        2. **Normalize camera coordinates**:
+
         .. math::
 
-            \vec{x}_n = \frac{\vec{X}_c}{Z_c}
+            \vec{x}_n = \frac{1}{Z_c} \cdot \vec{X}_c
 
-        where :math:`R` is the rotation matrix, :math:`T` is the translation vector, and :math:`Z_c` is the depth of the point in the camera coordinate system.
+        where:
 
-        The jacobians with respect to the extrinsic parameters is an array with shape (n_points, 2, 6), where the last dimension contains the jacobian with respect to the rotation vector and translation vector.
-        The jacobian with respect to the world points is an array with shape (n_points, 2, 3).
+        - :math:`\vec{X}_w` : 3D point in the world coordinate system.
+        - :math:`\vec{X}_c` : 3D point in the camera coordinate system.
+        - :math:`R` : 3×3 rotation matrix.
+        - :math:`T` : 3×1 translation vector.
+        - :math:`Z_c` : depth of the point in camera coordinates.
+        - :math:`\vec{x}_n` : normalized 2D point in the camera plane.
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
-            Please ensure, the shape of the input ``world_points`` is (n_points, 3) before calling this method.
+            This method is intended to be used internally by
+            :meth:`pycvcam.Transform.transform`. Ensure `world_points` has
+            shape `(n_points, 3)` before calling.
+
 
         Parameters
         ----------
         world_points : numpy.ndarray
-            Array of world 3dpoints to be transformed with shape (n_points, 3).
+            Input 3D points in world coordinates. Shape `(n_points, 3)`.
 
         dx : bool, optional
-            If True, the Jacobian of the normalized points with respect to the input 3D world points is computed. Default is False.
-            The output will be a 2D array of shape (n_points, 2, 3).
+            If True, compute the Jacobian with respect to the input 3D points.
+            Default is False.
 
         dp : bool, optional
-            If True, the Jacobian of the normalized points with respect to the pose parameters is computed. Default is False.
-            The output will be a 2D array of shape (n_points, 2, 6).
+            If True, compute the Jacobian with respect to the extrinsic parameters.
+            Default is False.
+
 
         Returns
         -------
         normalized_points : numpy.ndarray
-            The normalized points in camera normalized coordinates. Shape (n_points, 2).
+            The normalized points in camera coordinates. Shape `(n_points, 2)`.
 
         jacobian_dx : Optional[numpy.ndarray]
-            The jacobian of the normalized points with respect to the world points. Shape (n_points, 2, 3) if dx is True, otherwise None.
+            Jacobian of normalized points with respect to world points. Shape `(n_points, 2, 3)` if `dx` is True, else None.
 
         jacobian_dp : Optional[numpy.ndarray]
-            The jacobian of the normalized points with respect to the extrinsic parameters. Shape (n_points, 2, 6) if dp is True, otherwise None.
+            Jacobian of normalized points with respect to extrinsic parameters. Shape `(n_points, 2, 6)` if `dp` is True, else None.
+
+
+        Jacobians
+        ---------
+        - **dx**: Jacobian of normalized points with respect to world points. Shape `(n_points, 2, 3)`.
+        - **dp**: Jacobian of normalized points with respect to extrinsic parameters
+          (rotation vector + translation vector). Shape `(n_points, 2, 6)`.
+
         """
         # Get the number of points
         n_points = world_points.shape[0]
@@ -721,55 +760,77 @@ class Cv2Extrinsic(Extrinsic):
         depth: Optional[numpy.ndarray] = None,
     ) -> Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]:
         r"""
-        Compute the transformation from the ``normalized_points`` to the ``world_points``.
+        Compute the inverse transformation from 2D **normalized camera points** to 3D **world points**.
 
-        Lets consider ``normalized_points`` in the camera normalized coordinate system :math:`\vec{x}_n = (x_n, y_n)`, the corresponding ``world_points`` in the global coordinate system are given :math:`\vec{X}_w` can be optained by :
+        The inverse transformation consists of un-normalizing the points in the camera
+        coordinate system and then applying the inverse extrinsic transformation:
+
+        1. **Un-normalize points in camera coordinates**:
 
         .. math::
 
             \vec{X}_c = \vec{x}_n \cdot Z_c
 
+        2. **Transform camera coordinates to world coordinates**:
+
         .. math::
 
             \vec{X}_w = R^{-1} \cdot (\vec{X}_c - T)
 
-        where :math:`R` is the rotation matrix, :math:`T` is the translation vector, and :math:`Z_c` is the depth of the point in the camera coordinate system.
+        where:
 
-        The jacobians with respect to the extrinsic parameters is an array with shape (n_points, 3, 6), where the last dimension contains the jacobian with respect to the rotation vector and translation vector.
-        The jacobian with respect to the normalized points is an array with shape (n_points, 3, 2).
+        - :math:`\vec{x}_n` : normalized 2D point in the camera plane.
+        - :math:`Z_c` : depth of the point in camera coordinates. If not provided, assumed 1.0.
+        - :math:`\vec{X}_c` : 3D point in camera coordinates.
+        - :math:`\vec{X}_w` : 3D point in world coordinates.
+        - :math:`R` : 3×3 rotation matrix.
+        - :math:`T` : 3×1 translation vector.
+
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.inverse_transform` method.
-            Please ensure, the shape of the input ``normalized_points`` is (n_points, 2) before calling this method, and same for the depth parameter if provided.
+            This method is intended to be used internally by
+            :meth:`pycvcam.Transform.inverse_transform`. Ensure `normalized_points`
+            has shape `(n_points, 2)` and `depth` (if provided) matches the number of points.
+
 
         Parameters
         ----------
         normalized_points : numpy.ndarray
-            Array of normalized points in camera normalized coordinates to be transformed with shape (n_points, 2).
+            Input 2D normalized points in camera coordinates. Shape `(n_points, 2)`.
 
         dx : bool, optional
-            If True, the Jacobian of the normalized points with respect to the input 3D world points is computed. Default is False.
-            The output will be a 2D array of shape (n_points, 2, 3).
+            If True, compute the Jacobian with respect to normalized points.
+            Default is False.
 
         dp : bool, optional
-            If True, the Jacobian of the normalized points with respect to the pose parameters is computed. Default is False.
-            The output will be a 2D array of shape (n_points, 2, 6).
+            If True, compute the Jacobian with respect to extrinsic parameters.
+            Default is False.
 
         depth : Optional[numpy.ndarray], optional
-            The depth of the points in the world coordinate system. If None, the depth is assumed to be 1.0 for all points.
-            The shape should be (...,) if provided, and it should match the number of points in the normalized_points array.
+            Depth of each point in camera coordinates. If None, all depths are assumed to be 1.0.
+            Shape should match the number of points in `normalized_points`.
+
 
         Returns
         -------
         world_points : numpy.ndarray
-            The transformed world 3D points. It will be a 2D array of shape (n_points, 3).
+            3D points in world coordinates. Shape `(n_points, 3)`.
 
         jacobian_dx : Optional[numpy.ndarray]
-            The jacobian of the world points with respect to the normalized points. Shape (n_points, 3, 2) if dx is True, otherwise None.
+            Jacobian of world points with respect to normalized points. Shape `(n_points, 3, 2)` if `dx` is True, else None.
 
         jacobian_dp : Optional[numpy.ndarray]
-            The jacobian of the world points with respect to the extrinsic parameters. Shape (n_points, 3, 6) if dp is True, otherwise None.
+            Jacobian of world points with respect to extrinsic parameters. Shape `(n_points, 3, 6)` if `dp` is True, else None.
+
+
+        Jacobians
+        ---------
+        - **dx**: Jacobian of world points with respect to normalized points. Shape `(n_points, 3, 2)`.
+        - **dp**: Jacobian of world points with respect to extrinsic parameters
+          (rotation vector + translation vector). Shape `(n_points, 3, 6)`.
+
+
         """
         # Get the number of points
         n_points = normalized_points.shape[0]
@@ -878,36 +939,47 @@ class Cv2Extrinsic(Extrinsic):
 
     def _compute_rays(self, normalized_points: numpy.ndarray) -> numpy.ndarray:
         r"""
-        Computes the rays from the camera to the scene for the the extrinsic model in the world coordinate system.
+        Compute the 3D rays from the camera to the scene in world coordinates.
 
-        The ray structure is as follows:
+        Each ray consists of:
 
-        - The first 3 elements are the origin of the ray in the world coordinate system (the normalized points with z=1 and a change of coordinate system).
-        - The last 3 elements are the direction of the ray in the world coordinate system, which is obtained by the vector from the origin to the normalized point in the world coordinate system.
+        - The **origin**: the 3D position of the point in world coordinates.
+        - The **direction**: a unit vector pointing from the camera center to the point in world coordinates.
 
-        Lets :math:`\vec{X}_n` the 3D normalized points, with coordinates :math:`(x_n, y_n, 1.0)` in the camera coordinate system.
-        Lets :math:`\vec{O}` the camera position with coordinates :math:`(0, 0, 0)` in the camera coordinate system.
+        Let:
 
-        The points in the world coordinate system are computed as follows:
+        - :math:`\vec{X}_n` be the 3D normalized points in camera coordinates with coordinates `(x_n, y_n, 1.0)`.
+        - :math:`\vec{O}` be the camera center at `(0, 0, 0)` in camera coordinates.
+        - :math:`R` be the rotation matrix of the extrinsic transformation.
+        - :math:`T` be the translation vector of the extrinsic transformation.
+
+        Then the transformation to world coordinates is:
 
         .. math::
-    
-            \begin{align*}
-            \vec{X}_w &= R^{-1} \cdot (\vec{X}_n - T) \\
-            \vec{O}_w &= - R^{-1} \cdot T 
-            \end{align*}
 
-        The origin of the ray in the world coordinate system is the normalized points :math:`\vec{X}_w` in world coordinates and the direction of the ray is the normalized vector from the origin to the point :math:`(\vec{X}_w - \vec{O}_w)/\|\vec{X}_w - \vec{O}_w\|` in world coordinates.
+            \vec{X}_w = R^{-1} \cdot (\vec{X}_n - T)
+
+            \vec{O}_w = - R^{-1} \cdot T
+
+        The ray origin is :math:`\vec{X}_w` and the ray direction is:
+
+        .. math::
+
+            \vec{d}_w = \frac{\vec{X}_w - \vec{O}_w}{\|\vec{X}_w - \vec{O}_w\|}
+
+        This ensures that each ray starts at the world position of the point and points outward from the camera.
 
         Parameters
         ----------
         normalized_points : numpy.ndarray
-            The normalized points in the camera coordinate system. Shape (n_points, 2).
+            Input 2D normalized points in camera coordinates. Shape `(n_points, 2)`.
 
         Returns
         -------
         numpy.ndarray
-            The rays in the world coordinate system. Shape (n_points, 6).
+            Rays in world coordinates. Shape `(n_points, 6)`, where the first three elements
+            of each row are the origin `(x, y, z)` and the last three elements are the
+            normalized direction `(dx, dy, dz)`.
         """
         # Get the number of points
         n_points = normalized_points.shape[0]

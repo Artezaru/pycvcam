@@ -1,22 +1,50 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
 
 from .__version__ import __version__
 
 __all__ = [
     "__version__",
 ]
+
+from .core.transform import Transform
+from .core.transform_result import TransformResult
+from .core.transform_composition import TransformComposition
+from .core.transform_modal import TransformModal
+from .core.transform_masked import TransformMasked
+from .core.intrinsic import Intrinsic
+from .core.extrinsic import Extrinsic
+from .core.distortion import Distortion
+from .core.rays import Rays
+
+__all__.extend(
+    [
+        "Transform",
+        "TransformResult",
+        "TransformComposition",
+        "TransformModal",
+        "TransformMasked",
+        "Intrinsic",
+        "Extrinsic",
+        "Distortion",
+        "Rays",
+    ]
+)
 
 from .extrinsic_objects.no_extrinsic import NoExtrinsic
 from .extrinsic_objects.cv2_extrinsic import Cv2Extrinsic
@@ -33,7 +61,6 @@ __all__.extend(["NoIntrinsic", "Cv2Intrinsic", "SkewIntrinsic"])
 from .distortion_objects.no_distortion import NoDistortion
 from .distortion_objects.cv2_distortion import Cv2Distortion
 from .distortion_objects.zernike_distortion import ZernikeDistortion
-from .distortion_objects.fisheye_distortion import FisheyeDistortion
 
 __all__.extend(
     ["NoDistortion", "Cv2Distortion", "ZernikeDistortion", "FisheyeDistortion"]
@@ -67,8 +94,7 @@ from .get_lena_image import get_lena_image
 
 __all__.extend(["get_lena_image"])
 
-from .read_transform import read_transform
-from .write_transform import write_transform
+from .IO_transform import read_transform, write_transform
 
 __all__.extend(["read_transform", "write_transform"])
 
@@ -105,5 +131,15 @@ __all__.extend(
         "optimize_input_points_gn",
         "optimize_chains_input_points_gn",
         "optimize_rays_intersect",
+    ]
+)
+
+from .optimize.optimize_parameters_lsgn import (
+    build_optimize_parameters_RJ_functions,
+)
+
+__all__.extend(
+    [
+        "build_optimize_parameters_RJ_functions",
     ]
 )

@@ -1,86 +1,83 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
 
-from typing import Optional, Tuple
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
+from typing import Optional, Tuple, ClassVar
 import numpy
 
-from ..core import Intrinsic
+from ..core.intrinsic import Intrinsic
 
 
 class NoIntrinsic(Intrinsic):
     r"""
+    Identity intrinsic model.
 
-    Subclass of the :class:`pycvcam.core.Intrinsic` class that represents a no intrinsic model.
+    This class represents a degenerate intrinsic transformation where no
+    intrinsic projection is applied. Distorted normalized coordinates are
+    returned unchanged as image coordinates.
 
     .. note::
 
-        This class represents the intrinsic transformation, which is the last step of the process from the ``world_points`` to the ``image_points``.
+        This transformation corresponds to the last stage of the camera
+        projection pipeline:
 
-    The ``NoIntrinsic`` model is a special case of the intrinsic transformation where no intrinsic transformations are applied.
+        ``world_points → camera_points → normalized_points → distorted_points → image_points``
 
-    Lets consider ``distorted_points`` in the camera normalized coordinate system :math:`\vec{x}_d = (x_d, y_d)`, the corresponding ``image_points`` in the image coordinate system are given by :math:`\vec{x}_i = (x_d, y_d)`.
-    Simply applying an identity transformation, which means that the image points are equal to the distorted points.
+        In this model, the intrinsic transformation is simply the identity
+        mapping.
 
+    Let :math:`\vec{x}_d = (x_d, y_d)` be a point in distorted normalized
+    camera coordinates. The corresponding image point
+    :math:`\vec{x}_i = (x_i, y_i)` is defined as
+
+    .. math::
+
+        \vec{x}_i = \vec{x}_d
+
+    meaning that the distorted coordinates are directly interpreted as
+    image coordinates.
+
+    This model therefore has:
+
+    - **0 parameters**
+    - **0 constants**
+
+    It can be useful when working entirely in normalized camera
+    coordinates or when the intrinsic calibration is handled elsewhere.
     """
+
+    _n_params: ClassVar[int] = 0
+    _n_constants: ClassVar[int] = 0
 
     def __init__(
         self, parameters: Optional[None] = None, constants: Optional[None] = None
     ) -> None:
-        if parameters is not None:
-            raise ValueError(
-                "NoIntrinsic model has no parameters, must be set to None."
-            )
-        if constants is not None:
-            raise ValueError("NoIntrinsic model has no constants, must be set to None.")
-        super().__init__(parameters=None, constants=None)
+        super().__init__(parameters=parameters, constants=constants)
 
     # =============================================
     # Overwritten properties
     # =============================================
     @property
-    def parameters(self) -> None:
-        r"""
-        Always returns None, as there are no parameters for the no intrinsic model.
-        """
-        return None
-
-    @parameters.setter
-    def parameters(self, value: None):
-        if value is not None:
-            raise ValueError(
-                "NoIntrinsic model has no parameters, must be set to None."
-            )
-        self._parameters = None
+    def n_params(self) -> int:
+        return self._n_params
 
     @property
-    def constants(self) -> None:
-        r"""
-        Always returns None, as there are no constants for the no intrinsic model.
-        """
-        return None
-
-    @constants.setter
-    def constants(self, value: None):
-        if value is not None:
-            raise ValueError("NoIntrinsic model has no constants, must be set to None.")
-        self._constants = None
-
-    def is_set(self) -> bool:
-        r"""
-        Always returns True, as the no intrinsic model is always set and does not require any parameters or constants.
-        """
-        return True
+    def n_constants(self) -> int:
+        return self._n_constants
 
     # =============================================
     # Implementing the transform and inverse_transform methods
@@ -89,40 +86,56 @@ class NoIntrinsic(Intrinsic):
         self, distorted_points: numpy.ndarray, *, dx=False, dp=False
     ) -> Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]:
         r"""
-        Compute the transformation from the ``distorted_points`` to the ``image_points``.
+        Apply the identity intrinsic transformation.
 
-        Lets consider ``distorted_points`` in the camera normalized coordinate system :math:`\vec{x}_d = (x_d, y_d)`, the corresponding ``image_points`` in the image coordinate system are given by :math:`\vec{x}_i = (x_d, y_d)`.
-        Simply applying an identity transformation, which means that the image points are equal to the distorted points.
+        This method maps distorted normalized camera coordinates directly to
+        image coordinates without modification.
 
-        The jacobians with respect to the intrinsic parameters is an empty array with shape (n_points, 2, 0), as there are no parameters to compute the jacobian for.
-        The jacobian with respect to the distorted points is set to the identity matrix, as the distorted points are equal to the image points.
+        Let :math:`\vec{x}_d = (x_d, y_d)` be a point in distorted normalized
+        camera coordinates. The corresponding image point :math:`\vec{x}_i`
+        is defined as
+
+        .. math::
+
+            \vec{x}_i = \vec{x}_d
+
+        meaning that the distorted coordinates are returned unchanged.
+
+        Since this model has no intrinsic parameters:
+
+        - the Jacobian with respect to the input points is the identity matrix,
+        - the Jacobian with respect to the parameters is empty.
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
-            Please ensure, the shape of the input ``distorted_points`` is (n_points, 2) before calling this method.
+            This method is intended for internal use. It should normally be
+            accessed through :meth:`pycvcam.Transform.transform`.
 
         Parameters
         ----------
         distorted_points : numpy.ndarray
-            The distorted points in camera normalized coordinates to be transformed. Shape (n_points, 2).
+            Distorted normalized camera coordinates.
+            Shape ``(n_points, 2)``.
 
         dx : bool, optional
-            If True, the jacobian with respect to the distorted points is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the input points.
 
         dp : bool, optional
-            If True, the jacobian with respect to the intrinsic parameters is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the parameters.
 
         Returns
         -------
         image_points : numpy.ndarray
-            The image points in image coordinates, which are equal to the x and y componants of the distorted points. Shape (n_points, 2).
+            Image coordinates identical to the input points.
+            Shape ``(n_points, 2)``.
 
         jacobian_dx : Optional[numpy.ndarray]
-            The jacobian of the image points with respect to the distorted points. Shape (n_points, 2, 2) if dx is True, otherwise None.
+            Jacobian of the output points with respect to the input points.
+            Shape ``(n_points, 2, 2)`` if ``dx=True``, otherwise ``None``.
 
         jacobian_dp : Optional[numpy.ndarray]
-            The jacobian of the image points with respect to the intrinsic parameters. Shape (n_points, 2, 0) if dp is True, otherwise None.
+            Jacobian of the output points with respect to the parameters.
+            Shape ``(n_points, 2, 0)`` if ``dp=True``, otherwise ``None``.
         """
         image_points = distorted_points.copy()  # shape (n_points, 2)
         jacobian_dx = None  # shape (n_points, 2, 2)
@@ -143,39 +156,55 @@ class NoIntrinsic(Intrinsic):
         self, image_points: numpy.ndarray, *, dx=False, dp=False
     ) -> Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]:
         r"""
-        Compute the inverse transformation from the ``image_points`` to the ``distorted_points``.
+        Apply the inverse of the identity intrinsic transformation.
 
-        Lets consider ``image_points`` in the image coordinate system :math:`\vec{x}_i = (x_i, y_i)`, the corresponding ``distorted_points`` in the camera normalized coordinate system are given by :math:`\vec{x}_d = (x_i, y_i)`.
-        Simply applying an identity transformation, which means that the image points are equal to the distorted points.
+        This method maps image coordinates directly back to distorted normalized
+        camera coordinates without modification.
 
-        The jacobians with respect to the intrinsic parameters is an empty array with shape (n_points, 2, 0), as there are no parameters to compute the jacobian for.
-        The jacobian with respect to the image points is set to the identity matrix, as the distorted points are equal to the image points.
+        Let :math:`\vec{x}_i = (x_i, y_i)` be a point in image coordinates. The
+        corresponding distorted normalized camera point :math:`\vec{x}_d` is
+        defined as
+
+        .. math::
+
+            \vec{x}_d = \vec{x}_i
+
+        meaning that the image coordinates are returned unchanged.
+
+        Since this model has no intrinsic parameters:
+
+        - the Jacobian with respect to the input points is the identity matrix,
+        - the Jacobian with respect to the parameters is empty.
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
-            Please ensure, the shape of the input ``image_points`` is (n_points, 2) before calling this method.
+            This method is intended for internal use. It should normally be
+            accessed through :meth:`pycvcam.core.Transform.inverse_transform`.
 
         Parameters
         ----------
         image_points : numpy.ndarray
-            The image points in image coordinates to be transformed. Shape (n_points, 2).
+            Image coordinates.
+            Shape ``(n_points, 2)``.
 
         dx : bool, optional
-            If True, the jacobian with respect to the image points is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the input points.
 
         dp : bool, optional
-            If True, the jacobian with respect to the intrinsic parameters is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the parameters.
 
         Returns
         -------
         distorted_points : numpy.ndarray
-            The distorted points in camera normalized coordinates, which are equal to the x and y components of the image points. Shape (n_points, 2).
+            Distorted normalized camera coordinates identical to the input points.
+            Shape ``(n_points, 2)``.
 
         jacobian_dx : Optional[numpy.ndarray]
-            The jacobian of the distorted points with respect to the image points. Shape (n_points, 2, 2) if dx is True, otherwise None.
+            Jacobian of the output points with respect to the input points.
+            Shape ``(n_points, 2, 2)`` if ``dx=True``, otherwise ``None``.
 
         jacobian_dp : Optional[numpy.ndarray]
-            The jacobian of the distorted points with respect to the intrinsic parameters. Shape (n_points, 2, 0) if dp is True, otherwise None.
+            Jacobian of the output points with respect to the parameters.
+            Shape ``(n_points, 2, 0)`` if ``dp=True``, otherwise ``None``.
         """
         return self._transform(image_points, dx=dx, dp=dp)

@@ -1,0 +1,25 @@
+{
+    "type": "TransformMasked",
+    "version": "2.1.9",
+    "date": "2026-03-24T17:12:24.714494",
+    "transform": {
+        "type": "Cv2Distortion",
+        "version": "2.1.9",
+        "date": "2026-03-24T17:12:24.714499",
+        "parameters": [
+            0.01,
+            0.02,
+            0.03,
+            0.04,
+            0.05
+        ],
+        "constants": []
+    },
+    "mask": [
+        true,
+        false,
+        true,
+        false,
+        true
+    ]
+}

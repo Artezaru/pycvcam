@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:09.746** total execution time for 5 files **from _gallery**:
+**00:09.851** total execution time for 5 files **from _gallery**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr__gallery_optical_flow.py` (``optical_flow.py``)
-     - 00:06.016
+     - 00:06.337
      - 0.0
    * - :ref:`sphx_glr__gallery_optimize_parameters.py` (``optimize_parameters.py``)
-     - 00:02.322
+     - 00:02.075
      - 0.0
    * - :ref:`sphx_glr__gallery_distorting_image.py` (``distorting_image.py``)
-     - 00:01.224
+     - 00:01.285
      - 0.0
    * - :ref:`sphx_glr__gallery_project_points.py` (``project_points.py``)
-     - 00:00.165
+     - 00:00.137
      - 0.0
    * - :ref:`sphx_glr__gallery_optimize_world_points.py` (``optimize_world_points.py``)
-     - 00:00.018
+     - 00:00.017
      - 0.0

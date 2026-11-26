@@ -1,18 +1,22 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
 
-from typing import ClassVar, List
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
+from typing import ClassVar, List, Tuple
 from abc import abstractmethod
 import numpy
 from numpy.typing import ArrayLike
@@ -23,28 +27,77 @@ from .rays import Rays
 
 class Extrinsic(Transform):
     r"""
-    .. note::
+    Abstract base class for extrinsic camera transformations.
 
-        This class represents the extrinsic transformation, which is the first step of the process from the ``world_points`` to the ``image_points``.
-        This is the abstract class that defines the interface for extrinsic transformations.
+    This class represents the **extrinsic transformation**, which is typically the
+    first step in the camera projection pipeline:
 
-    This base class, set the ``input_dim`` and ``output_dim`` to 3 and 2 respectively and add the aliases :
+        world_points → normalized_points → distorted_points → image_points
 
-    - ``normalized_points`` and ``x_n`` for the result of the transformation.
-    - ``world_points`` and ``x_w`` for the result of the inverse transformation.
+    The purpose of an extrinsic transformation is to map **world coordinates**
+    to **normalized camera coordinates** in the camera frame.
 
-    To process the transformation, the method ``project`` and ``unproject`` are provided, which are aliases for the ``transform`` and ``inverse_transform`` methods respectively.
+    Attributes & Aliases
+    ---------------------
+    - ``input_dim`` : int
+        The input dimension of the transformation. Always 3 (X, Y, Z).
 
-    The extrinsic transformation also implement the method ``compute_rays`` to compute the rays emitted by the camera from the world points, which is useful for ray tracing or other applications.
-    The subclass must implement the ``_compute_rays`` method to define how to compute the rays from the normalized points.
+    - ``output_dim`` : int
+        The output dimension of the transformation. Always 2 (x, y).
 
+    - ``normalized_points`` / ``x_n`` :
+        Alias for the forward transformation result (from world points to
+        normalized camera coordinates).
+
+    - ``world_points`` / ``x_w`` :
+        Alias for the inverse transformation result (from normalized points
+        back to world coordinates).
+
+    Notes
+    -----
+    - The methods ``project`` and ``unproject`` are provided as convenient aliases
+      for ``transform`` and ``inverse_transform``, respectively.
+    - The extrinsic transformation also implements a method ``compute_rays``
+      to compute rays originating from the camera passing through the world points,
+      useful for ray tracing and related applications.
+    - Subclasses must implement ``_transform``, ``_inverse_transform``, and
+      ``_compute_rays`` to define the actual mappings and ray computations.
     """
 
     _input_dim: ClassVar[int] = 3
     _output_dim: ClassVar[int] = 2
 
     # =============================================
-    # Addind aliases for the transformation
+    # Properties
+    # =============================================
+    @property
+    def input_dim(self) -> int:
+        r"""
+        The input dimension of the transformation, which is 3 for the extrinsic transformation.
+
+        Returns
+        -------
+        int
+            The input dimension of the transformation.
+
+        """
+        return self._input_dim
+
+    @property
+    def output_dim(self) -> int:
+        r"""
+        The output dimension of the transformation, which is 2 for the extrinsic transformation.
+
+        Returns
+        -------
+        int
+            The output dimension of the transformation.
+
+        """
+        return self._output_dim
+
+    # =============================================
+    # Adding aliases for the transformation
     # =============================================
     def _get_transform_aliases(self) -> List[str]:
         r"""
@@ -86,48 +139,7 @@ class Extrinsic(Transform):
 
         .. seealso::
 
-            - :meth:`pycvcam.core.Transform.transform` for applying the transformation to points.
-
-        .. note::
-
-            The :obj:`world_points`  is converted to a numpy array of ``dtype=numpy.float64``.
-
-        Parameters
-        ----------
-        world_points : ArrayLike
-            The world points to be transformed. Shape (..., 3).
-
-        transpose : bool, optional
-            If True, the input points are assumed to have shape (3, ...) instead of (..., 3) and the output points will have shape (2, ...). Default is False.
-
-        dx : bool, optional
-            If True, the jacobian with respect to the world points is computed. Default is False
-
-        dp : bool, optional
-            If True, the jacobian with respect to the distortion parameters is computed. Default is False
-
-        Returns
-        -------
-        :class:`TransformResult`
-            The result of the transformation, which includes the ``normalized_points`` and the Jacobian matrices if available.
-
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            extrinsic = ... # An instance of a subclass of Extrinsic
-
-            import numpy
-
-            world_points = numpy.array([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [2.0, 2.0, 2.0]]) # shape (n_points, 3)
-            result = extrinsic.project(world_points)
-            normalized_points = result.normalized_points  # shape (n_points, 2)
-
-            # SAME AS:
-            result = extrinsic.transform(world_points)
-            normalized_points = result.transformed_points  # shape (n_points, 2)
+            - :meth:`pycvcam.Transform.transform` for applying the transformation to points.
 
         """
         return self.transform(world_points, transpose=transpose, dx=dx, dp=dp, **kwargs)
@@ -146,48 +158,7 @@ class Extrinsic(Transform):
 
         .. seealso::
 
-            - :meth:`pycvcam.core.Transform.inverse_transform` for applying the inverse transformation to points.
-
-        .. note::
-
-            The :obj:`normalized_points`  is converted to a numpy array of ``dtype=numpy.float64``.
-
-        Parameters
-        ----------
-        normalized_points : ArrayLike
-            The normalized points in the camera coordinate system to be transformed. Shape (..., 2).
-
-        transpose : bool, optional
-            If True, the input points are assumed to have shape (2, ...) instead of (..., 2) and the output points will have shape (3, ...). Default is False.
-
-        dx : bool, optional
-            If True, the jacobian with respect to the normalized points is computed. Default is False
-
-        dp : bool, optional
-            If True, the jacobian with respect to the extrinsic parameters is computed. Default is False
-
-        Returns
-        -------
-        :class:`TransformResult`
-            The result of the transformation, which includes the ``world_points`` and the Jacobian matrices if available.
-
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            extrinsic = ... # An instance of a subclass of Extrinsic
-
-            import numpy
-
-            normalized_points = numpy.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]) # shape (n_points, 2)
-            result = extrinsic.unproject(normalized_points)
-            world_points = result.world_points  # shape (n_points, 3)
-
-            # SAME AS:
-            result = extrinsic.inverse_transform(normalized_points)
-            world_points = result.transformed_points  # shape (n_points, 3)
+            - :meth:`pycvcam.Transform.inverse_transform` for applying the inverse transformation to points.
 
         """
         return self.inverse_transform(
@@ -206,44 +177,43 @@ class Extrinsic(Transform):
         **kwargs,
     ) -> Rays:
         r"""
-        Compute the rays emitted from the camera to the scene.
+        Compute rays originating from the camera passing through given normalized points.
 
-        The rays are the concatenation of the ``normalized_points`` converted in the world coordinates and the direction of the rays.
+        In a camera model, each point in the image corresponds to a ray in 3D space.
+        This method computes the rays in world coordinates corresponding to the
+        provided **normalized camera coordinates**.
+
+        Each ray is represented by its **origin** (camera center) and **direction**
+        in world coordinates. The output is concatenated as a single array with
+        the last dimension of size 6: (origin_x, origin_y, origin_z, dir_x, dir_y, dir_z).
 
         Parameters
         ----------
         normalized_points : ArrayLike
-            The normalized points in the camera coordinate system. Shape (..., 2).
+            Normalized points in the camera coordinate system. Shape (..., 2).
 
         transpose : bool, optional
-            If True, the input and output arrays are transposed to shape (2, ...) and (6, ...), respectively. Default is False.
+            If True, the input and output arrays are transposed to shape (2, ...)
+            for inputs and (6, ...) for outputs. Default is False.
 
         _skip : bool, optional
-            If True, skip the checks and transformations. Default is False.
+            If True, skip internal checks and transformations for efficiency. Default is False.
 
-        kwargs : dict
-            Additional arguments to be passed to the transformation method.
+        **kwargs : dict
+            Additional arguments to be passed to the underlying transformation method.
 
         Returns
         -------
         :class:`Rays`
-            The rays in the world coordinate system. The shape is (..., 6), where the last dimension represents the origin and direction of the rays.
+            Rays in world coordinates, with shape (..., 6), where the last dimension
+            encodes the ray origin and direction.
 
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            result = compute_rays(normalized_points)
-            rays = result.rays  # (..., 6)
-
-            # The last dimension is the ray structure: (origin_x, origin_y, origin_z, direction_x, direction_y, direction_z)
-            # Where the coordinates of the origin and the direction are in the world coordinate system.
-
-            result.origins  # (..., 3)  # The origins of the rays in the world coordinate system
-            result.directions  # (..., 3)  # The directions of the rays in the world coordinate system
-
+        Notes
+        -----
+        - This method relies on the subclass implementation of ``_compute_rays`` to
+          define how normalized points map to rays in the world frame.
+        - Useful for ray tracing, 3D reconstruction, or geometric computations
+          involving camera rays.
         """
         if not _skip:
             # Check the boolean flags
@@ -302,23 +272,31 @@ class Extrinsic(Transform):
         self, normalized_points: numpy.ndarray, **kwargs
     ) -> numpy.ndarray:
         r"""
-        Computes the rays in the world coordinate system for the given normalized points.
+        Compute rays in world coordinates for the given normalized camera points.
 
-        A ray is the concatenation of the normalized points with a z-coordinate of 1.0 representing the origin of the ray in the world coordinate system and a direction vector of (0, 0, 1) representing the direction of the ray in the world coordinate system.
+        Each ray consists of an **origin** and a **direction** in 3D space:
 
-        The ray structure is as follows:
+        - The **origin** is the normalized point lifted to 3D by adding z = 1.
 
-        - The first 3 elements are the origin of the ray in the world coordinate system (the normalized points with z=1).
-        - The last 3 elements are the direction of the ray in the world coordinate system, which is always (0, 0, 1) for this model. The direction vector is normalized.
+        The rays are stored as a concatenated array with shape ``(n_points, 6)``:
+
+            [..., 0:3] → origin (x, y, z)
+            [..., 3:6] → direction (dx, dy, dz)
 
         Parameters
         ----------
         normalized_points : numpy.ndarray
-            The normalized points in the camera coordinate system. Shape (n_points, 2).
+            Camera normalized coordinates. Shape ``(n_points, 2)``.
 
         Returns
         -------
         numpy.ndarray
-            The rays in the world coordinate system. Shape (n_points, 6).
+            Rays in world coordinates. Shape ``(n_points, 6)``, with each row
+            representing [origin_x, origin_y, origin_z, dir_x, dir_y, dir_z].
+
+        Notes
+        -----
+        - This is an abstract method and must be implemented by subclasses.
+        - The default convention assumes the ray direction is along the positive z-axis.
         """
         raise NotImplementedError("This method should be implemented by subclasses.")

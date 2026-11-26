@@ -1,19 +1,22 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
 
-from typing import ClassVar, List
-import numpy
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
+from typing import ClassVar, List, Tuple
 from numpy.typing import ArrayLike
 
 from .transform import Transform, TransformResult
@@ -21,17 +24,41 @@ from .transform import Transform, TransformResult
 
 class Distortion(Transform):
     r"""
-    .. note::
+    Abstract base class for distortion camera transformations.
 
-        This class represents the distortion transformation, which is the central step of the process from the ``world_points`` to the ``image_points``.
-        This is the abstract class that defines the interface for distortion transformations.
+    This class represents the **distortion transformation**, which is typically the
+    central step in the camera projection pipeline:
 
-    This base class, set the ``input_dim`` and ``output_dim`` to 2 and add the aliases :
+        world_points → normalized_points → distorted_points → image_points
 
-    - ``distorted_points`` and ``x_d`` for the result of the transformation.
-    - ``normalized_points`` and ``x_n`` for the result of the inverse transformation.
+    The purpose of a distortion transformation is to map **normalized coordinates**
+    to **distorted normalized coordinates**.
 
-    To process the transformation, the methods ``distort`` and ``undistort`` are provided, which are aliases for the ``transform`` and ``inverse_transform`` methods respectively.
+    This abstract class defines the interface for all distortion transformations
+    and provides common properties and aliases for convenience.
+
+    Attributes & Aliases
+    --------------------
+    - ``input_dim`` : int
+        The input dimension of the transformation. Always 2 (x, y).
+
+    - ``output_dim`` : int
+        The output dimension of the transformation. Always 2 (x, y).
+
+    - ``distorted_points`` / ``x_d`` :
+        Alias for the forward transformation result (from normalized points to
+        distorted normalized coordinates).
+
+    - ``normalized_points`` / ``x_n`` :
+        Alias for the inverse transformation result (from distorted normalized points back to
+        normalized coordinates).
+
+    Notes
+    -----
+    - The methods ``distort`` and ``undistort`` are provided as convenient aliases
+      for ``transform`` and ``inverse_transform``, respectively.
+    - Subclasses must implement ``_transform`` and ``_inverse_transform`` to
+      define the actual mapping and, optionally, the Jacobians.
 
     """
 
@@ -39,7 +66,36 @@ class Distortion(Transform):
     _output_dim: ClassVar[int] = 2
 
     # =============================================
-    # Addind aliases for the transformation
+    # Properties
+    # =============================================
+    @property
+    def input_dim(self) -> int:
+        r"""
+        The input dimension of the transformation, which is 2 for the distortion transformation.
+
+        Returns
+        -------
+        int
+            The input dimension of the transformation.
+
+        """
+        return self._input_dim
+
+    @property
+    def output_dim(self) -> int:
+        r"""
+        The output dimension of the transformation, which is 2 for the distortion transformation.
+
+        Returns
+        -------
+        int
+            The output dimension of the transformation.
+
+        """
+        return self._output_dim
+
+    # =============================================
+    # Adding aliases for the transformation
     # =============================================
     def _get_transform_aliases(self) -> List[str]:
         r"""
@@ -81,48 +137,7 @@ class Distortion(Transform):
 
         .. seealso::
 
-            - :meth:`pycvcam.core.Transform.transform` for applying the transformation to points.
-
-        .. note::
-
-            The :obj:`normalized_points`  is converted to a numpy array of ``dtype=numpy.float64``.
-
-        Parameters
-        ----------
-        normalized_points : ArrayLike
-            The normalized points to be transformed. Shape (..., 2).
-
-        transpose : bool, optional
-            If True, the input points are assumed to have shape (2, ...) instead of (..., 2) and the output points will have shape (2, ...). Default is False.
-
-        dx : bool, optional
-            If True, the jacobian with respect to the normalized points is computed. Default is False
-
-        dp : bool, optional
-            If :obj:`True`, the jacobian with respect to the distortion parameters is computed. Default is :obj:`False`
-
-        Returns
-        -------
-        :class:`TransformResult`
-            The result of the transformation, which includes the ``distorted_points`` and the Jacobian matrices if available.
-
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            distortion = ... # An instance of a subclass of Distortion
-
-            import numpy
-
-            normalized_points = numpy.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]) # shape (n_points, 2)
-            result = distortion.distort(normalized_points)
-            distorted_points = result.distorted_points  # shape (n_points, 2)
-
-            # SAME AS:
-            result = distortion.transform(normalized_points)
-            distorted_points = result.transformed_points  # shape (n_points, 2)
+            - :meth:`pycvcam.Transform.transform` for applying the transformation to points.
 
         """
         return self.transform(
@@ -143,48 +158,7 @@ class Distortion(Transform):
 
         .. seealso::
 
-            - :meth:`pycvcam.core.Transform.inverse_transform` for applying the inverse transformation to points.
-
-        .. note::
-
-            The :obj:`distorted_points`  is converted to a numpy array of ``dtype=numpy.float64``.
-
-        Parameters
-        ----------
-        distorted_points : ArrayLike
-            The distorted points to be transformed. Shape (..., 2).
-
-        transpose : bool, optional
-            If True, the input points are assumed to have shape (2, ...) instead of (..., 2) and the output points will have shape (2, ...). Default is False.
-
-        dx : bool, optional
-            If True, the jacobian with respect to the distorted points is computed. Default is False.
-
-        dp : bool, optional
-            If True, the jacobian with respect to the distortion parameters is computed. Default is False
-
-        Returns
-        -------
-        :class:`TransformResult`
-            The result of the inverse transformation, which includes the ``normalized_points`` and the Jacobian matrices if available.
-
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            distortion = ... # An instance of a subclass of Distortion
-
-            import numpy
-
-            distorted_points = numpy.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]) # shape (n_points, 2)
-            result = distortion.undistort(distorted_points)
-            normalized_points = result.normalized_points  # shape (n_points, 2)
-
-            # SAME AS:
-            result = distortion.inverse_transform(distorted_points)
-            normalized_points = result.transformed_points  # shape (n_points, 2)
+            - :meth:`pycvcam.Transform.inverse_transform` for applying the inverse transformation to points.
 
         """
         return self.inverse_transform(

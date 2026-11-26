@@ -1,18 +1,22 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
 
-from typing import ClassVar, List
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
+from typing import ClassVar, List, Tuple, Optional
 import numpy
 from numpy.typing import ArrayLike
 
@@ -21,22 +25,43 @@ from .transform import Transform, TransformResult
 
 class Intrinsic(Transform):
     r"""
+    Abstract base class for intrinsic camera transformations.
 
-    .. note::
+    This class represents the **intrinsic transformation**, which is typically the
+    last step in the camera projection pipeline:
 
-        This class represents the intrinsic transformation, which is the last step of the process from the ``world_points`` to the ``image_points``.
-        This is the abstract class that defines the interface for intrinsic transformations.
+        world_points → normalized_points → distorted_points → image_points
 
-    This base class, set the ``input_dim`` and ``output_dim`` to 2 and add the aliases :
+    The purpose of an intrinsic transformation is to map **distorted normalized
+    coordinates** to **image coordinates** in the image plane.
 
-    - ``image_points`` and ``x_i`` for the result of the transformation.
-    - ``distorted_points`` and ``x_d`` for the result of the inverse transformation.
+    This abstract class defines the interface for all intrinsic transformations
+    and provides common properties and aliases for convenience.
 
-    .. note::
+    Attributes & Aliases
+    --------------------
+    - ``input_dim`` : int
+        The input dimension of the transformation. Always 2 (x, y).
 
-        If the camera don't have distortion, the ``distorted_points`` are same as the ``normalized_points``.
+    - ``output_dim`` : int
+        The output dimension of the transformation. Always 2 (x, y).
 
-    To process the transformation, the methods ``scale`` and ``unscale`` are provided, which are aliases for the ``transform`` and ``inverse_transform`` methods respectively.
+    - ``image_points`` / ``x_i`` :
+        Alias for the forward transformation result (from distorted points to
+        image coordinates).
+
+    - ``distorted_points`` / ``x_d`` :
+        Alias for the inverse transformation result (from image points back to
+        distorted normalized coordinates).
+
+    Notes
+    -----
+    - If the camera does **not** have distortion, the ``distorted_points`` are
+      identical to the ``normalized_points``.
+    - The methods ``scale`` and ``unscale`` are provided as convenient aliases
+      for ``transform`` and ``inverse_transform``, respectively.
+    - Subclasses must implement ``_transform`` and ``_inverse_transform`` to
+      define the actual mapping and, optionally, the Jacobians.
 
     """
 
@@ -44,7 +69,36 @@ class Intrinsic(Transform):
     _output_dim: ClassVar[int] = 2
 
     # =============================================
-    # Addind aliases for the transformation
+    # Properties
+    # =============================================
+    @property
+    def input_dim(self) -> int:
+        r"""
+        The input dimension of the transformation, which is 2 for the intrinsic transformation.
+
+        Returns
+        -------
+        int
+            The input dimension of the transformation.
+
+        """
+        return self._input_dim
+
+    @property
+    def output_dim(self) -> int:
+        r"""
+        The output dimension of the transformation, which is 2 for the intrinsic transformation.
+
+        Returns
+        -------
+        int
+            The output dimension of the transformation.
+
+        """
+        return self._output_dim
+
+    # =============================================
+    # Adding aliases for the transformation
     # =============================================
     def _get_transform_aliases(self) -> List[str]:
         r"""
@@ -88,48 +142,7 @@ class Intrinsic(Transform):
 
         .. seealso::
 
-            - :meth:`pycvcam.core.Transform.transform` for applying the transformation to points.
-
-        .. note::
-
-            The :obj:`distorted_points`  is converted to a numpy array of ``dtype=numpy.float64``.
-
-        Parameters
-        ----------
-        distorted_points : ArrayLike
-            The distorted points to be transformed. Shape (..., 2).
-
-        transpose : bool, optional
-            If True, the input points are assumed to have shape (2, ...) instead of (..., 2) and the output points will have shape (2, ...). Default is False.
-
-        dx : bool, optional
-            If True, the jacobian with respect to the distorted points is computed. Default is False
-
-        dp : bool, optional
-            If True, the jacobian with respect to the intrinsic parameters is computed. Default is False
-
-        Returns
-        -------
-        :class:`TransformResult`
-            The result of the transformation, which includes the ``image_points`` and the Jacobian matrices if available.
-
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            intrinsic = ... # An instance of a subclass of Intrinsic
-
-            import numpy
-
-            distorted_points = numpy.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0]]) # shape (n_points, 2)
-            result = intrinsic.scale(distorted_points)
-            image_points = result.image_points  # shape (n_points, 2)
-
-            # SAME AS:
-            result = intrinsic.transform(distorted_points)
-            image_points = result.transformed_points  # shape (n_points, 2)
+            - :meth:`pycvcam.Transform.transform` for applying the transformation to points.
 
         """
         return self.transform(
@@ -150,48 +163,7 @@ class Intrinsic(Transform):
 
         .. seealso::
 
-            - :meth:`pycvcam.core.Transform.inverse_transform` for applying the inverse transformation to points.
-
-        .. note::
-
-            The :obj:`image_points`  is converted to a numpy array of ``dtype=numpy.float64``.
-
-        Parameters
-        ----------
-        image_points : ArrayLike
-            The image points to be transformed. Shape (..., 2).
-
-        transpose : bool, optional
-            If True, the input points are assumed to have shape (2, ...) instead of (..., 2) and the output points will have shape (2, ...). Default is False.
-
-        dx : bool, optional
-            If True, the jacobian with respect to the image points is computed. Default is False
-
-        dp : bool, optional
-            If True, the jacobian with respect to the intrinsic parameters is computed. Default is False
-
-        Returns
-        -------
-        :class:`TransformResult`
-            The result of the inverse transformation, which includes the ``distorted_points`` and the Jacobian matrices if available.
-
-
-        Examples
-        --------
-
-        .. code-block:: python
-
-            intrinsic = ... # An instance of a subclass of Intrinsic
-
-            import numpy
-
-            image_points = numpy.array([[3.0, 3.0], [4.0, 4.0], [5.0, 5.0]]) # shape (n_points, 2)
-            result = intrinsic.unscale(image_points)
-            distorted_points = result.distorted_points  # shape (n_points, 2)
-
-            # SAME AS:
-            result = intrinsic.inverse_transform(image_points)
-            distorted_points = result.transformed_points  # shape (n_points, 2)
+            - :meth:`pycvcam.Transform.inverse_transform` for applying the inverse transformation to points.
 
         """
         return self.inverse_transform(

@@ -26,6 +26,7 @@ The following functions optimize the parameters of the transformation to minimiz
    optimize_parameters_trf
    optimize_parameters_lm
 
+
 Optimize the parameters of a camera transformation
 --------------------------------------------------
 
@@ -49,7 +50,7 @@ A chain :math:`C_i` is defined as a tuple of indices corresponding to thetransfo
 
 .. code-block:: console
 
-   C_0 = (1, 4, 8) -----> C_0(X) = T_8 ∘ T_4 ∘ T_1(X)
+    C_0 = (1, 4, 8) -----> C_0(X) = T_8 ∘ T_4 ∘ T_1(X)
 
 The objective is to optimize the parameters of the transformations to minimize the reprojection error between the input and output points of all the chains.
 
@@ -60,3 +61,19 @@ The objective is to optimize the parameters of the transformations to minimize t
    optimize_chains_trf
    optimize_chains_lm
 
+
+Go deeper into the optimization process
+-----------------------------------------------------
+
+To go deeper into the optimization process with gauss-newton, please follow ``pysolvegn`` documentation:
+
+.. seealso::
+
+   - ``pysolvegn`` documentation: `https://artezaru.github.io/pysolvegn/`
+
+Use the following function to build the residuals and jacobian functions for the optimization process:
+
+.. autosummary::
+   :toctree: ../_autosummary/
+
+   build_optimize_parameters_RJ_functions

@@ -1,110 +1,333 @@
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
 import pytest
+import pycvcam
 import numpy
 
-from pycvcam import Cv2Distortion
-from pycvcam.optimize import optimize_input_points
 
-@pytest.fixture
-def default():
-    """Creates a default Distortion object with known parameters."""
-    return Cv2Distortion(parameters=numpy.array([1e-3, 2e-3, 1e-3, 1e-4, 2e-3]), n_params=5)
+def test_instantiation_empty():
+    cv2_distortion = pycvcam.Cv2Distortion()
+    # Type checks
+    assert isinstance(
+        cv2_distortion, pycvcam.Cv2Distortion
+    ), "The object should be an instance of Cv2Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Distortion
+    ), "The object should be an instance of Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_distortion.n_params == 0
+    ), "The number of parameters should be zero for Cv2Distortion."
+    assert isinstance(
+        cv2_distortion.parameters, numpy.ndarray
+    ), "The parameters should be a numpy array."
+    assert (
+        cv2_distortion.parameters.size == 0
+    ), "The parameters array should be empty for Cv2Distortion."
+    assert (
+        cv2_distortion.parameters.dtype == numpy.float64
+    ), "The parameters should be of type float64."
+    assert cv2_distortion.parameters.ndim == 1, "The parameters should be a 1D array."
+    assert (
+        cv2_distortion.n_constants == 0
+    ), "The number of constants should be zero for Cv2Distortion."
+    assert isinstance(
+        cv2_distortion.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_distortion.constants.size == 0
+    ), "The constants array should be empty for Cv2Distortion."
+    assert (
+        cv2_distortion.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_distortion.constants.ndim == 1, "The constants should be a 1D array."
 
-def test_parameters(default):
-    """Test the parameters property returns the correct distortion parameters."""
-    assert numpy.allclose(default.parameters, numpy.array([
-        1e-3,  # k1
-        2e-3,  # k2
-        1e-3,  # p1
-        1e-4,  # p2
-        2e-3   # k3
-    ]))
 
-def test_jacobian_analytic_numeric_match(default):
-    """Test that the analytic Jacobian of the distortion transform matches the numeric approximation."""
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_instantiation_with_parameters(n_params):
+    parameters = numpy.random.rand(n_params)
+    cv2_distortion = pycvcam.Cv2Distortion(parameters=parameters)
+    assert isinstance(
+        cv2_distortion, pycvcam.Cv2Distortion
+    ), "The object should be an instance of Cv2Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Distortion
+    ), "The object should be an instance of Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_distortion.n_params == n_params
+    ), f"The number of parameters should be {n_params} for Cv2Distortion."
+    assert numpy.array_equal(
+        cv2_distortion.parameters, parameters
+    ), "The parameters should match the input array."
+    assert (
+        cv2_distortion.parameters.dtype == numpy.float64
+    ), "The parameters should be of type float64."
+    assert (
+        cv2_distortion.n_constants == 0
+    ), "The number of constants should be zero for Cv2Distortion."
+    assert isinstance(
+        cv2_distortion.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_distortion.constants.size == 0
+    ), "The constants array should be empty for Cv2Distortion."
+    assert (
+        cv2_distortion.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_distortion.constants.ndim == 1, "The constants should be a 1D array."
+
+
+@pytest.mark.parametrize("n_params", [1, 6, 10, 13])
+def test_instantiation_with_invalid_parameters(n_params):
+    parameters = numpy.random.rand(n_params)
+    with pytest.raises(ValueError):
+        pycvcam.Cv2Distortion(parameters=parameters)
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_instantiation_with_n_params(n_params):
+    cv2_distortion = pycvcam.Cv2Distortion(n_params=n_params)
+    assert isinstance(
+        cv2_distortion, pycvcam.Cv2Distortion
+    ), "The object should be an instance of Cv2Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Distortion
+    ), "The object should be an instance of Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_distortion.n_params == n_params
+    ), f"The number of parameters should be {n_params} for Cv2Distortion."
+    if n_params > 0:
+        assert (
+            cv2_distortion.parameters is None
+        ), "The parameters should be None when instantiated with n_params."
+    else:
+        assert (
+            cv2_distortion.parameters is not None
+        ), "The parameters should not be None when instantiated with n_params=0."
+        assert (
+            cv2_distortion.parameters.size == 0
+        ), "The parameters array should be empty for Cv2Distortion with n_params=0."
+        assert (
+            cv2_distortion.parameters.dtype == numpy.float64
+        ), "The parameters should be of type float64."
+        assert (
+            cv2_distortion.parameters.ndim == 1
+        ), "The parameters should be a 1D array."
+    assert (
+        cv2_distortion.n_constants == 0
+    ), "The number of constants should be zero for Cv2Distortion."
+    assert isinstance(
+        cv2_distortion.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_distortion.constants.size == 0
+    ), "The constants array should be empty for Cv2Distortion."
+    assert (
+        cv2_distortion.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_distortion.constants.ndim == 1, "The constants should be a 1D array."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_instantiation_after_instantiation(n_params):
+    cv2_distortion = pycvcam.Cv2Distortion(n_params=n_params)
+    # Set parameters after instantiation
+    parameters = numpy.random.rand(n_params)
+    cv2_distortion.parameters = parameters
+    assert isinstance(
+        cv2_distortion, pycvcam.Cv2Distortion
+    ), "The object should be an instance of Cv2Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Distortion
+    ), "The object should be an instance of Distortion."
+    assert isinstance(
+        cv2_distortion, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_distortion.n_params == n_params
+    ), f"The number of parameters should be {n_params} for Cv2Distortion."
+    assert numpy.array_equal(
+        cv2_distortion.parameters, parameters
+    ), "The parameters should match the input array."
+    assert (
+        cv2_distortion.parameters.dtype == numpy.float64
+    ), "The parameters should be of type float64."
+    assert (
+        cv2_distortion.n_constants == 0
+    ), "The number of constants should be zero for Cv2Distortion."
+    assert isinstance(
+        cv2_distortion.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_distortion.constants.size == 0
+    ), "The constants array should be empty for Cv2Distortion."
+    assert (
+        cv2_distortion.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_distortion.constants.ndim == 1, "The constants should be a 1D array."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_transform(n_params):
+    parameters = numpy.random.rand(n_params)
+    cv2_distortion = pycvcam.Cv2Distortion(parameters=parameters)
     points = numpy.random.rand(10, 2)  # Random 2D points
-    result_analytic = default.transform(points, dx=True, dp=True)
+    result = cv2_distortion.transform(points)
+    assert isinstance(
+        result, pycvcam.TransformResult
+    ), "The result should be an instance of TransformResult."
+    assert (
+        result.transformed_points.shape == points.shape
+    ), "The shape of the transformed points should match the input points."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_inverse_transform(n_params):
+    parameters = 1e-3 * numpy.random.rand(n_params)
+    cv2_distortion = pycvcam.Cv2Distortion(parameters=parameters)
+    points = numpy.random.rand(10, 2)  # Random 2D points
+    result = cv2_distortion.transform(points)
+    inverse_result = cv2_distortion.inverse_transform(result.transformed_points)
+    assert isinstance(
+        inverse_result, pycvcam.TransformResult
+    ), "The inverse result should be an instance of TransformResult."
+    assert (
+        inverse_result.transformed_points.shape == points.shape
+    ), "The shape of the inverse transformed points should match the input points."
+    assert numpy.allclose(
+        inverse_result.transformed_points, points
+    ), "The inverse transformed points should match the original input points."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_save_json_with_parameters(tmp_path, n_params):
+    parameters = numpy.random.rand(n_params) / 100
+    cv2_distortion = pycvcam.Cv2Distortion(parameters=parameters)
+    file_path = tmp_path / "cv2_distortion.json"
+    cv2_distortion.to_json(file_path)
+    loaded_cv2_distortion = pycvcam.Cv2Distortion.from_json(file_path)
+    assert isinstance(
+        loaded_cv2_distortion, pycvcam.Cv2Distortion
+    ), "The loaded object should be an instance of Cv2Distortion."
+    assert numpy.array_equal(
+        loaded_cv2_distortion.parameters, cv2_distortion.parameters
+    ), "The parameters of the loaded object should match the original object."
+    assert numpy.array_equal(
+        loaded_cv2_distortion.constants, cv2_distortion.constants
+    ), "The constants of the loaded object should match the original object."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_copy_with_parameters(n_params):
+    parameters = numpy.random.rand(n_params)
+    cv2_distortion = pycvcam.Cv2Distortion(parameters=parameters)
+    cv2_distortion_copy = cv2_distortion.copy()
+    assert isinstance(
+        cv2_distortion_copy, pycvcam.Cv2Distortion
+    ), "The copied object should be an instance of Cv2Distortion."
+    assert numpy.array_equal(
+        cv2_distortion_copy.parameters, cv2_distortion.parameters
+    ), "The parameters of the copied object should match the original object."
+    assert numpy.array_equal(
+        cv2_distortion_copy.constants, cv2_distortion.constants
+    ), "The constants of the copied object should match the original object."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_copy_without_parameters(n_params):
+    cv2_distortion = pycvcam.Cv2Distortion(n_params=n_params)
+    cv2_distortion_copy = cv2_distortion.copy()
+    assert isinstance(
+        cv2_distortion_copy, pycvcam.Cv2Distortion
+    ), "The copied object should be an instance of Cv2Distortion."
+    if n_params > 0:
+        assert (
+            cv2_distortion_copy.parameters is None
+        ), "The parameters of the copied object should be None when n_params > 0."
+
+
+@pytest.mark.parametrize("n_params", [0, 4, 5, 8, 12, 14])
+def test_jacobian_analytic_numeric_match(n_params):
+    parameters = numpy.random.rand(n_params)
+    object = pycvcam.Cv2Distortion(parameters=parameters)
+    points = numpy.random.rand(10, 2)  # Random 2D points
+    result_analytic = object.transform(points, dx=True, dp=True)
     epsilon = 1e-8
 
     # --- dx (∂output/∂input) ---
+    assert result_analytic.jacobian_dx is not None
+    assert result_analytic.jacobian_dx.shape == (points.shape[0], 2, 2)
     dx_labels = ["X", "Y"]
     for i in range(len(dx_labels)):
         points_plus = points.copy()
         points_plus[:, i] += epsilon
-        result_plus = default.transform(points_plus, dx=False, dp=False)
-        jacobian_numeric = (result_plus.transformed_points - result_analytic.transformed_points) / epsilon
+        result_plus = object.transform(points_plus, dx=False, dp=False)
+        jacobian_numeric = (
+            result_plus.transformed_points - result_analytic.transformed_points
+        ) / epsilon
         try:
             numpy.testing.assert_allclose(
-                result_analytic.jacobian_dx[..., i], jacobian_numeric, rtol=1e-3, atol=1e-5
+                result_analytic.jacobian_dx[..., i],
+                jacobian_numeric,
+                rtol=1e-3,
+                atol=1e-5,
             )
         except AssertionError as e:
-            print(f"Jacobian mismatch with respect to input coordinate '{dx_labels[i]}'")
+            print(
+                f"Jacobian mismatch with respect to input coordinate '{dx_labels[i]}'"
+            )
             raise e
 
-    # --- dp (∂output/∂distortion parameters) ---
-    dp_labels = ["k1", "k2", "p1", "p2", "k3"]
-    param_vec = default.parameters
+    # --- dp (∂output/∂parameters) ---
+    dp_labels = object.parameter_names
+    dp_labels = dp_labels[:n_params]
+    assert result_analytic.jacobian_dp is not None
+    assert result_analytic.jacobian_dp.shape == (points.shape[0], 2, n_params)
+    param_vec = object.parameters
     for i in range(len(dp_labels)):
         param_plus = param_vec.copy()
         param_plus[i] += epsilon
-        distortion_plus = Cv2Distortion()
-        distortion_plus.parameters = param_plus
-        result_plus = distortion_plus.transform(points, dx=False, dp=False)
-        jacobian_numeric = (result_plus.transformed_points - result_analytic.transformed_points) / epsilon
+        object_plus = object.copy()
+        object_plus.parameters = param_plus
+        result_plus = object_plus.transform(points, dx=False, dp=False)
+        jacobian_numeric = (
+            result_plus.transformed_points - result_analytic.transformed_points
+        ) / epsilon
         try:
             numpy.testing.assert_allclose(
-                result_analytic.jacobian_dp[..., i], jacobian_numeric, rtol=1e-3, atol=1e-5
+                result_analytic.jacobian_dp[..., i],
+                jacobian_numeric,
+                rtol=1e-3,
+                atol=1e-5,
             )
         except AssertionError as e:
             print(f"Jacobian mismatch with respect to parameter '{dp_labels[i]}'")
             raise e
-
-def test_conform_transform_with_opencv(default):
-    """Test that the transform method conforms with OpenCV's distortion model."""
-    points = numpy.random.rand(1000, 2)  # Random 2D points
-
-    transformed = default.transform(points)
-    open_cv_transformed = default.transform(points, opencv=True)
-    
-    # Check if the transformed points are within a reasonable range
-    assert transformed.transformed_points.shape == points.shape
-    assert open_cv_transformed.transformed_points.shape == points.shape
-    assert numpy.all(numpy.isfinite(transformed.transformed_points))
-    assert numpy.all(numpy.isfinite(open_cv_transformed.transformed_points))
-    numpy.testing.assert_allclose(transformed.transformed_points, open_cv_transformed.transformed_points, rtol=1e-3, atol=1e-5)
-
-def test_conform_inverse_transform_with_opencv(default):
-    """Test that the inverse transform method conforms with OpenCV's distortion model."""
-    points = numpy.random.rand(1000, 2)  # Random 2D points
-
-    transformed = default.inverse_transform(points)
-    open_cv_transformed = default.inverse_transform(points, opencv=True)
-    optimize_transform_points = optimize_input_points(default, points)
-    
-    # Check if the transformed points are within a reasonable range
-    assert transformed.transformed_points.shape == points.shape
-    assert open_cv_transformed.transformed_points.shape == points.shape
-    assert optimize_transform_points.shape == points.shape
-    assert numpy.all(numpy.isfinite(transformed.transformed_points))
-    assert numpy.all(numpy.isfinite(open_cv_transformed.transformed_points))
-    assert numpy.all(numpy.isfinite(optimize_transform_points))
-    numpy.testing.assert_allclose(transformed.transformed_points, open_cv_transformed.transformed_points, rtol=1e-3, atol=1e-5)
-    numpy.testing.assert_allclose(transformed.transformed_points, optimize_transform_points, rtol=1e-3, atol=1e-5)
-
-def test_transform_inverse_transform_consistency(default):
-    """Test that transforming and then inverse transforming returns the original points."""
-    points = numpy.random.rand(1000, 2)  # Random 2D points
-
-    transformed = default.transform(points)
-    inverse_transformed = default.inverse_transform(transformed.transformed_points)
-
-    # Check if the inverse transformed points match the original points
-    assert numpy.allclose(inverse_transformed.transformed_points, points, rtol=1e-3, atol=1e-5)
-    
-def test_save_load_parameters(default, tmp_path):
-    """Test saving and loading distortion parameters."""
-    file_path = tmp_path / "distortion_params.json"
-    default.to_json(file_path)
-    
-    loaded_distortion = Cv2Distortion.from_json(file_path)
-    numpy.testing.assert_allclose(loaded_distortion.parameters, default.parameters, rtol=1e-10, atol=1e-12)
-    

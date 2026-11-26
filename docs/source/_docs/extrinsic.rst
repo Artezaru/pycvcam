@@ -1,6 +1,6 @@
-.. currentmodule:: pycvcam.core
+.. currentmodule:: pycvcam
 
-pycvcam.core.Extrinsic
+ABC Extrinsic
 =============================
 
 .. contents:: Table of Contents
@@ -8,22 +8,11 @@ pycvcam.core.Extrinsic
    :depth: 2
    :backlinks: top
 
-.. note::
-
-    See the main :class:`pycvcam.core.Transform` documentation for more details on how to use transformations.
-
-.. seealso::
-
-    The implemented extrinsic models are:
-
-    - :class:`pycvcam.NoExtrinsic` (does not apply any extrinsic transformation)
-    - :class:`pycvcam.Cv2Extrinsic` (rotation vector and translation vector representation)
-    - :class:`pycvcam.OrthographicExtrinsic` (orthographic projection model)
-
-Extrinsic Class
+Overview    
 ---------------------
 
 .. autoclass:: Extrinsic
+    :no-members:
 
 
 Adding Public Methods of Extrinsic subclasses
@@ -36,12 +25,9 @@ Adding Public Methods of Extrinsic subclasses
    Extrinsic.unproject
    Extrinsic.compute_rays
 
-Developing Extrinsic Subclasses
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To create a new extrinsic transformation model, subclass the :class:`pycvcam.core.Extrinsic` class and implement the following methods (in addition to the methods required by the :class:`pycvcam.core.Transform` class):
+Implemented Extrinsic Models
+----------------------------------------------
 
-.. autosummary::
-   :toctree: ../_autosummary/
+See the documentation :doc:`Extrinsic Models <implemented_extrinsic>` for the implemented extrinsic models in the package.
 
-   Extrinsic._compute_rays

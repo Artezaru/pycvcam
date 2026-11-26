@@ -6,7 +6,7 @@ Description of the package
 
 Python Computer Vision Cameras transformations and models.
 
-.. include:: ../../pycvcam/resources/definition.rst
+.. include:: ./_static/definition.rst
 
 These notations are used throughout the documentation.
 

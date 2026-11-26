@@ -1,16 +1,20 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
 
 from dataclasses import dataclass
 from typing import Optional
@@ -20,29 +24,32 @@ import numpy
 @dataclass(slots=True)
 class Rays:
     r"""
-    A class to represent a collection of rays in 3D space.
+    Represents a collection of rays in 3D space.
 
-    This class is returned by the `compute_rays` method of the :class:`pycvcam.core.Extrinsic` class, which computes the rays in the world coordinate system for the given normalized points.
+    This class is returned by the `compute_rays` method of
+    :class:`pycvcam.core.Extrinsic`. Each ray corresponds to a normalized
+    camera point and is expressed in world coordinates.
 
-    The rays are storred in a numpy array with shape (..., 6), where the last dimension represents the x, y, and z coordinates of the origin and the dx, dy, and dz components of the direction of the ray.
+    The rays are stored in a NumPy array with shape ``(..., 6)``, where the
+    last dimension encodes the ray's **origin** and **direction**:
 
-    To view on the rays are available:
-
-    - ``origins``: The origins of the rays in the world coordinate system with shape (..., 3).
-    - ``directions``: The directions of the rays in the world coordinate system with shape (..., 3).
-
-    .. note::
-
-        If ``transpose`` is set to :obj:`True` during the transformation, the output rays will have shape (6, ...) instead of (..., 6). Same for the origins and directions (i.e., shape (3, ...) instead of (..., 3) respectively).
+        (..., 0:3) → origin (x, y, z)
+        (..., 3:6) → direction (dx, dy, dz)
 
     Attributes
     ----------
     rays : numpy.ndarray
-        The rays in the world coordinate system. Shape (..., 6).
-
+        The array of rays in world coordinates. Shape ``(..., 6)``.
     transpose : bool, optional
-        If True, the output rays will have shape (6, ...) instead of (..., 6). True if set during the transformation, otherwise False.
+        If True, the array has shape ``(6, ...)`` instead of ``(..., 6)``.
+        This follows the `transpose` option passed during the transformation.
 
+    Notes
+    -----
+    - The properties ``origins`` and ``directions`` provide convenient access
+      to the respective components of the rays.
+    - When `transpose=True`, the returned origins and directions have shape
+      ``(3, ...)`` instead of ``(..., 3)``.
     """
 
     rays: numpy.ndarray
@@ -51,31 +58,27 @@ class Rays:
     @property
     def origins(self) -> numpy.ndarray:
         r"""
-        Returns the origins of the rays in the world coordinate system.
+        The origins of the rays in world coordinates.
 
         Returns
         -------
         numpy.ndarray
-            The origins of the rays in the world coordinate system. Shape (..., 3).
+            Origins of the rays. Shape ``(..., 3)`` or ``(3, ...)`` if ``transpose=True``.
         """
         if self.rays is None:
             raise ValueError("Rays are not computed yet.")
-        if self.transpose:
-            return self.rays[:3, ...]
-        return self.rays[..., :3]
+        return self.rays[:3, ...] if self.transpose else self.rays[..., :3]
 
     @property
     def directions(self) -> numpy.ndarray:
         r"""
-        Returns the directions of the rays in the world coordinate system.
+        The directions of the rays in world coordinates.
 
         Returns
         -------
         numpy.ndarray
-            The directions of the rays in the world coordinate system. Shape (..., 3).
+            Directions of the rays. Shape ``(..., 3)`` or ``(3, ...)`` if ``transpose=True``.
         """
         if self.rays is None:
             raise ValueError("Rays are not computed yet.")
-        if self.transpose:
-            return self.rays[3:, ...]
-        return self.rays[..., 3:]
+        return self.rays[3:, ...] if self.transpose else self.rays[..., 3:]

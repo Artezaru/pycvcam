@@ -1,166 +1,291 @@
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
 import pytest
+import pycvcam
 import numpy
 import cv2
 
-from pycvcam import Cv2Extrinsic
 
-@pytest.fixture
-def default():
-    """Creates a default Extrinsic object with known parameters."""
+def test_instantiation_empty():
+    cv2_extrinsic = pycvcam.Cv2Extrinsic()
+    # Type checks
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Cv2Extrinsic
+    ), "The object should be an instance of Cv2Extrinsic."
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Extrinsic
+    ), "The object should be an instance of Extrinsic."
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_extrinsic.n_params == 6
+    ), "The number of parameters should be six for Cv2Extrinsic."
+    assert cv2_extrinsic.parameters is None, "The parameters should not be None."
+    assert (
+        cv2_extrinsic.n_constants == 0
+    ), "The number of constants should be zero for Cv2Extrinsic."
+    assert isinstance(
+        cv2_extrinsic.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_extrinsic.constants.size == 0
+    ), "The constants array should be empty for Cv2Extrinsic."
+    assert (
+        cv2_extrinsic.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_extrinsic.constants.ndim == 1, "The constants should be a 1D array."
+
+
+def test_instantiation_with_parameters():
     rvec = numpy.array([0.1, 0.2, 0.3])
-    tvec = numpy.array([0.5, 0.5, 0.5])
-    return Cv2Extrinsic.from_rt(rvec, tvec)
-
-def test_parameters(default):
-    """Test the parameters property returns the correct extrinsic parameters."""
-    assert numpy.allclose(default.parameters, numpy.array([0.1, 0.2, 0.3, 0.5, 0.5, 0.5]))
-
-def test_transform_2d_points(default):
-    """Test basic transformation of 3D world points to normalized coordinates."""
-    world_points = numpy.array([[0.0, 0.0, 1.0],
-                                [1.0, 0.0, 1.0],
-                                [0.0, 1.0, 1.0],
-                                [0.0, 0.0, 2.0]])  # Shape (4, 3)
-
-    result = default.transform(world_points)
-    normalized = result.transformed_points
-
-    # Check that the output shape is correct
-    assert normalized.shape == (4, 2)
-
-    # We can at least check the central projection property: x/z, y/z
-    rotation_matrix = default.rotation_matrix
-    translation_vector = default.translation_vector
-    cam_points = (rotation_matrix @ world_points.T + translation_vector.reshape(3, 1)).T
-    expected_normalized = cam_points[:, :2] / cam_points[:, 2:3]
-
-    numpy.testing.assert_allclose(normalized, expected_normalized, rtol=1e-5)
-
-def test_transform_inverse_transform_consistency(default):
-    """Test inverse transformation of normalized coordinates back to world points."""
-    world_points = numpy.random.rand(100, 3)  # Random normalized points
-
-    # Compute the depth manually for testing
-    rotation_matrix = default.rotation_matrix
-    translation_vector = default.translation_vector
-    cam_points = (rotation_matrix @ world_points.T + translation_vector.reshape(3, 1)).T
-    depth = cam_points[:, 2]  # Use the z-coordinate as depth
-
-    # Transform the points
-    transformed = default.transform(world_points)
-    inverse_transformed = default.inverse_transform(transformed.transformed_points, depth=depth)
-    numpy.testing.assert_allclose(inverse_transformed.transformed_points, world_points)
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    cv2_extrinsic = pycvcam.Cv2Extrinsic(parameters=parameters)
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Cv2Extrinsic
+    ), "The object should be an instance of Cv2Extrinsic."
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Extrinsic
+    ), "The object should be an instance of Extrinsic."
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_extrinsic.n_params == 6
+    ), "The number of parameters should be six for Cv2Extrinsic."
+    assert numpy.array_equal(
+        cv2_extrinsic.parameters, parameters
+    ), "The parameters should match the input array."
+    assert (
+        cv2_extrinsic.parameters.dtype == numpy.float64
+    ), "The parameters should be of type float64."
+    assert (
+        cv2_extrinsic.n_constants == 0
+    ), "The number of constants should be zero for Cv2Extrinsic."
+    assert isinstance(
+        cv2_extrinsic.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_extrinsic.constants.size == 0
+    ), "The constants array should be empty for Cv2Extrinsic."
+    assert (
+        cv2_extrinsic.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_extrinsic.constants.ndim == 1, "The constants should be a 1D array."
 
 
-def test_jacobian_analytic_numeric_match(default):
-    """Test that the analytic Jacobian of the extrinsic transform matches the numeric approximation."""
+def test_instantiation_after_instantiation():
+    cv2_extrinsic = pycvcam.Cv2Extrinsic()
+    # Set parameters after instantiation
+    rvec = numpy.array([0.1, 0.2, 0.3])
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    cv2_extrinsic.parameters = parameters
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Cv2Extrinsic
+    ), "The object should be an instance of Cv2Extrinsic."
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Extrinsic
+    ), "The object should be an instance of Extrinsic."
+    assert isinstance(
+        cv2_extrinsic, pycvcam.Transform
+    ), "The object should be an instance of Transform."
+    # Property checks
+    assert (
+        cv2_extrinsic.n_params == 6
+    ), "The number of parameters should be six for Cv2Extrinsic."
+    assert numpy.array_equal(
+        cv2_extrinsic.parameters, parameters
+    ), "The parameters should match the input array."
+    assert (
+        cv2_extrinsic.parameters.dtype == numpy.float64
+    ), "The parameters should be of type float64."
+    assert (
+        cv2_extrinsic.n_constants == 0
+    ), "The number of constants should be zero for Cv2Extrinsic."
+    assert isinstance(
+        cv2_extrinsic.constants, numpy.ndarray
+    ), "The constants should be a numpy array."
+    assert (
+        cv2_extrinsic.constants.size == 0
+    ), "The constants array should be empty for Cv2Extrinsic."
+    assert (
+        cv2_extrinsic.constants.dtype == numpy.float64
+    ), "The constants should be of type float64."
+    assert cv2_extrinsic.constants.ndim == 1, "The constants should be a 1D array."
+
+
+def test_various_instantiations():
+    rvec = numpy.array([0.1, 0.2, 0.3])
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    # Instantiation with parameters
+    cv2_extrinsic = pycvcam.Cv2Extrinsic(parameters=parameters)
+    assert numpy.array_equal(
+        cv2_extrinsic.parameters, parameters
+    ), "The parameters should match the input array."
+    cv2_extrinsic = pycvcam.Cv2Extrinsic()
+    assert (
+        cv2_extrinsic.parameters is None
+    ), "The parameters should be None for default instantiation."
+    # Instantiation with extrinsic vectors
+    cv2_extrinsic = pycvcam.Cv2Extrinsic.from_rt(rvec, tvec)
+    assert numpy.array_equal(
+        cv2_extrinsic.parameters, parameters
+    ), "The parameters should match the input array."
+    cv2_extrinsic = pycvcam.Cv2Extrinsic.from_rt(None, None)
+    assert (
+        cv2_extrinsic.parameters is None
+    ), "The parameters should be None for from_vector with None."
+    # Instantiation with extrinsic tmatrix
+    R = cv2.Rodrigues(rvec)[0]
+    RT = numpy.hstack((R, tvec.reshape(3, 1)))
+    RT = numpy.vstack((RT, [0, 0, 0, 1]))
+    cv2_extrinsic = pycvcam.Cv2Extrinsic.from_tmatrix(RT)
+    assert numpy.allclose(
+        cv2_extrinsic.parameters, parameters
+    ), "The parameters should match the input array."
+
+
+def test_transform():
+    rvec = numpy.array([0.1, 0.2, 0.3])
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    cv2_extrinsic = pycvcam.Cv2Extrinsic(parameters=parameters)
     points = numpy.random.rand(10, 3)  # Random 3D points
-    result_analytic = default.transform(points, dx=True, dp=True)
+    result = cv2_extrinsic.transform(points)
+    assert isinstance(
+        result, pycvcam.TransformResult
+    ), "The result should be an instance of TransformResult."
+    assert result.transformed_points.shape == (
+        points.shape[0],
+        2,
+    ), "The shape of the transformed points should match the input points."
+
+
+def test_save_json_with_parameters(tmp_path):
+    rvec = numpy.array([0.1, 0.2, 0.3])
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    cv2_extrinsic = pycvcam.Cv2Extrinsic(parameters=parameters)
+    file_path = tmp_path / "cv2_extrinsic.json"
+    cv2_extrinsic.to_json(file_path)
+    loaded_cv2_extrinsic = pycvcam.Cv2Extrinsic.from_json(file_path)
+    assert isinstance(
+        loaded_cv2_extrinsic, pycvcam.Cv2Extrinsic
+    ), "The loaded object should be an instance of Cv2Extrinsic."
+    assert numpy.array_equal(
+        loaded_cv2_extrinsic.parameters, cv2_extrinsic.parameters
+    ), "The parameters of the loaded object should match the original object."
+    assert numpy.array_equal(
+        loaded_cv2_extrinsic.constants, cv2_extrinsic.constants
+    ), "The constants of the loaded object should match the original object."
+
+
+def test_copy_with_parameters():
+    rvec = numpy.array([0.1, 0.2, 0.3])
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    cv2_extrinsic = pycvcam.Cv2Extrinsic(parameters=parameters)
+    cv2_extrinsic_copy = cv2_extrinsic.copy()
+    assert isinstance(
+        cv2_extrinsic_copy, pycvcam.Cv2Extrinsic
+    ), "The copied object should be an instance of Cv2Extrinsic."
+    assert numpy.array_equal(
+        cv2_extrinsic_copy.parameters, cv2_extrinsic.parameters
+    ), "The parameters of the copied object should match the original object."
+    assert numpy.array_equal(
+        cv2_extrinsic_copy.constants, cv2_extrinsic.constants
+    ), "The constants of the copied object should match the original object."
+
+
+def test_copy_without_parameters():
+    cv2_extrinsic = pycvcam.Cv2Extrinsic()
+    cv2_extrinsic_copy = cv2_extrinsic.copy()
+    assert isinstance(
+        cv2_extrinsic_copy, pycvcam.Cv2Extrinsic
+    ), "The copied object should be an instance of Cv2Extrinsic."
+    assert (
+        cv2_extrinsic_copy.parameters is None
+    ), "The parameters of the copied object should be None."
+    assert numpy.array_equal(
+        cv2_extrinsic_copy.constants, cv2_extrinsic.constants
+    ), "The constants of the copied object should match the original object."
+
+
+def test_jacobian_analytic_numeric_match():
+    rvec = numpy.array([0.1, 0.2, 0.3])
+    tvec = numpy.array([0.4, 0.5, 0.6])
+    parameters = numpy.concatenate([rvec, tvec])
+    object = pycvcam.Cv2Extrinsic(parameters=parameters)
+    points = numpy.random.rand(10, 3)  # Random 3D points
+    result_analytic = object.transform(points, dx=True, dp=True)
     epsilon = 1e-8
 
     # --- dx (∂output/∂input) ---
-    dx_labels = ["X", "Y"]
+    assert result_analytic.jacobian_dx is not None
+    assert result_analytic.jacobian_dx.shape == (points.shape[0], 2, 3)
+    dx_labels = ["X", "Y", "Z"]
     for i in range(len(dx_labels)):
         points_plus = points.copy()
         points_plus[:, i] += epsilon
-        result_plus = default.transform(points_plus, dx=False, dp=False)
-        jacobian_numeric = (result_plus.transformed_points - result_analytic.transformed_points) / epsilon
+        result_plus = object.transform(points_plus, dx=False, dp=False)
+        jacobian_numeric = (
+            result_plus.transformed_points - result_analytic.transformed_points
+        ) / epsilon
         try:
             numpy.testing.assert_allclose(
-                result_analytic.jacobian_dx[..., i], jacobian_numeric, rtol=1e-3, atol=1e-5
+                result_analytic.jacobian_dx[..., i],
+                jacobian_numeric,
+                rtol=1e-3,
+                atol=1e-5,
             )
         except AssertionError as e:
-            print(f"Jacobian mismatch with respect to input coordinate '{dx_labels[i]}'")
+            print(
+                f"Jacobian mismatch with respect to input coordinate '{dx_labels[i]}'"
+            )
             raise e
 
-    # --- dp (∂output/∂extrinsic parameters) ---
-    dp_labels = ["fx", "fy", "cx", "cy", "skew"]
-    param_vec = default.parameters
+    # --- dp (∂output/∂parameters) ---
+    dp_labels = object.parameter_names
+    assert result_analytic.jacobian_dp is not None
+    assert result_analytic.jacobian_dp.shape == (points.shape[0], 2, 6)
+    param_vec = object.parameters
     for i in range(len(dp_labels)):
         param_plus = param_vec.copy()
         param_plus[i] += epsilon
-        extrinsic_plus = Cv2Extrinsic()
-        extrinsic_plus.parameters = param_plus
-        result_plus = extrinsic_plus.transform(points, dx=False, dp=False)
-        jacobian_numeric = (result_plus.transformed_points - result_analytic.transformed_points) / epsilon
+        object_plus = object.copy()
+        object_plus.parameters = param_plus
+        result_plus = object_plus.transform(points, dx=False, dp=False)
+        jacobian_numeric = (
+            result_plus.transformed_points - result_analytic.transformed_points
+        ) / epsilon
         try:
             numpy.testing.assert_allclose(
-                result_analytic.jacobian_dp[..., i], jacobian_numeric, rtol=1e-3, atol=1e-5
+                result_analytic.jacobian_dp[..., i],
+                jacobian_numeric,
+                rtol=1e-3,
+                atol=1e-5,
             )
         except AssertionError as e:
             print(f"Jacobian mismatch with respect to parameter '{dp_labels[i]}'")
             raise e
-
-def test_inverse_jacobian_analytic_numeric_match(default):
-    """Test that the analytic inverse Jacobian matches the numeric approximation."""
-    points = numpy.random.rand(10, 2)  # Random 2D points
-    result_analytic = default.inverse_transform(points, dx=True, dp=True)
-    epsilon = 1e-8
-
-    # --- dx (∂output/∂input) ---
-    dx_labels = ["X", "Y"]
-    for i in range(len(dx_labels)):
-        points_plus = points.copy()
-        points_plus[:, i] += epsilon
-        result_plus = default.inverse_transform(points_plus, dx=False, dp=False)
-        jacobian_numeric = (result_plus.transformed_points - result_analytic.transformed_points) / epsilon
-        try:
-            numpy.testing.assert_allclose(
-                result_analytic.jacobian_dx[..., i], jacobian_numeric, rtol=1e-3, atol=1e-5
-            )
-        except AssertionError as e:
-            print(f"Jacobian mismatch with respect to input coordinate '{dx_labels[i]}'")
-            raise e
-
-    # --- dp (∂output/∂extrinsic parameters) ---
-    dp_labels = ["fx", "fy", "cx", "cy", "skew"]
-    param_vec = default.parameters
-    for i in range(len(dp_labels)):
-        param_plus = param_vec.copy()
-        param_plus[i] += epsilon
-        extrinsic_plus = Cv2Extrinsic()
-        extrinsic_plus.parameters = param_plus
-        result_plus = extrinsic_plus.inverse_transform(points, dx=False, dp=False)
-        jacobian_numeric = (result_plus.transformed_points - result_analytic.transformed_points) / epsilon
-        try:
-            numpy.testing.assert_allclose(
-                result_analytic.jacobian_dp[..., i], jacobian_numeric, rtol=1e-3, atol=1e-5
-            )
-        except AssertionError as e:
-            print(f"Jacobian mismatch with respect to parameter '{dp_labels[i]}'")
-            raise e
-
-def test_custom_jacobian_view(default):
-    """Test that custom Jacobian views can be created and accessed correctly."""
-    points = numpy.random.rand(10, 3)  # Random 3D points
-    result = default.transform(points, dx=True, dp=True)
-
-    numpy.testing.assert_allclose(
-        result.jacobian_dr, result.jacobian_dp[..., 0:3], rtol=1e-3, atol=1e-5
-    )
-    numpy.testing.assert_allclose(
-        result.jacobian_dt, result.jacobian_dp[..., 3:6], rtol=1e-3, atol=1e-5
-    )
-
-def test_rays_creation(default):
-    """Test the creation of rays from the camera to the scene."""
-    points = numpy.random.rand(1, 2)  # Random 2D points
-
-    rvec = default.rotation_vector
-    tvec = default.translation_vector
-    
-    def ray_one_point(point, rvec, tvec):
-        """Create a ray for a single point."""
-        rmat, _ = cv2.Rodrigues(rvec)  # Convert rotation vector to rotation matrix
-        origin = (- rmat.T @ tvec.reshape(3, 1)).flatten()  # Camera origin in world coordinates
-        world = (rmat.T @ (numpy.array([point[0], point[1], 1]) - tvec).reshape(3, 1)).flatten()  # World coordinates of the point
-        ray = numpy.zeros((6,), dtype=numpy.float64)
-        ray[:3] = world  # World coordinates of the point
-        ray[3:] = (world - origin) / numpy.linalg.norm(world - origin)  # Direction vector
-        return ray
-    
-    expected_rays = numpy.array([ray_one_point(point, rvec, tvec) for point in points])
-    rays = default.compute_rays(points).rays
-
-    numpy.testing.assert_allclose(rays, expected_rays, rtol=1e-5, atol=1e-8)
-    assert rays.shape == (points.shape[0], 6)  # Each ray should have 6 components (origin + direction)

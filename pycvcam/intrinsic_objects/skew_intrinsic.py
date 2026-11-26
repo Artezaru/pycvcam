@@ -1,101 +1,120 @@
-# Copyright 2025 Artezaru
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
 
 from __future__ import annotations
-from typing import Optional, Tuple, Dict, List
-from numbers import Number
+from typing import ClassVar, Optional, Tuple, Dict, List
+from numpy.typing import ArrayLike
+from numbers import Real
 import numpy
 
-from ..core import Intrinsic
+from ..core.intrinsic import Intrinsic
 
 
 class SkewIntrinsic(Intrinsic):
     r"""
-
-    Subclass of the :class:`pycvcam.core.Intrinsic` class that represents the OpenCV intrinsic model with an additional skew parameter.
+    Subclass of the :class:`pycvcam.core.Intrinsic` class that represents the OpenCV
+    intrinsic model with skew parameter.
 
     .. note::
 
-        This class represents the intrinsic transformation, which is the last step of the process from the ``world_points`` to the ``image_points``.
+        This class represents the intrinsic transformation, which is the last step of the 
+        process from the ``world_points`` to the ``image_points``.
 
-    The ``SkewIntrinsic`` model used an intrinsic matrix to transform the ``distorted_points`` to the ``image_points``.
-
-    The equation used for the intrinsic transformation is:    
-
-    .. math::
-
-        \begin{align*}
-        \vec{x}_i &= K \cdot \vec{x}_d \\
-        \end{align*}
-
-    where :math:`\vec{x}_d` is the distorted points, :math:`\vec{x}_i` is the image points, and :math:`K` is the intrinsic matrix defined as:
+    Let :math:`\vec{x}_d = (x_d, y_d)` be a point in distorted normalized
+    camera coordinates. The corresponding image point
+    :math:`\vec{x}_i = (x_i, y_i)` is obtained using the intrinsic matrix
+    :math:`K`:
 
     .. math::
 
-        K = \begin{bmatrix}
+        \vec{x}_i = K \vec{x}_d
+
+    where the intrinsic matrix is defined as
+
+    .. math::
+
+        K =
+        \begin{bmatrix}
         f_x & s & c_x \\
         0 & f_y & c_y \\
         0 & 0 & 1
         \end{bmatrix}
 
-    where :math:`f_x` and :math:`f_y` are the focal lengths in pixels in x and y direction, :math:`c_x` and :math:`c_y` are the principal point coordinates in pixels in x and y direction, and :math:`s` is the skew parameter.
+    with
+
+    - :math:`f_x, f_y` the focal lengths expressed in pixels,
+    - :math:`c_x, c_y` the principal point coordinates in pixels,
+    - :math:`s` the skew parameter.
 
     .. note::
 
-        If no distortion is applied, the ``distorted_points`` are equal to the ``normalized_points``.
+        If no distortion model is used, the distorted coordinates
+        :math:`\vec{x}_d` are identical to the normalized coordinates
+        :math:`\vec{x}_n`.
 
-    This transformation is caracterized by 5 parameters and 0 constants:
+    The transformation is parameterized by **5 parameters** and **0 constants**:
 
-    - 2 parameters as focal length :math:`\vec{f} = (f_x, f_y)`.
-    - 2 parameters as principal point :math:`\vec{c} = (c_x, c_y)`.
-    - 1 parameter as skew :math:`s`.
+    - focal length parameters :math:`(f_x, f_y)`
+    - principal point parameters :math:`(c_x, c_y)`
+    - skew parameter :math:`s`
 
-    Two short-hand notations are provided to access the jacobian with respect to the focal length and principal point in the results class:
+    Two shorthand views of the Jacobian matrix are available in the result
+    object:
 
-    - ``jacobian_df``: The Jacobian of the image points with respect to the focal length parameters. It has shape (..., 2, 2), where the last dimension represents (df_x, df_y).
-    - ``jacobian_dc``: The Jacobian of the image points with respect to the principal point parameters. It has shape (..., 2, 2), where the last dimension represents (dc_x, dc_y).
-    - ``jacobian_ds``: The Jacobian of the image points with respect to the skew parameter. It has shape (..., 2, 1), where the last dimension represents (ds).
+    - ``jacobian_df`` :
+      Jacobian of the image points with respect to the focal lengths.
+      Shape ``(..., 2, 2)`` corresponding to :math:`(f_x, f_y)`.
+
+    - ``jacobian_dc`` :
+      Jacobian of the image points with respect to the principal point.
+      Shape ``(..., 2, 2)`` corresponding to :math:`(c_x, c_y)`.
+      
+    - ``jacobian_ds`` :
+      Jacobian of the image points with respect to the skew parameter.
+      Shape ``(..., 2, 1)`` corresponding to :math:`s`.
 
     .. note::
 
-        The ``SkewIntrinsic`` class can be instantiated with 2 different ways:
+        The class can be instantiated in two ways:
 
-        - Setting directly the parameters as a numpy array of shape (5,) (__init__ method) containing the focal length, principal point, and skew concatenated.
-        - Using the classmethod ``from_matrix`` to set the intrinsic matrix.
+        - providing the parameters directly as a numpy array of shape ``(5,)``
+          containing ``(f_x, f_y, c_x, c_y, s)``,
+        - using the :meth:`from_matrix` class method to initialize the
+          transformation from an intrinsic matrix.
 
 
     Parameters
     ----------
-    parameters : Optional[numpy.ndarray]
-        The parameters of the intrinsic transformation. It should be a numpy array of shape (5,) containing the focal length, principal point, and skew concatenated.
-
-    
-    
+    parameters : Optional[ArrayLike]
+        Intrinsic parameters of shape ``(5,)`` ordered as
+        ``(f_x, f_y, c_x, c_y, s)``.
+        
     """
 
     __slots__ = ["_fx", "_fy", "_cx", "_cy", "_s"]
+    _n_params: ClassVar[int] = 5
+    _n_constants: ClassVar[int] = 0
 
     def __init__(
         self,
-        parameters: Optional[numpy.ndarray] = None,
-        constants: Optional[numpy.ndarray] = None,
+        parameters: Optional[ArrayLike] = None,
+        constants: Optional[None] = None,
     ) -> None:
-        if constants is not None:
-            raise ValueError(
-                "SkewIntrinsic model has no constants, must be set to None."
-            )
-        # Initialize the Transform base class
         super().__init__(parameters=parameters, constants=None)
 
     # =============================================
@@ -105,9 +124,11 @@ class SkewIntrinsic(Intrinsic):
         r"""
         Short-hand notation for the Jacobian matrices with respect to the intrinsic parameters.
 
-        - ``df``: The Jacobian of the normalized points with respect to the focal length parameters. It has shape (..., 2, 2), where the last dimension represents (df_x, df_y).
-        - ``dc``: The Jacobian of the normalized points with respect to the principal point parameters. It has shape (..., 2, 2), where the last dimension represents (dc_x, dc_y).
-        - ``ds``: The Jacobian of the normalized points with respect to the skew parameter. It has shape (..., 2, 1), where the last dimension represents (ds).
+        - ``df``: The Jacobian of the normalized points with respect to the focal length parameters.
+          It has shape (..., 2, 2), where the last dimension represents (df_x, df_y).
+        - ``dc``: The Jacobian of the normalized points with respect to the principal point parameters.
+          It has shape (..., 2, 2), where the last dimension represents (dc_x, dc_y).
+        - ``ds``: The Jacobian of the normalized points with respect to the skew parameter.
 
         Returns
         -------
@@ -138,30 +159,33 @@ class SkewIntrinsic(Intrinsic):
 
     @property
     def n_params(self) -> int:
-        r"""
-        Get the number of parameters of the intrinsic transformation.
+        return self._n_params
 
-        Returns
-        -------
-        int
-            The number of parameters of the intrinsic transformation. It is always 5 for the SkewIntrinsic class.
-        """
-        return 5
+    @property
+    def n_constants(self) -> int:
+        return self._n_constants
 
     @property
     def parameters(self) -> Optional[numpy.ndarray]:
         r"""
-        Get or set the parameters of the intrinsic transformation.
+        [Get/Set] the parameters of the intrinsic transformation.
 
         The parameters are a numpy array of shape (5,) representing the focal length, principal point, and skew.
 
         .. seealso::
 
-            - :meth:`pycvcam.Cv2Extrinsic.focal_length_x` or ``fx`` to get the focal length in pixels in x direction.
-            - :meth:`pycvcam.Cv2Extrinsic.focal_length_y` or ``fy`` to get the focal length in pixels in y direction.
-            - :meth:`pycvcam.Cv2Extrinsic.principal_point_x` or ``cx`` to get the principal point in pixels in x direction.
-            - :meth:`pycvcam.Cv2Extrinsic.principal_point_y` or ``cy`` to get the principal point in pixels in y direction.
-            - :meth:`pycvcam.Cv2Extrinsic.skew` or ``s`` to get the skew parameter.
+            - :meth:`pycvcam.Cv2Intrinsic.focal_length_x` or ``fx`` to get the focal length in pixels in x direction.
+            - :meth:`pycvcam.Cv2Intrinsic.focal_length_y` or ``fy`` to get the focal length in pixels in y direction.
+            - :meth:`pycvcam.Cv2Intrinsic.principal_point_x` or ``cx`` to get the principal point in pixels in x direction.
+            - :meth:`pycvcam.Cv2Intrinsic.principal_point_y` or ``cy`` to get the principal point in pixels in y direction.
+            - :meth:`pycvcam.SkewIntrinsic.skew` or ``s`` to get the skew parameter.
+
+
+        Parameters
+        ----------
+        value : Optional[ArrayLike]
+            The parameters of the intrinsic transformation. It should be a 1D array of shape (5,) ordered as (fx, fy, cx, cy, s).
+
 
         Returns
         -------
@@ -181,7 +205,7 @@ class SkewIntrinsic(Intrinsic):
         )
 
     @parameters.setter
-    def parameters(self, value: Optional[numpy.ndarray]) -> None:
+    def parameters(self, value: Optional[ArrayLike]) -> None:
         if value is None:
             self._fx = None
             self._fy = None
@@ -201,24 +225,9 @@ class SkewIntrinsic(Intrinsic):
         self._s = value[4]
 
     @property
-    def constants(self) -> Optional[numpy.ndarray]:
-        r"""
-        Always returns None for the SkewIntrinsic class, as it does not have any constants.
-        """
-        return None
-
-    @constants.setter
-    def constants(self, value: Optional[numpy.ndarray]) -> None:
-        if value is not None:
-            raise ValueError(
-                "SkewIntrinsic model has no constants, must be set to None."
-            )
-        self._constants = None
-
-    @property
     def parameter_names(self) -> List[str]:
         r"""
-        Get the names of the parameters of the intrinsic transformation : ["fx", "fy", "cx", "cy", "s"]
+        [Get] the names of the parameters of the intrinsic transformation : ["fx", "fy", "cx", "cy", "s"]
 
         Returns
         -------
@@ -227,37 +236,13 @@ class SkewIntrinsic(Intrinsic):
         """
         return ["fx", "fy", "cx", "cy", "s"]
 
-    @property
-    def constant_names(self) -> List[str]:
-        r"""
-        Always returns an empty list for the SkewIntrinsic class, as it does not have any constants.
-        """
-        return []
-
-    def is_set(self) -> bool:
-        r"""
-        Check if the intrinsic parameters are set.
-
-        Returns
-        -------
-        bool
-            True if all intrinsic parameters are set, False otherwise.
-        """
-        return (
-            self._fx is not None
-            and self._fy is not None
-            and self._cx is not None
-            and self._cy is not None
-            and self._s is not None
-        )
-
     # =============================================
     # Focal length
     # =============================================
     @property
     def focal_length_x(self) -> Optional[float]:
         r"""
-        Get or set the focal length ``fx`` of the intrinsic transformation.
+        [Get/Set] the focal length ``fx`` of the intrinsic transformation.
 
         The focal length is a float representing the focal length of the camera in pixels in x direction.
 
@@ -271,6 +256,13 @@ class SkewIntrinsic(Intrinsic):
 
             - :meth:`pycvcam.SkewIntrinsic.focal_length_y` or ``fy`` to set the focal length in pixels in y direction.
 
+
+        Parameters
+        ----------
+        value : Optional[Real]
+            The focal length of the camera in pixels in x direction. It should be a positive finite number or None to unset.
+
+
         Returns
         -------
         Optional[float]
@@ -279,11 +271,11 @@ class SkewIntrinsic(Intrinsic):
         return self._fx
 
     @focal_length_x.setter
-    def focal_length_x(self, fx: Optional[Number]) -> None:
+    def focal_length_x(self, fx: Optional[Real]) -> None:
         if fx is None or numpy.isnan(fx):
             self._fx = None
             return
-        if not isinstance(fx, Number):
+        if not isinstance(fx, Real):
             raise ValueError("Focal length in pixels in x direction must be a number.")
         if not numpy.isfinite(fx):
             raise ValueError(
@@ -300,13 +292,13 @@ class SkewIntrinsic(Intrinsic):
         return self.focal_length_x
 
     @fx.setter
-    def fx(self, fx: Optional[Number]) -> None:
+    def fx(self, fx: Optional[Real]) -> None:
         self.focal_length_x = fx
 
     @property
     def focal_length_y(self) -> Optional[float]:
         r"""
-        Get or set the focal length ``fy`` of the intrinsic transformation.
+        [Get/Set] the focal length ``fy`` of the intrinsic transformation.
 
         The focal length is a float representing the focal length of the camera in pixels in y direction.
 
@@ -320,6 +312,13 @@ class SkewIntrinsic(Intrinsic):
 
             - :meth:`pycvcam.SkewIntrinsic.focal_length_x` or ``fx`` to set the focal length in pixels in x direction.
 
+
+        Parameters
+        ----------
+        value : Optional[Real]
+            The focal length of the camera in pixels in y direction. It should be a positive finite number or None to unset.
+
+
         Returns
         -------
         Optional[float]
@@ -328,11 +327,11 @@ class SkewIntrinsic(Intrinsic):
         return self._fy
 
     @focal_length_y.setter
-    def focal_length_y(self, fy: Optional[Number]) -> None:
+    def focal_length_y(self, fy: Optional[Real]) -> None:
         if fy is None or numpy.isnan(fy):
             self._fy = None
             return
-        if not isinstance(fy, Number):
+        if not isinstance(fy, Real):
             raise ValueError("Focal length in pixels in y direction must be a number.")
         if not numpy.isfinite(fy):
             raise ValueError(
@@ -349,7 +348,7 @@ class SkewIntrinsic(Intrinsic):
         return self.focal_length_y
 
     @fy.setter
-    def fy(self, fy: Optional[Number]) -> None:
+    def fy(self, fy: Optional[Real]) -> None:
         self.focal_length_y = fy
 
     # =============================================
@@ -358,7 +357,7 @@ class SkewIntrinsic(Intrinsic):
     @property
     def principal_point_x(self) -> Optional[float]:
         r"""
-        Get or set the principal point ``cx`` of the intrinsic transformation.
+        [Get/Set] the principal point ``cx`` of the intrinsic transformation.
 
         The principal point is a float representing the principal point of the camera in pixels in x direction.
 
@@ -372,6 +371,13 @@ class SkewIntrinsic(Intrinsic):
 
             - :meth:`pycvcam.SkewIntrinsic.principal_point_y` or ``cy`` to set the principal point in pixels in y direction.
 
+
+        Parameters
+        ----------
+        value : Optional[Real]
+            The principal point of the camera in pixels in x direction. It should be a finite number or None to unset.
+
+
         Returns
         -------
         Optional[float]
@@ -380,11 +386,11 @@ class SkewIntrinsic(Intrinsic):
         return self._cx
 
     @principal_point_x.setter
-    def principal_point_x(self, cx: Optional[Number]) -> None:
+    def principal_point_x(self, cx: Optional[Real]) -> None:
         if cx is None or numpy.isnan(cx):
             self._cx = None
             return
-        if not isinstance(cx, Number):
+        if not isinstance(cx, Real):
             raise ValueError(
                 "Principal point in pixels in x direction must be a number."
             )
@@ -399,13 +405,13 @@ class SkewIntrinsic(Intrinsic):
         return self.principal_point_x
 
     @cx.setter
-    def cx(self, cx: Optional[Number]) -> None:
+    def cx(self, cx: Optional[Real]) -> None:
         self.principal_point_x = cx
 
     @property
     def principal_point_y(self) -> Optional[float]:
         r"""
-        Get or set the principal point ``cy`` of the intrinsic transformation.
+        [Get/Set] the principal point ``cy`` of the intrinsic transformation.
 
         The principal point is a float representing the principal point of the camera in pixels in y direction.
 
@@ -419,6 +425,13 @@ class SkewIntrinsic(Intrinsic):
 
             - :meth:`pycvcam.SkewIntrinsic.principal_point_x` or ``cx`` to set the principal point in pixels in x direction.
 
+
+        Parameters
+        ----------
+        value : Optional[Real]
+            The principal point of the camera in pixels in y direction. It should be a finite number or None to unset.
+
+
         Returns
         -------
         Optional[float]
@@ -427,11 +440,11 @@ class SkewIntrinsic(Intrinsic):
         return self._cy
 
     @principal_point_y.setter
-    def principal_point_y(self, cy: Optional[Number]) -> None:
+    def principal_point_y(self, cy: Optional[Real]) -> None:
         if cy is None or numpy.isnan(cy):
             self._cy = None
             return
-        if not isinstance(cy, Number):
+        if not isinstance(cy, Real):
             raise ValueError(
                 "Principal point in pixels in y direction must be a number."
             )
@@ -446,7 +459,7 @@ class SkewIntrinsic(Intrinsic):
         return self.principal_point_y
 
     @cy.setter
-    def cy(self, cy: Optional[Number]) -> None:
+    def cy(self, cy: Optional[Real]) -> None:
         self.principal_point_y = cy
 
     # =============================================
@@ -455,9 +468,9 @@ class SkewIntrinsic(Intrinsic):
     @property
     def skew(self) -> Optional[float]:
         r"""
-        Get or set the skew parameter ``s`` of the intrinsic transformation.
+        [Get/Set] the skew parameter ``s`` of the intrinsic transformation.
 
-        The skew is a float representing the skew of the camera in pixels.
+        The skew parameter is a float representing the skew of the camera.
 
         This parameter is the component K[0, 1] of the intrinsic matrix K of the camera.
 
@@ -465,22 +478,29 @@ class SkewIntrinsic(Intrinsic):
 
             An alias for ``skew`` is ``s``.
 
+
+        Parameters
+        ----------
+        value : Optional[Real]
+            The skew parameter of the camera. It should be a finite number or None to unset.
+
+
         Returns
         -------
         Optional[float]
-            The skew parameter of the camera in pixels. (or None if not set)
+            The skew parameter of the camera. (or None if not set)
         """
         return self._s
 
     @skew.setter
-    def skew(self, s: Optional[Number]) -> None:
+    def skew(self, s: Optional[Real]) -> None:
         if s is None or numpy.isnan(s):
             self._s = None
             return
-        if not isinstance(s, Number):
-            raise ValueError("Skew in pixels must be a number.")
+        if not isinstance(s, Real):
+            raise ValueError("Skew parameter must be a number.")
         if not numpy.isfinite(s):
-            raise ValueError("Skew in pixels must be a finite number.")
+            raise ValueError("Skew parameter must be a finite number.")
         self._s = float(s)
 
     @property
@@ -488,7 +508,7 @@ class SkewIntrinsic(Intrinsic):
         return self.skew
 
     @s.setter
-    def s(self, s: Optional[Number]) -> None:
+    def s(self, s: Optional[Real]) -> None:
         self.skew = s
 
     # =============================================
@@ -516,7 +536,14 @@ class SkewIntrinsic(Intrinsic):
         .. seealso::
 
             - :meth:`pycvcam.SkewIntrinsic.intrinsic_vector` or ``k`` to get the intrinsic vector of the camera.
-
+            
+            
+        Parameters
+        ----------
+        value : Optional[ArrayLike]
+            The intrinsic matrix of the camera. It should be a 3x3 numpy array or None to unset.
+            
+            
         Returns
         -------
         Optional[numpy.ndarray]
@@ -536,7 +563,7 @@ class SkewIntrinsic(Intrinsic):
         )
 
     @intrinsic_matrix.setter
-    def intrinsic_matrix(self, intrinsic_matrix: Optional[numpy.ndarray]) -> None:
+    def intrinsic_matrix(self, intrinsic_matrix: Optional[ArrayLike]) -> None:
         if intrinsic_matrix is None:
             self._fx = None
             self._fy = None
@@ -547,19 +574,27 @@ class SkewIntrinsic(Intrinsic):
         intrinsic_matrix = numpy.asarray(intrinsic_matrix, dtype=numpy.float64)
         if intrinsic_matrix.shape != (3, 3):
             raise ValueError("Intrinsic matrix must be a 3x3 matrix.")
+        if (
+            abs(intrinsic_matrix[1, 0]) > 1e-6
+            or abs(intrinsic_matrix[2, 0]) > 1e-6
+            or abs(intrinsic_matrix[2, 1]) > 1e-6
+        ):
+            raise ValueError(
+                "Some coefficients of the intrinsic matrix are unexpected."
+            )
         # Set the intrinsic parameters
         self.fx = intrinsic_matrix[0, 0]
         self.fy = intrinsic_matrix[1, 1]
         self.cx = intrinsic_matrix[0, 2]
         self.cy = intrinsic_matrix[1, 2]
-        self.skew = intrinsic_matrix[0, 1]
+        self.s = intrinsic_matrix[0, 1]
 
     @property
     def K(self) -> Optional[numpy.ndarray]:
         return self.intrinsic_matrix
 
     @K.setter
-    def K(self, intrinsic_matrix: Optional[numpy.ndarray]) -> None:
+    def K(self, intrinsic_matrix: Optional[ArrayLike]) -> None:
         self.intrinsic_matrix = intrinsic_matrix
 
     # =============================================
@@ -589,6 +624,13 @@ class SkewIntrinsic(Intrinsic):
         .. seealso::
 
             - :meth:`pycvcam.SkewIntrinsic.intrinsic_matrix` or ``K`` to set the intrinsic matrix of the camera.
+            
+        
+        Parameters
+        ----------
+        value : Optional[ArrayLike]
+            The intrinsic vector of the camera. It should be a 1D numpy array of shape (5,) ordered as (fx, fy, cx, cy, s) or None to unset.
+            
 
         Returns
         -------
@@ -598,7 +640,7 @@ class SkewIntrinsic(Intrinsic):
         return self.parameters
 
     @intrinsic_vector.setter
-    def intrinsic_vector(self, intrinsic_vector: Optional[numpy.ndarray]) -> None:
+    def intrinsic_vector(self, intrinsic_vector: Optional[ArrayLike]) -> None:
         self.parameters = intrinsic_vector
 
     @property
@@ -606,21 +648,21 @@ class SkewIntrinsic(Intrinsic):
         return self.intrinsic_vector
 
     @k.setter
-    def k(self, intrinsic_vector: Optional[numpy.ndarray]) -> None:
+    def k(self, intrinsic_vector: Optional[ArrayLike]) -> None:
         self.intrinsic_vector = intrinsic_vector
 
     # =============================================
     # Instantiation methods
     # =============================================
     @classmethod
-    def from_matrix(cls, intrinsic_matrix: numpy.ndarray) -> SkewIntrinsic:
+    def from_matrix(cls, intrinsic_matrix: ArrayLike) -> SkewIntrinsic:
         r"""
         Class method to create a SkewIntrinsic object from an intrinsic matrix.
 
         Parameters
         ----------
-        intrinsic_matrix : numpy.ndarray
-            The intrinsic matrix of the camera. It should be a numpy array of shape (3, 3).
+        intrinsic_matrix : ArrayLike
+            The intrinsic matrix of the camera. It should be a 3x3 array-like object.
 
         Returns
         -------
@@ -636,7 +678,7 @@ class SkewIntrinsic(Intrinsic):
             import numpy as np
             from pycvcam import SkewIntrinsic
 
-            intrinsic_matrix = numpy.array([[1000, 5, 320],
+            intrinsic_matrix = numpy.array([[1000, 0.5, 320],
                                          [0, 1000, 240],
                                          [0, 0, 1]])
             intrinsic = SkewIntrinsic.from_matrix(intrinsic_matrix)
@@ -646,6 +688,38 @@ class SkewIntrinsic(Intrinsic):
         intrinsic.intrinsic_matrix = intrinsic_matrix
         return intrinsic
 
+    @classmethod
+    def from_vector(cls, intrinsic_vector: ArrayLike) -> SkewIntrinsic:
+        r"""
+        Class method to create a SkewIntrinsic object from an intrinsic vector.
+
+        Parameters
+        ----------
+        intrinsic_vector : ArrayLike
+            The intrinsic vector of the camera. It should be a 1D array-like object of shape (5,) ordered as (fx, fy, cx, cy, s).
+
+        Returns
+        -------
+        SkewIntrinsic
+            A new instance of the SkewIntrinsic class with the specified intrinsic vector.
+
+        Examples
+        --------
+        Create an intrinsic object with a given intrinsic vector:
+
+        .. code-block:: python
+
+            import numpy as np
+            from pycvcam import SkewIntrinsic
+
+            intrinsic_vector = numpy.array([1000, 1000, 320, 240, 0.5])
+            intrinsic = SkewIntrinsic.from_vector(intrinsic_vector)
+
+        """
+        intrinsic = cls()
+        intrinsic.parameters = intrinsic_vector
+        return intrinsic
+
     # =============================================
     # Transform methods
     # =============================================
@@ -653,11 +727,13 @@ class SkewIntrinsic(Intrinsic):
         self, distorted_points: numpy.ndarray, *, dx: bool = False, dp: bool = False
     ) -> Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]:
         r"""
-        Compute the transformation from the ``distorted_points`` to the ``image_points``.
+        Apply the intrinsic projection from distorted normalized coordinates
+        to image pixel coordinates.
 
-        Lets consider ``distorted_points`` in the camera normalized coordinate system :math:`\vec{x}_d = (x_d, y_d)`, the corresponding ``image_points`` in the image coordinate system are given by :
-
-        The equation used for the intrinsic transformation is:
+        Let :math:`\vec{x}_d = (x_d, y_d)` be a point in distorted normalized
+        camera coordinates. The corresponding image point
+        :math:`\vec{x}_i = (x_i, y_i)` is obtained using the intrinsic parameters
+        :math:`(f_x, f_y, c_x, c_y, s)`:
 
         .. math::
 
@@ -667,35 +743,52 @@ class SkewIntrinsic(Intrinsic):
 
             y_i = f_y \cdot y_d + c_y
 
-        The jacobians with respect to the intrinsic parameters is an array with shape (n_points, 2, 5), where the last dimension represents the parameters (fx, fy, cx, cy, s).
-        The jacobian with respect to the distorted points is an array with shape (n_points, 2, 2).
+        The Jacobian with respect to the distorted points has shape
+        ``(n_points, 2, 2)`` and corresponds to
+
+        .. math::
+
+            \frac{\partial \vec{x}_i}{\partial \vec{x}_d}
+
+        The Jacobian with respect to the intrinsic parameters has shape
+        ``(n_points, 2, 5)`` and corresponds to
+
+        .. math::
+
+            \frac{\partial \vec{x}_i}{\partial (f_x, f_y, c_x, c_y, s)}
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
-            Please ensure, the shape of the input ``distorted_points`` is (n_points, 2) before calling this method.
+            This method is intended for internal use. It should normally be
+            called through :meth:`pycvcam.core.Transform.transform`.
 
         Parameters
         ----------
         distorted_points : numpy.ndarray
-            The distorted points in camera normalized coordinates to be transformed. Shape (n_points, 2).
+            Distorted normalized camera coordinates.
+            Shape ``(n_points, 2)``.
 
         dx : bool, optional
-            If True, the jacobian with respect to the distorted points is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the input points.
 
         dp : bool, optional
-            If True, the jacobian with respect to the intrinsic parameters is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the intrinsic
+            parameters.
 
         Returns
         -------
         image_points : numpy.ndarray
-            The image points in image coordinates, which are equal to the x and y componants of the distorted points. Shape (n_points, 2).
+            Image coordinates computed from the intrinsic projection.
+            Shape ``(n_points, 2)``.
 
         jacobian_dx : Optional[numpy.ndarray]
-            The jacobian of the image points with respect to the distorted points. Shape (n_points, 2, 2) if dx is True, otherwise None.
+            Jacobian of the image points with respect to the distorted points.
+            Shape ``(n_points, 2, 2)`` if ``dx=True``, otherwise ``None``.
 
         jacobian_dp : Optional[numpy.ndarray]
-            The jacobian of the image points with respect to the intrinsic parameters. Shape (n_points, 2, 5) if dp is True, otherwise None.
+            Jacobian of the image points with respect to the intrinsic
+            parameters.
+            Shape ``(n_points, 2, 5)`` if ``dp=True``, otherwise ``None``.
         """
         # Extract the useful coordinates
         x_D = distorted_points[:, 0]  # shape (n_points,)
@@ -746,47 +839,68 @@ class SkewIntrinsic(Intrinsic):
         self, image_points: numpy.ndarray, *, dx: bool = False, dp: bool = False
     ) -> Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]:
         r"""
-        Compute the inverse transformation from the ``image_points`` to the ``distorted_points``.
+        Apply the inverse of the intrinsic projection from image pixel coordinates
+        to distorted normalized coordinates.
 
-        Lets consider ``image_points`` in the image coordinate system :math:`\vec{x}_i = (x_i, y_i)`, the corresponding ``distorted_points`` in the camera normalized coordinate system are given by :
+        Let :math:`\vec{x}_i = (x_i, y_i)` be a point in image coordinates. The
+        corresponding distorted normalized camera point :math:`\vec{x}_d` is
+        obtained using the intrinsic parameters
+        :math:`(f_x, f_y, c_x, c_y)`:
 
         .. math::
 
-            x_D = \frac{x_I - s \cdot \left(\frac{y_I - c_y}{f_y}\right) - c_x}{f_x}
+            x_d = \frac{x_i - s \cdot \left(\frac{y_i - c_y}{f_y}\right) - c_x}{f_x}
 
         .. math::
 
-            y_D = \frac{y_I - c_y}{f_y}
+            y_d = \frac{y_i - c_y}{f_y}
 
-        The jacobians with respect to the intrinsic parameters is an array with shape (n_points, 2, 5), where the last dimension represents the parameters (fx, fy, cx, cy, s).
-        The jacobian with respect to the image points is an array with shape (n_points, 2, 2).
+        The Jacobian with respect to the distorted points has shape
+        ``(n_points, 2, 2)`` and corresponds to
+
+        .. math::
+
+            \frac{\partial \vec{x}_d}{\partial \vec{x}_i}
+
+        The Jacobian with respect to the intrinsic parameters has shape
+        ``(n_points, 2, 5)`` and corresponds to
+
+        .. math::
+
+            \frac{\partial \vec{x}_d}{\partial (f_x, f_y, c_x, c_y, s)}
 
         .. warning::
 
-            This method is not intended to be used directly, but rather through the :meth:`pycvcam.core.Transform.transform` method.
-            Please ensure, the shape of the input ``image_points`` is (n_points, 2) before calling this method.
+            This method is intended for internal use. It should normally be
+            called through :meth:`pycvcam.core.Transform.transform`.
 
         Parameters
         ----------
-        image_points : numpy.ndarray
-            The image points in image coordinates to be transformed. Shape (n_points, 2).
+        distorted_points : numpy.ndarray
+            Distorted normalized camera coordinates.
+            Shape ``(n_points, 2)``.
 
         dx : bool, optional
-            If True, the jacobian with respect to the image points is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the input points.
 
         dp : bool, optional
-            If True, the jacobian with respect to the intrinsic parameters is computed. Default is False
+            If ``True``, compute the Jacobian with respect to the intrinsic
+            parameters.
 
         Returns
         -------
-        distorted_points : numpy.ndarray
-            The distorted points in camera normalized coordinates, which are equal to the x and y components of the image points. Shape (n_points, 2).
+        image_points : numpy.ndarray
+            Image coordinates computed from the intrinsic projection.
+            Shape ``(n_points, 2)``.
 
         jacobian_dx : Optional[numpy.ndarray]
-            The jacobian of the distorted points with respect to the image points. Shape (n_points, 2, 2) if dx is True, otherwise None.
+            Jacobian of the image points with respect to the distorted points.
+            Shape ``(n_points, 2, 2)`` if ``dx=True``, otherwise ``None``.
 
         jacobian_dp : Optional[numpy.ndarray]
-            The jacobian of the distorted points with respect to the intrinsic parameters. Shape (n_points, 2, 5) if dp is True, otherwise None.
+            Jacobian of the image points with respect to the intrinsic
+            parameters.
+            Shape ``(n_points, 2, 5)`` if ``dp=True``, otherwise ``None``.
         """
         # Extract the useful coordinates
         x_I = image_points[:, 0]  # shape (n_points,)

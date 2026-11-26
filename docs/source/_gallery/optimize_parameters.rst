@@ -215,7 +215,7 @@ function, which computes the dense optical flow between two images using the DIS
     ax6.imshow(tfy, cmap="inferno", vmin=tfy_min, vmax=tfy_max)
     ax6.set_title("True Flow Y Component")
     ax6.axis("off")
-    # plt.show()
+    plt.show()
 
 
 
@@ -227,12 +227,6 @@ function, which computes the dense optical flow between two images using the DIS
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    (np.float64(-0.5), np.float64(473.5), np.float64(473.5), np.float64(-0.5))
 
 
 
@@ -266,7 +260,7 @@ only the inner part of the image for the optimization by applying a mask to the 
     initial_distortion.parameters = numpy.zeros_like(distortion.parameters)
 
     print("\n")
-    parameters, result = pycvcam.optimize_parameters_lm(
+    parameters, result = pycvcam.optimize_parameters_trf(
         initial_distortion,
         normalized_points,
         distorted_points,
@@ -305,132 +299,18 @@ only the inner part of the image for the optimization by applying a mask to the 
 
 
 
-
-    ==================================================
-
-    --------------------------------------------------
-    Initial Jacobian (Iter 0) analysis of the least squares problem
-    --------------------------------------------------
-
-    Jacobian shape: 279752 x 12 (equations x parameters)
-    Overdetermined system (more residuals than parameters), the optimization is likely to converge to a unique solution.
-    Density: 50.00%
-    Singular values (max/min): 4.359e+02 / 4.929e+01
-    Condition number: 8.843e+00
-
-    Singular values and their contribution to the variance:
-    |   Index    |  Singular Value λ  |     Var = 1/λ^2      |
-    |     0      |     4.359e+02      |      5.263e-06       |
-    |     1      |     4.359e+02      |      5.263e-06       |
-    |     2      |     1.207e+02      |      6.861e-05       |
-    |     3      |     1.207e+02      |      6.861e-05       |
-    |     4      |     1.207e+02      |      6.861e-05       |
-    |     5      |     1.207e+02      |      6.861e-05       |
-    |     6      |     8.459e+01      |      1.398e-04       |
-    |     7      |     8.459e+01      |      1.398e-04       |
-    |     8      |     7.794e+01      |      1.646e-04       |
-    |     9      |     7.794e+01      |      1.646e-04       |
-    |     10     |     4.929e+01      |      4.115e-04       |
-    |     11     |     4.929e+01      |      4.115e-04       |
-
-    Higher and Smallers singular values directions vectors (V^T rows):
-    | Parameter  |      Vt[0]      |      Vt[9]      |     Vt[10]      |     Vt[11]      | 
-    |     0      |   -0.000e+00    |    0.000e+00    |   -0.000e+00    |    0.000e+00    | 
-    |     1      |    8.519e-01    |   -9.145e-17    |    5.737e-16    |    3.896e-23    | 
-    |     2      |   -3.123e-19    |    3.271e-17    |    1.068e-18    |   -1.110e-16    | 
-    |     3      |    4.984e-17    |    4.192e-16    |   -1.350e-16    |    0.000e+00    | 
-    |     4      |    2.094e-19    |    4.552e-17    |    1.487e-18    |   -5.551e-17    | 
-    |     5      |   -2.220e-16    |    1.223e-14    |    3.287e-17    |   -2.303e-28    | 
-    |     6      |    1.943e-18    |    2.273e-31    |   -2.246e-30    |    2.359e-16    | 
-    |     7      |   -7.345e-19    |   -1.000e+00    |   -7.190e-16    |   -1.543e-33    | 
-    |     8      |    0.000e+00    |    0.000e+00    |    0.000e+00    |   -3.864e-17    | 
-    |     9      |   -5.236e-01    |   -1.474e-16    |    9.699e-16    |   -2.395e-23    | 
-    |     10     |   -5.740e-20    |   -4.976e-32    |   -2.136e-32    |   -1.000e+00    | 
-    |     11     |    1.909e-17    |   -8.749e-16    |    1.000e+00    |   -3.749e-32    | 
-
-    Estimated variances of the parameters:
-    | Parameter  |     Value P     | Var = σ^2 (J.T J)^-1 |  Ratio √V/|P|   |
-    |     0      |    0.000e+00    |      8.028e-10       |    > 1000 %     |
-    |     1      |    0.000e+00    |      8.028e-10       |    > 1000 %     |
-    |     2      |    0.000e+00    |      1.307e-09       |    > 1000 %     |
-    |     3      |    0.000e+00    |      1.307e-09       |    > 1000 %     |
-    |     4      |    0.000e+00    |      1.307e-09       |    > 1000 %     |
-    |     5      |    0.000e+00    |      1.307e-09       |    > 1000 %     |
-    |     6      |    0.000e+00    |      3.136e-09       |    > 1000 %     |
-    |     7      |    0.000e+00    |      3.136e-09       |    > 1000 %     |
-    |     8      |    0.000e+00    |      1.960e-09       |    > 1000 %     |
-    |     9      |    0.000e+00    |      1.960e-09       |    > 1000 %     |
-    |     10     |    0.000e+00    |      7.840e-09       |    > 1000 %     |
-    |     11     |    0.000e+00    |      7.840e-09       |    > 1000 %     |
-
-    --------------------------------------------------
-    Optimization in progress...
-    --------------------------------------------------
-
+       Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
+           0              1         2.6613e+00                                    2.94e+02    
+           1              2         1.9166e-03      2.66e+00       2.16e-02       1.72e-12    
     `gtol` termination condition is satisfied.
-    Function evaluations 2, initial cost 2.6644e+00, final cost 1.8526e-03, first-order optimality 9.31e-12.
-
-    --------------------------------------------------
-    Jacobian analysis of the least squares problem (End of optimization)
-    --------------------------------------------------
-
-    Singular values (max/min): 4.359e+02 / 4.929e+01
-    Condition number: 8.843e+00
-
-    Singular values and their contribution to the variance:
-    |   Index    |  Singular Value λ  |     Var = 1/λ^2      |
-    |     0      |     4.359e+02      |      5.263e-06       |
-    |     1      |     4.359e+02      |      5.263e-06       |
-    |     2      |     1.207e+02      |      6.861e-05       |
-    |     3      |     1.207e+02      |      6.861e-05       |
-    |     4      |     1.207e+02      |      6.861e-05       |
-    |     5      |     1.207e+02      |      6.861e-05       |
-    |     6      |     8.459e+01      |      1.398e-04       |
-    |     7      |     8.459e+01      |      1.398e-04       |
-    |     8      |     7.794e+01      |      1.646e-04       |
-    |     9      |     7.794e+01      |      1.646e-04       |
-    |     10     |     4.929e+01      |      4.115e-04       |
-    |     11     |     4.929e+01      |      4.115e-04       |
-
-    Higher and Smallers singular values directions vectors (V^T rows):
-    | Parameter  |      Vt[0]      |      Vt[9]      |     Vt[10]      |     Vt[11]      | 
-    |     0      |   -0.000e+00    |    0.000e+00    |   -0.000e+00    |    0.000e+00    | 
-    |     1      |    8.519e-01    |   -9.145e-17    |    5.737e-16    |    3.896e-23    | 
-    |     2      |   -3.123e-19    |    3.271e-17    |    1.068e-18    |   -1.110e-16    | 
-    |     3      |    4.984e-17    |    4.192e-16    |   -1.350e-16    |    0.000e+00    | 
-    |     4      |    2.094e-19    |    4.552e-17    |    1.487e-18    |   -5.551e-17    | 
-    |     5      |   -2.220e-16    |    1.223e-14    |    3.287e-17    |   -2.303e-28    | 
-    |     6      |    1.943e-18    |    2.273e-31    |   -2.246e-30    |    2.359e-16    | 
-    |     7      |   -7.345e-19    |   -1.000e+00    |   -7.190e-16    |   -1.543e-33    | 
-    |     8      |    0.000e+00    |    0.000e+00    |    0.000e+00    |   -3.864e-17    | 
-    |     9      |   -5.236e-01    |   -1.474e-16    |    9.699e-16    |   -2.395e-23    | 
-    |     10     |   -5.740e-20    |   -4.976e-32    |   -2.136e-32    |   -1.000e+00    | 
-    |     11     |    1.909e-17    |   -8.749e-16    |    1.000e+00    |   -3.749e-32    | 
-
-    Estimated variances of the parameters:
-    | Parameter  |     Value P     | Var = σ^2 (J.T J)^-1 |  Ratio √V/|P|   |
-    |     0      |    8.530e-04    |      5.582e-13       |     0.088 %     |
-    |     1      |   -5.470e-03    |      5.582e-13       |     0.014 %     |
-    |     2      |   -5.963e-03    |      9.088e-13       |     0.016 %     |
-    |     3      |    1.428e-02    |      9.088e-13       |     0.007 %     |
-    |     4      |    2.142e-03    |      9.088e-13       |     0.045 %     |
-    |     5      |    4.524e-03    |      9.088e-13       |     0.021 %     |
-    |     6      |   -1.123e-04    |      2.180e-12       |     1.315 %     |
-    |     7      |    4.616e-04    |      2.180e-12       |     0.320 %     |
-    |     8      |   -5.153e-04    |      1.363e-12       |     0.227 %     |
-    |     9      |   -5.768e-03    |      1.363e-12       |     0.020 %     |
-    |     10     |   -4.051e-04    |      5.451e-12       |     0.576 %     |
-    |     11     |    1.173e-02    |      5.451e-12       |     0.020 %     |
-
-    ==================================================
-
+    Function evaluations 2, initial cost 2.6613e+00, final cost 1.9166e-03, first-order optimality 1.72e-12.
 
 
     Optimization success: True
     Optimization message: `gtol` termination condition is satisfied.
-    Optimization cost: 0.0018525991108891717
-    Flow RMSE: 0.011271562303385487
-    Parameters Error: 4.856649693275793e-05 (0.22%)
+    Optimization cost: 0.0019166030342646176
+    Flow RMSE: 0.010256022801587163
+    Parameters Error: 4.728581015880015e-05 (0.22%)
 
 
 
@@ -564,152 +444,38 @@ Then place a camera near the origin with a small rotation and translation and pr
 
 
 
-
-    ==================================================
-
-    --------------------------------------------------
-    Initial Jacobian (Iter 0) analysis of the least squares problem
-    --------------------------------------------------
-
-    5 Distortion parameters to optimize - Parameters 0 to 4
-    6 Extrinsic parameters to optimize - Parameters 5 to 10
-
-    Jacobian shape: 200 x 11 (equations x parameters)
-    Overdetermined system (more residuals than parameters), the optimization is likely to converge to a unique solution.
-    Density: 90.91%
-    Singular values (max/min): 1.036e+04 / 9.951e-03
-    Condition number: 1.041e+06
-
-    Singular values and their contribution to the variance:
-    |   Index    |  Singular Value λ  |     Var = 1/λ^2      |
-    |     0      |     1.036e+04      |      9.316e-09       |
-    |     1      |     1.035e+04      |      9.337e-09       |
-    |     2      |     1.658e+03      |      3.637e-07       |
-    |     3      |     4.893e+02      |      4.177e-06       |
-    |     4      |     4.596e+02      |      4.735e-06       |
-    |     5      |     3.294e+02      |      9.217e-06       |
-    |     6      |     1.085e+02      |      8.501e-05       |
-    |     7      |     1.060e+02      |      8.906e-05       |
-    |     8      |     2.499e+01      |      1.601e-03       |
-    |     9      |     5.173e-01      |      3.737e+00       |
-    |     10     |     9.951e-03      |      1.010e+04       |
-
-    Higher and Smallers singular values directions vectors (V^T rows):
-    | Parameter  |      Vt[0]      |      Vt[8]      |      Vt[9]      |     Vt[10]      | 
-    |     0      |   -7.378e-04    |   -9.782e-01    |    7.658e-02    |    3.763e-03    | 
-    |     1      |   -3.284e-05    |   -7.618e-02    |   -9.905e-01    |   -1.143e-01    | 
-    |     2      |    5.576e-02    |   -3.776e-03    |    1.579e-04    |   -3.909e-06    | 
-    |     3      |   -3.889e-04    |   -6.711e-03    |   -3.757e-04    |    8.491e-06    | 
-    |     4      |   -1.473e-06    |   -5.026e-03    |   -1.142e-01    |    9.934e-01    | 
-    |     5      |   -9.793e-01    |   -4.963e-03    |    3.184e-05    |   -3.023e-06    | 
-    |     6      |   -5.323e-03    |    1.598e-03    |    9.892e-05    |   -2.128e-06    | 
-    |     7      |    9.237e-03    |    2.033e-04    |   -2.560e-06    |    9.475e-08    | 
-    |     8      |   -1.057e-03    |   -6.410e-03    |   -4.250e-04    |    9.377e-06    | 
-    |     9      |    1.941e-01    |   -2.453e-02    |    1.398e-04    |   -1.429e-05    | 
-    |     10     |    3.227e-03    |   -1.912e-01    |    5.889e-03    |    1.608e-04    | 
-
-    Estimated variances of the parameters:
-    | Parameter  |     Value P     | Var = σ^2 (J.T J)^-1 |  Ratio √V/|P|   |
-    |     0      |    0.000e+00    |      8.204e+01       |    > 1000 %     |
-    |     1      |    0.000e+00    |      6.678e+04       |    > 1000 %     |
-    |     2      |    0.000e+00    |      2.578e-03       |    > 1000 %     |
-    |     3      |    0.000e+00    |      2.960e-03       |    > 1000 %     |
-    |     4      |    0.000e+00    |      4.912e+06       |    > 1000 %     |
-    |     5      |    0.000e+00    |      1.751e-03       |    > 1000 %     |
-    |     6      |    0.000e+00    |      1.689e-03       |    > 1000 %     |
-    |     7      |    0.000e+00    |      1.838e-04       |    > 1000 %     |
-    |     8      |    0.000e+00    |      4.117e-02       |    > 1000 %     |
-    |     9      |    0.000e+00    |      4.329e-02       |    > 1000 %     |
-    |     10     |    0.000e+00    |      2.257e-01       |    > 1000 %     |
-
-    --------------------------------------------------
-    Optimization in progress...
-    --------------------------------------------------
-
        Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
-           0              1         4.6567e+04                                    2.37e+05    
-           1              2         1.0851e+03      4.55e+04       4.16e-02       2.89e+04    
-           2              3         2.0405e+01      1.06e+03       2.94e-02       9.54e+02    
-           3              4         4.1792e+00      1.62e+01       1.23e-01       3.21e+01    
-           4              5         2.2662e-01      3.95e+00       2.80e-02       3.51e+00    
-           5              6         1.1181e-02      2.15e-01       1.09e-02       2.88e-01    
-           6              7         1.6713e-03      9.51e-03       4.96e-03       8.22e-03    
-           7              8         4.7294e-04      1.20e-03       1.68e-03       1.45e-03    
-           8              9         1.7819e-04      2.95e-04       1.92e-01       3.36e-01    
-           9             10         4.7250e-05      1.31e-04       1.54e-02       3.26e-04    
-          10             11         6.4814e-06      4.08e-05       1.20e-02       2.06e-04    
-          11             12         1.2486e-06      5.23e-06       4.24e-03       2.62e-05    
-          12             13         5.5937e-07      6.89e-07       1.73e-03       4.67e-06    
-          13             14         1.2333e-07      4.36e-07       5.93e-02       2.86e-06    
-          14             15         2.7711e-08      9.56e-08       2.73e-02       6.02e-07    
-          15             16         6.5798e-09      2.11e-08       1.24e-02       1.24e-07    
-          16             17         1.6247e-09      4.96e-09       5.87e-03       2.76e-08    
-          17             18         4.0558e-10      1.22e-09       2.89e-03       6.93e-09    
+           0              1         4.9220e+04                                    2.38e+05    
+           1              2         1.2286e+03      4.80e+04       5.04e-02       3.02e+04    
+           2              3         2.0298e+01      1.21e+03       2.31e-02       9.16e+02    
+           3              4         4.3499e+00      1.59e+01       1.40e-01       7.06e+01    
+           4              5         5.2065e-01      3.83e+00       3.71e-02       5.30e+00    
+           5              6         2.3233e-02      4.97e-01       1.50e-02       5.99e-01    
+           6              7         2.9709e-03      2.03e-02       5.57e-03       1.28e-02    
+           7              8         9.6837e-04      2.00e-03       2.24e-03       2.33e-03    
+           8              9         3.0851e-04      6.60e-04       1.91e-01       1.40e-01    
+           9             10         5.1728e-05      2.57e-04       2.14e-02       9.61e-04    
+          10             11         9.4566e-06      4.23e-05       8.63e-03       1.54e-04    
+          11             12         2.0592e-06      7.40e-06       3.89e-03       3.33e-05    
+          12             13         1.1618e-06      8.97e-07       1.58e-03       5.76e-06    
+          13             14         2.2274e-07      9.39e-07       6.27e-02       5.49e-06    
+          14             15         4.2525e-08      1.80e-07       2.74e-02       1.02e-06    
+          15             16         9.2663e-09      3.33e-08       1.11e-02       1.64e-07    
+          16             17         2.2486e-09      7.02e-09       4.81e-03       3.03e-08    
+          17             18         5.6050e-10      1.69e-09       2.32e-03       7.14e-09    
     `gtol` termination condition is satisfied.
-    Function evaluations 18, initial cost 4.6567e+04, final cost 4.0558e-10, first-order optimality 6.93e-09.
-
-    --------------------------------------------------
-    Jacobian analysis of the least squares problem (End of optimization)
-    --------------------------------------------------
-
-    Singular values (max/min): 1.036e+04 / 9.186e-03
-    Condition number: 1.128e+06
-
-    Singular values and their contribution to the variance:
-    |   Index    |  Singular Value λ  |     Var = 1/λ^2      |
-    |     0      |     1.036e+04      |      9.316e-09       |
-    |     1      |     1.033e+04      |      9.364e-09       |
-    |     2      |     1.653e+03      |      3.658e-07       |
-    |     3      |     5.725e+02      |      3.052e-06       |
-    |     4      |     4.852e+02      |      4.247e-06       |
-    |     5      |     2.725e+02      |      1.347e-05       |
-    |     6      |     1.086e+02      |      8.484e-05       |
-    |     7      |     1.058e+02      |      8.933e-05       |
-    |     8      |     2.433e+01      |      1.689e-03       |
-    |     9      |     5.171e-01      |      3.740e+00       |
-    |     10     |     9.186e-03      |      1.185e+04       |
-
-    Higher and Smallers singular values directions vectors (V^T rows):
-    | Parameter  |      Vt[0]      |      Vt[8]      |      Vt[9]      |     Vt[10]      | 
-    |     0      |   -2.385e-03    |   -9.796e-01    |    7.712e-02    |    3.599e-03    | 
-    |     1      |   -1.285e-04    |   -7.676e-02    |   -9.908e-01    |   -1.115e-01    | 
-    |     2      |    2.824e-02    |   -2.149e-02    |   -1.686e-04    |    6.976e-07    | 
-    |     3      |   -5.226e-02    |    1.390e-02    |    1.302e-04    |    2.720e-06    | 
-    |     4      |   -7.162e-06    |   -5.039e-03    |   -1.115e-01    |    9.938e-01    | 
-    |     5      |   -4.446e-01    |   -4.617e-03    |   -9.360e-05    |   -1.482e-06    | 
-    |     6      |   -8.723e-01    |    1.087e-03    |   -9.606e-05    |    1.643e-07    | 
-    |     7      |   -9.951e-03    |    2.512e-04    |    1.986e-06    |   -7.632e-08    | 
-    |     8      |   -1.742e-01    |   -7.572e-03    |    4.633e-04    |   -9.670e-07    | 
-    |     9      |    8.538e-02    |   -1.971e-02    |   -3.999e-04    |   -7.164e-06    | 
-    |     10     |    9.588e-03    |   -1.828e-01    |    5.933e-03    |    1.486e-04    | 
-
-    Estimated variances of the parameters:
-    | Parameter  |     Value P     | Var = σ^2 (J.T J)^-1 |  Ratio √V/|P|   |
-    |     0      |    9.999e-02    |      7.612e-13       |     0.001 %     |
-    |     1      |    5.034e-02    |      6.482e-10       |     0.051 %     |
-    |     2      |    1.000e-02    |      2.445e-17       |     0.000 %     |
-    |     3      |    1.000e-02    |      2.171e-17       |     0.000 %     |
-    |     4      |    7.136e-03    |      5.023e-08       |     3.141 %     |
-    |     5      |    1.000e-02    |      1.513e-17       |     0.000 %     |
-    |     6      |    2.000e-02    |      1.441e-17       |     0.000 %     |
-    |     7      |    3.000e-02    |      1.622e-18       |     0.000 %     |
-    |     8      |    1.000e-02    |      3.543e-16       |     0.000 %     |
-    |     9      |   -5.000e-02    |      3.730e-16       |     0.000 %     |
-    |     10     |    4.000e-02    |      1.980e-15       |     0.000 %     |
-
-    ==================================================
-
+    Function evaluations 18, initial cost 4.9220e+04, final cost 5.6050e-10, first-order optimality 7.14e-09.
 
 
     Optimized Intrinsic Parameters: [1000. 1000.  320.  240.]
-    Optimized Distortion Parameters: [0.09998801 0.05034095 0.01       0.00999999 0.00713579]
-    Optimized Extrinsic Parameters: [ 0.01000001  0.02        0.03        0.00999999 -0.04999997  0.03999944]
+    Optimized Distortion Parameters: [0.09998734 0.0503148  0.01000001 0.00999998 0.0077086 ]
+    Optimized Extrinsic Parameters: [ 0.01000001  0.02        0.03        0.01       -0.04999993  0.03999931]
     Optimization success: True
     Optimization message: `gtol` termination condition is satisfied.
-    Optimization cost: 4.055768652509038e-10
-    RMSE Real Points: 2.8480760707920136e-06
-    Error Distortion: 0.002884455814632005 (2.55%)
-    Error Extrinsic: 5.652400610347772e-07 (0.00%)
+    Optimization cost: 5.604959672189621e-10
+    RMSE Real Points: 3.3481217636727674e-06
+    Error Distortion: 0.002312961543495045 (2.04%)
+    Error Extrinsic: 6.908758995297954e-07 (0.00%)
 
 
 
@@ -717,7 +483,7 @@ Then place a camera near the origin with a small rotation and translation and pr
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.322 seconds)
+   **Total running time of the script:** (0 minutes 2.075 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_optimize_parameters.py:

@@ -1,6 +1,6 @@
 .. currentmodule:: pycvcam
 
-pycvcam.OrthographicExtrinsic
+OrthographicExtrinsic Class
 =============================
 
 .. contents:: Table of Contents
@@ -8,15 +8,14 @@ pycvcam.OrthographicExtrinsic
    :depth: 2
    :backlinks: top
 
-OrthographicExtrinsic Class
-----------------------------
+Overview
+---------------------
 
 .. autoclass:: OrthographicExtrinsic
+   :no-members:
 
-
-Instantiate a OrthographicExtrinsic object
-------------------------------------------------
-
+Instantiate
+---------------------
 The :class:`pycvcam.OrthographicExtrinsic` class can be instantiated using :
 
 - a rotation and translation vector (``rvec``, ``tvec``).
@@ -30,16 +29,16 @@ The :class:`pycvcam.OrthographicExtrinsic` class can be instantiated using :
    OrthographicExtrinsic.from_rt
    OrthographicExtrinsic.from_tmatrix
 
-Accessing the parameters of OrthographicExtrinsic objects
-----------------------------------------------------------
+Accessing Parameters
+-------------------------------------------------
 
-The ``parameters`` and ``constants`` properties can be accessing using :class:`pycvcam.core.Transform` methods.
-Some additional convenience methods are provided to access commonly used parameters of the OrthographicExtrinsic model:
+The extrinsic parameters and constants can be accessed via the base class
+:class:`pycvcam.Transform`:
 
-.. seealso::
+- ``parameters``: returns a vector of extrinsic parameters `[rvec, tvec]`.
+- ``constants``: returns any constants (empty for OrthographicExtrinsic).
 
-    - :meth:`pycvcam.core.Transform.parameters`
-    - :meth:`pycvcam.core.Transform.constants`
+Convenience properties are provided for direct access:
 
 .. autosummary::
    :toctree: ../_autosummary/
@@ -50,17 +49,20 @@ Some additional convenience methods are provided to access commonly used paramet
    OrthographicExtrinsic.translation_vector
 
 
-Performing projections with OrthographicExtrinsic objects
--------------------------------------------------------------
+Performing Projections
+----------------------
 
-The ``transform`` and ``inverse_transform`` methods can be used to perform projections and unprojections using the OrthographicExtrinsic model (as described in the :class:`pycvcam.core.Transform` documentation).
+Use the ``transform`` and ``inverse_transform`` methods from
+:class:`pycvcam.Transform` to perform extrinsic projections:
 
-.. seealso::
+- ``transform``: maps ``world_points`` → ``normalized_points``.
+- ``inverse_transform``: maps ``normalized_points`` → ``world_points``.
 
-    - :meth:`pycvcam.core.Transform.transform`
-    - :meth:`pycvcam.core.Transform.inverse_transform`
+Jacobians with respect to the input points and extrinsic parameters
+can be computed by enabling the ``dx`` and ``dp`` flags:
 
-The implementation of theses transformations and more details on the options available can be found in the following methods:
+- ``dx=True``: compute ∂normalized_points / ∂world_points
+- ``dp=True``: compute ∂normalized_points / ∂extrinsic_parameters
 
 .. autosummary::
    :toctree: ../_autosummary/
@@ -104,7 +106,7 @@ You can also access to the jacobian of the extrinsic transformation:
    result = extrinsic.transform(world_points, dx=True, dp=True)
    normalized_points_dx = result.jacobian_dx  # Shape (n_points, 2, 3)
    normalized_points_dp = result.jacobian_dp  # Shape (n_points, 2, 6)
-   print(normalized_points_dx) 
+   print(normalized_points_dx)
    print(normalized_points_dp)
 
 The inverse transformation can be computed using the `inverse_transform` method:
@@ -121,10 +123,3 @@ By default, the depth is assumed to be 1.0 for all points, but you can provide a
 .. note::
 
    The jacobian with respect to the depth is not computed.
-
-.. seealso::
-
-   For more information about the transformation process, see:
-
-   - :meth:`pycvcam.OrthographicExtrinsic._transform` to transform the ``world_points`` to ``normalized_points``.
-   - :meth:`pycvcam.OrthographicExtrinsic._inverse_transform` to transform the ``normalized_points`` back to ``world_points``.

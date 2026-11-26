@@ -1,8 +1,27 @@
+"""
+pycvcam - Python Computer Vision Cameras Operations and Models.
+Copyright (C) 2026 Artezaru, artezaru.github@proton.me
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
+
 from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Optional, Tuple, Dict, List, ClassVar, Any
-import numpy
 from numpy.typing import ArrayLike
+
+import numpy
 import datetime
 import json
 
@@ -12,74 +31,125 @@ from ..__version__ import __version__
 
 class Transform(ABC):
     r"""
-    Transform is the base class to manage transformations from
-    :math:`\mathbb{R}^{\text{input_dim}}` to :math:`\mathbb{R}^{\text{output_dim}}`.
+    Abstract base class representing a parametric transformation that maps
+    points from an input space to an output space.
 
-    A tranformation is a function that maps points from an input space to an output
-    space. The transformation is defined by:
-
-    - a set of ``n_params`` parameters :math:`\{\lambda_1, \lambda_2, \ldots, \lambda_N\}` that define the transformation.
-    - a set of ``n_constants`` constants that are constant for the transformation. (Can not be optimized and no jacobian with respect to these constants).
+    A transformation maps points :math:`\vec{X}_I \in \mathbb{R}^{\text{input dim}}`
+    to points :math:`\vec{X}_O \in \mathbb{R}^{\text{output dim}}`:
 
     .. math::
 
-        \vec{X}_O = T(\vec{X}_I, \lambda_1, \lambda_2, \ldots, \lambda_N)
+        \vec{X}_O = T(\vec{X}_I, \lambda_1, \lambda_2, \ldots, \lambda_{n_{\text{params}}})
 
-    where :math:`\vec{X}_O` are the output points, :math:`\vec{X}_I` are the input
-    points, and :math:`\{\lambda_1, \lambda_2, \ldots, \lambda_N\}` are the parameters
-    of the transformation.
+    where :math:`\vec{X}_I` are the input points, :math:`\vec{X}_O` are the output
+    points, and :math:`\{\lambda_i\}` are the parameters of the transformation.
 
-    This class provides the base for all transformations. It defines the interface for
-    extrinsic, distortion, and intrinsic transformations.
+    A transformation is defined by:
+
+    - a set of ``n_params`` parameters that define the transformation and may be optimized,
+    - a set of ``n_constants`` constants that remain fixed and are not part of the optimization
+      variables (no Jacobian is computed with respect to these constants).
+
+    This class defines the common interface for all transformations used in
+    ``pycvcam``. Typical subclasses include:
+
+    - :class:`pycvcam.Extrinsic` for extrinsic transformations,
+    - :class:`pycvcam.Distortion` for distortion transformations,
+    - :class:`pycvcam.Intrinsic` for intrinsic transformations.
+
+    Methods to implement
+    ---------------------
+
+    Subclasses must implement the following methods and properties:
+
+    - ``_transform`` (method):
+        Apply the transformation to points of shape ``(..., input_dim)`` and
+        return the transformed points of shape ``(..., output_dim)``. Jacobian
+        matrices may optionally be returned.
+
+    - ``_inverse_transform`` (method):
+        Apply the inverse transformation to points of shape
+        ``(..., output_dim)`` and return the transformed points of shape
+        ``(..., input_dim)``. Jacobian matrices may optionally be returned.
+
+    - ``input_dim`` (property):
+        Dimension of the input points (e.g. ``2`` for 2D points).
+
+    - ``output_dim`` (property):
+        Dimension of the output points.
+
+    - ``n_params`` (property):
+        Number of parameters of the transformation.
+
+    - ``n_constants`` (property):
+        Number of constants of the transformation.
+
+    The following attributes and methods are optional and may be overridden to
+    provide additional information about the transformation:
+
+    - ``parameters`` (property and setter):
+        Parameters of the transformation as a 1D numpy array of shape
+        ``(n_params,)``. If the transformation has no parameters the array has
+        shape ``(0,)``. If parameters are not yet initialized, the value may be
+        ``None``. For a zero-parameter transformation, this property should return an
+        empty array of shape (0,) instead of None.
+
+    - ``constants`` (property and setter):
+        Constants of the transformation as a 1D numpy array of shape
+        ``(n_constants,)``. If the transformation has no constants the array has
+        shape ``(0,)``. If constants are not yet initialized, the value may be
+        ``None``. For a zero-constant transformation, this property should return an
+        empty array of shape (0,) instead of None.
+
+    - ``parameter_names`` (property):
+        Names of the parameters as a list of strings. The default is
+        ``[p_0, p_1, ..., p_{n_params-1}]``.
+
+    - ``constant_names`` (property):
+        Names of the constants as a list of strings. The default is
+        ``[c_0, c_1, ..., c_{n_constants-1}]``.
+
+    - ``is_set`` (method):
+        Returns whether the transformation parameters and constants have been
+        initialized.
+
+    - ``_result_class`` (class attribute):
+        Class used to represent the result of the transformation. Must be a
+        subclass of :class:`pycvcam.TransformResult`.
+
+    - ``_inverse_result_class`` (class attribute):
+        Class used to represent the result of the inverse transformation.
+
+    - ``_get_jacobian_shorthands`` (method):
+        Dictionary defining shorthand notations for views of the Jacobian
+        matrix with respect to parameters.
+
+    - ``_get_transform_aliases`` (method):
+        Dictionary defining aliases for parameter names in the forward
+        transformation.
+
+    - ``_get_inverse_transform_aliases`` (method):
+        Dictionary defining aliases for parameter names in the inverse
+        transformation.
+
+    More details on the transformation interface are provided in the
+    :meth:`pycvcam.Transform.transform` and
+    :meth:`pycvcam.Transform.inverse_transform` methods.
 
     .. seealso::
 
-        - :class:`pycvcam.core.Extrinsic` for extrinsic transformations.
-        - :class:`pycvcam.core.Distortion` for distortion transformations.
-        - :class:`pycvcam.core.Intrinsic` for intrinsic transformations.
-
-    Each sub-classes must implement the following methods and properties:
-
-    - ``_input_dim``: (class attribute) The dimension of the input points as integer (example: 2 for 2D points).
-    - ``_output_dim``: (class attribute) The dimension of the output points as integer (example: 2 for 2D points).
-    - ``_transform``: (method) Apply the transformation to the given points with shape (n_points, input_dim) and return the transformed points with shape (n_points, output_dim), and optionally the Jacobian matrices if requested.
-    - ``_inverse_transform``: (method) Apply the inverse transformation to the given points with shape (n_points, output_dim) and return the transformed points with shape (n_points, input_dim), and optionally the Jacobian matrices if requested.
-
-    The following properties are not required but can be overwritting to provide additional information about the transformation:
-
-    - ``parameters`` (property and setter) The parameters of the transformation in a 1D numpy array of shape (``n_params``,) or None if the transformation does not have parameters or they are not set. Default only impose 1D array of floats or None.
-    - ``constants`` (property and setter) The constants of the transformation in a 1D numpy array of shape (``n_constants``,) or None if the transformation does not have constants or they are not set. Default only impose 1D array of floats or None.
-    - ``parameter_names`` (property) The names of the parameters as a list of strings or None if the transformation does not have parameters or they are not set. Default is None.
-    - ``constant_names`` (property) The names of the constants as a list of strings or None if the transformation does not have constants or they are not set. Default is None.
-    - ``is_set``: (method) Check if the transformation is set (i.e., if the parameters are initialized). Default is to return True if the parameters and constants are not None. Default is to return True if the parameters and constants are not None.
-    - ``_result_class``: (class attribute) The class used for the result of the transformation (sub-class of ``TransformResult``). Default is :class:`pycvcam.core.TransformResult`.
-    - ``_inverse_result_class``: (class attribute) The class used for the result of the inverse transformation (sub-class of ``TransformResult``). Default is :class:`pycvcam.core.TransformResult`.
-    - ``_get_jacobian_shorthands``: (method) A dictionary of short-hand notation for the Jacobian matrices, which can be used to add custom views of the ``jacobian_dp`` matrix with respect to the parameters of the transformation. Default is an empty dictionary.
-    - ``_get_transform_aliases``: (method) A dictionary of aliases for the transformation, which can be used to add custom names for the transformation parameters. Default is an empty list.
-    - ``_get_inverse_transform_aliases``: (method) A dictionary of aliases for the inverse transformation, which can be used to add custom names for the inverse transformation parameters. Default is an empty list.
-
-    More details on the transformation methods are provided in the ``transform`` and ``inverse_transform`` methods.
-
-    .. seealso::
-
-        - :meth:`pycvcam.core.Transform.transform` for applying the transformation to points.
-        - :meth:`pycvcam.core.Transform.inverse_transform` for applying the inverse transformation to points.
-        - :class:`pycvcam.core.TransformResult` for the result of the transformation.
-
-    .. note::
-
-        ``...`` in the shape of the attributes indicates that the shape can have any number of leading dimensions, which is useful for batch processing of points.
+        - :meth:`pycvcam.Transform.transform`
+        - :meth:`pycvcam.Transform.inverse_transform`
+        - :class:`pycvcam.TransformResult`
 
     """
 
     __slots__ = ["_parameters", "_constants"]
 
-    _input_dim: ClassVar[Optional[int]] = None
-    _output_dim: ClassVar[Optional[int]] = None
     _result_class: ClassVar[type] = TransformResult
     _inverse_result_class: ClassVar[type] = TransformResult
+    _subclass_registry: ClassVar[Dict[str, type]] = {}
 
-    @abstractmethod
     def __init__(
         self,
         parameters: Optional[ArrayLike] = None,
@@ -87,6 +157,41 @@ class Transform(ABC):
     ):
         self.parameters = parameters
         self.constants = constants
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        if cls.__name__ in cls._subclass_registry:
+            raise ValueError(
+                f"A subclass of Transform with name '{cls.__name__}' is already registered."
+            )
+        cls._subclass_registry[cls.__name__] = cls
+
+    # =============================================
+    # Class registry methods
+    # =============================================
+    @classmethod
+    def _get_subclass(cls, name: str) -> type:
+        r"""
+        Get a subclass of Transform by its name.
+
+        Parameters
+        ----------
+        name : str
+            The name of the subclass to retrieve.
+
+        Returns
+        -------
+        type
+            The subclass of Transform with the given name.
+
+        Raises
+        ------
+        ValueError
+            If no subclass with the given name is found.
+        """
+        if name not in cls._subclass_registry:
+            raise ValueError(f"No subclass of Transform found with name '{name}'")
+        return cls._subclass_registry[name]
 
     # =============================================
     # Properties for Transform Class
@@ -125,6 +230,7 @@ class Transform(ABC):
         return self._inverse_result_class
 
     @property
+    @abstractmethod
     def input_dim(self) -> int:
         r"""
         [Get] the input dimension of the transformation.
@@ -139,13 +245,10 @@ class Transform(ABC):
         NotImplementedError
             If the input dimension is not defined in the subclass.
         """
-        if self._input_dim is None:
-            raise NotImplementedError(
-                "Subclasses must define the ``_input_dim`` class attribute."
-            )
-        return self._input_dim
+        raise NotImplementedError("Subclasses must implement the input_dim property.")
 
     @property
+    @abstractmethod
     def output_dim(self) -> int:
         r"""
         [Get] the output dimension of the transformation.
@@ -160,24 +263,23 @@ class Transform(ABC):
         NotImplementedError
             If the output dimension is not defined in the subclass.
         """
-        if self._output_dim is None:
-            raise NotImplementedError(
-                "Subclasses must define the ``_output_dim`` class attribute."
-            )
-        return self._output_dim
+        raise NotImplementedError("Subclasses must implement the output_dim property.")
 
     @property
     def parameters(self) -> Optional[numpy.ndarray]:
         r"""
         [Get/Set] the parameters of the transformation.
 
-        The parameters must be a 1-D numpy array of shape (``n_params``,) where ``n_params`` is the number of parameters of the transformation.
+        The parameters must be a 1-D numpy array of shape (``n_params``,) where
+        ``n_params`` is the number of parameters of the transformation.
 
-        If the transformation does not have parameters or they are not set, this property should return None.
+        If the transformation is not set, this property return None.
 
         .. note::
 
-            The given value is converted to a numpy array of ``dtype=numpy.float64`` if it is not None.
+            If the transformation does not have parameters, this property should
+            return an array of shape (0,).
+
 
         Parameters
         ----------
@@ -197,112 +299,117 @@ class Transform(ABC):
             If the parameters are not a 1-D numpy array.
 
         """
+        if self._parameters is None and self.n_params == 0:
+            return numpy.zeros((0,), dtype=numpy.float64)
         return self._parameters
 
     @parameters.setter
     def parameters(self, value: Optional[ArrayLike]) -> None:
-        parameters = (
-            numpy.asarray(value, dtype=numpy.float64) if value is not None else None
-        )
-        if parameters is not None and parameters.ndim != 1:
-            raise ValueError(
-                f"Parameters must be a 1-D numpy array, got shape {parameters.shape}"
-            )
-        self._parameters = parameters
+        if value is None:
+            self._parameters = None
+        else:
+            parameters = numpy.asarray(value, dtype=numpy.float64)
+            if parameters.ndim != 1:
+                raise ValueError(
+                    f"Parameters must be a 1-D numpy array, got shape {parameters.shape}"
+                )
+            if parameters.size != self.n_params:
+                raise ValueError(
+                    f"Parameters must have size {self.n_params}, got size {parameters.size}"
+                )
+            self._parameters = parameters
 
     @property
     def constants(self) -> Optional[numpy.ndarray]:
         r"""
         [Get/Set] to return the constants of the transformation.
 
-        The constants must be a 1-D float numpy array of shape (``n_constants``,) where ``n_constants`` is the number of constants of the transformation.
+        The constants must be a 1-D float numpy array of shape (``n_constants``,)
+        where ``n_constants`` is the number of constants of the transformation.
 
-        If the transformation does not have constants or they are not set, this property should return None.
+        If the transformation is not set, this property return None.
 
         .. note::
 
-            The given value is converted to a numpy array of ``dtype=numpy.float64`` if it is not None.
+            If the transformation does not have constants, this property should
+            return an array of shape (0,).
+
 
         Parameters
         ----------
         value : Optional[ArrayLike]
             The constants of the transformation as a 1-D numpy array.
 
-
         Returns
         -------
         Optional[numpy.ndarray]
             The constants of the transformation.
 
-
         Raises
-        -------
+        ------
         ValueError
             If the constants are not a 1-D numpy array.
+
         """
+        if self._constants is None and self.n_constants == 0:
+            return numpy.zeros((0,), dtype=numpy.float64)
         return self._constants
 
     @constants.setter
     def constants(self, value: Optional[ArrayLike]) -> None:
-        constants = (
-            numpy.asarray(value, dtype=numpy.float64) if value is not None else None
-        )
-        if constants is not None and constants.ndim != 1:
-            raise ValueError(
-                f"Constants must be a 1-D numpy array, got shape {constants.shape}"
-            )
-        self._constants = constants
+        if value is None:
+            self._constants = None
+        else:
+            constants = numpy.asarray(value, dtype=numpy.float64)
+            if constants.ndim != 1:
+                raise ValueError(
+                    f"Constants must be a 1-D numpy array, got shape {constants.shape}"
+                )
+            if constants.size != self.n_constants:
+                raise ValueError(
+                    f"Constants must have size {self.n_constants}, got size {constants.size}"
+                )
+            self._constants = constants
 
     @property
+    @abstractmethod
     def n_params(self) -> int:
         r"""
         [Get] the number of parameters of the transformation.
-
-        .. note::
-
-            For retro-compatibility, this property can also be accessed using the name ``Nparams``.
 
         Returns
         -------
         int
             The number of parameters of the transformation.
         """
-        return self.parameters.size if self.parameters is not None else 0
+        raise NotImplementedError("Subclasses must implement the n_params property.")
 
     @property
-    def Nparams(self) -> int:
-        return self.n_params
-
-    @property
+    @abstractmethod
     def n_constants(self) -> int:
         r"""
         [Get] the number of constants of the transformation.
-
-        .. note::
-
-            For retro-compatibility, this property can also be accessed using the name ``Nconstants``.
 
         Returns
         -------
         int
             The number of constants of the transformation.
-        """
-        return self.constants.size if self.constants is not None else 0
 
-    @property
-    def Nconstants(self) -> int:
-        return self.n_constants
+        """
+        raise NotImplementedError("Subclasses must implement the n_constants property.")
 
     @property
     def parameter_names(self) -> List[str]:
         r"""
         [Get] the names of the parameters of the transformation.
 
-        The names is a list of strings of length ``n_params`` where ``n_params`` is the number of parameters of the transformation.
+        The names is a list of strings of length ``n_params`` where ``n_params`` is the
+        number of parameters of the transformation.
 
         If the transformation does not have parameters should return an empty list.
 
-        By default, the parameter names are generated as "p_0", "p_1", ..., "p_{n_params-1}". See sub-classes for more specific names.
+        By default, the parameter names are generated as ``"p_0", "p_1", ..., "p_{n_params-1}"``.
+        See sub-classes for more specific names.
 
         Returns
         -------
@@ -316,11 +423,13 @@ class Transform(ABC):
         r"""
         [Get] the names of the constants of the transformation.
 
-        The names is a list of strings of length ``n_constants`` where ``n_constants`` is the number of constants of the transformation.
+        The names is a list of strings of length ``n_constants`` where ``n_constants``
+        is the number of constants of the transformation.
 
         If the transformation does not have constants should return an empty list.
 
-        By default, the constant names are generated as "c_0", "c_1", ..., "c_{n_constants-1}". See sub-classes for more specific names.
+        By default, the constant names are generated as ``"c_0", "c_1", ..., "c_{n_constants-1}"``.
+        See sub-classes for more specific names.
 
         Returns
         -------
@@ -350,7 +459,8 @@ class Transform(ABC):
         r"""
         Return a dictionary of short-hand notation for the Jacobian matrices.
 
-        This dictionary can be used to add custom views of the ``jacobian_dp`` matrix with respect to the parameters of the transformation.
+        This dictionary can be used to add custom views of the ``jacobian_dp`` matrix with
+        respect to the parameters of the transformation.
 
         .. code-block:: python
 
@@ -362,10 +472,13 @@ class Transform(ABC):
         Returns
         -------
         Dict[str, Tuple[int, int, Optional[str]]]
-            A dictionary where keys are names of the custom Jacobian views and values are tuples containing:
+            A dictionary where keys are names of the custom Jacobian views and values
+            are tuples containing:
 
-            - start index (int): The starting index of the parameters to include in the custom Jacobian view.
-            - end index (int): The ending index of the parameters to include in the custom Jacobian view.
+            - start index (int): The starting index of the parameters to include in
+              the custom Jacobian view.
+            - end index (int): The ending index of the parameters to include
+              in the custom Jacobian view.
             - doc (Optional[str]): A documentation string for the custom Jacobian view.
         """
         return {}
@@ -398,14 +511,31 @@ class Transform(ABC):
 
         .. note::
 
-            By default return :obj:`True`. Sub-classes can override this method to implement specific checks for the transformation parameters and constants.
+            By default return :obj:`True` if the parameters and constants are not None,
+            otherwise :obj:`False`.
+            Sub-classes can overwrite this method to provide a more specific check for
+            the transformation parameters and constants.
 
         Returns
         -------
         bool
-            :obj:`True` if the transformation parameters and constants are set, otherwise :obj:`False`.
+            :obj:`True` if the transformation parameters and constants are set,
+            otherwise :obj:`False`.
+
         """
-        return True
+        check_params = True
+        if self.parameters is None and self.n_params > 0:
+            check_params = False
+        if self.parameters is not None and self.parameters.shape != (self.n_params,):
+            check_params = False
+
+        check_constants = True
+        if self.constants is None and self.n_constants > 0:
+            check_constants = False
+        if self.constants is not None and self.constants.shape != (self.n_constants,):
+            check_constants = False
+
+        return check_params and check_constants
 
     def __repr__(self) -> str:
         r"""
@@ -422,7 +552,9 @@ class Transform(ABC):
         str
             A string representation of the transformation.
         """
-        return f"{self.__class__.__name__} with {self.n_params} parameters and {self.n_constants} constants.\nParameters: {self.parameters}\nConstants: {self.constants}"
+        out = f"{self.__class__.__name__} with {self.n_params} parameters and {self.n_constants} constants."
+        out += f"\nParameters: {self.parameters}\nConstants: {self.constants}"
+        return out
 
     def _return_transform_result(
         self, transform_result: TransformResult
@@ -430,14 +562,18 @@ class Transform(ABC):
         r"""
         Return the result of the transformation as a ``TransformResult`` object.
 
-        This method is used to return the result of the transformation, including the transformed points and the Jacobian matrices if requested.
+        This method is used to return the result of the transformation, including the
+        transformed points and the Jacobian matrices if requested.
 
-        This method also adds the custom Jacobian views to the `TransformResult` object using the `add_jacobian` method and the custom aliases using the `add_alias` method.
+        This method also adds the custom Jacobian views to the `TransformResult` object
+        using the `add_jacobian` method and the custom aliases using the `add_alias`
+        method.
 
         Parameters
         ----------
         transform_result : :class:`TransformResult`
-            The result of the transformation containing the transformed points and the Jacobian matrices.
+            The result of the transformation containing the transformed points and the
+            Jacobian matrices.
 
         Returns
         -------
@@ -465,14 +601,17 @@ class Transform(ABC):
         r"""
         Return the result of the inverse transformation as a ``TransformResult`` object.
 
-        This method is used to return the result of the inverse transformation, including the transformed points and the Jacobian matrices if requested.
+        This method is used to return the result of the inverse transformation, including
+        the transformed points and the Jacobian matrices if requested.
 
-        This method also adds the custom Jacobian views to the `TransformResult` object using the `add_jacobian` method and the custom aliases using the `add_alias` method.
+        This method also adds the custom Jacobian views to the `TransformResult` object
+        using the `add_jacobian` method and the custom aliases using the `add_alias` method.
 
         Parameters
         ----------
         transform_result : :class:`TransformResult`
-            The result of the inverse transformation containing the transformed points and the Jacobian matrices.
+            The result of the inverse transformation containing the transformed points
+            and the Jacobian matrices.
 
         Returns
         -------
@@ -504,7 +643,8 @@ class Transform(ABC):
         r"""
         Apply the transformation to the given points.
 
-        This method must be implemented by subclasses to apply the transformation to the input points.
+        This method must be implemented by subclasses to apply the transformation to the
+        input points.
 
         Parameters
         ----------
@@ -512,10 +652,12 @@ class Transform(ABC):
             The input points to be transformed. Shape (n_points, input_dim).
 
         dx : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the input points. Default is False.
+            If True, compute the Jacobian of the transformed points with respect to the
+            input points. Default is False.
 
         dp : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the parameters of the transformation. Default is False.
+            If True, compute the Jacobian of the transformed points with respect to the
+            parameters of the transformation. Default is False.
 
         **kwargs
             Additional keyword arguments for the transformation.
@@ -525,9 +667,14 @@ class Transform(ABC):
         Tuple[numpy.ndarray, Optional[numpy.ndarray], Optional[numpy.ndarray]]
             A tuple containing:
 
-            - :obj:`transformed_points`: The transformed points of shape (n_points, output_dim).
-            - :obj:`jacobian_dx`: The Jacobian matrix with respect to the input points of shape (n_points, output_dim, input_dim) if :obj:`dx` is True, otherwise None.
-            - :obj:`jacobian_dp`: The Jacobian matrix with respect to the parameters of the transformation of shape (n_points, output_dim, n_params) if :obj:`dp` is True, otherwise None.
+            - :obj:`transformed_points`: The transformed points of shape
+              (n_points, output_dim).
+            - :obj:`jacobian_dx`: The Jacobian matrix with respect to the input points
+              of shape (n_points, output_dim, input_dim) if :obj:`dx` is True, otherwise
+              None.
+            - :obj:`jacobian_dp`: The Jacobian matrix with respect to the parameters of
+              the transformation of shape (n_points, output_dim, n_params) if :obj:`dp`
+              is True, otherwise None.
         """
         raise NotImplementedError("Subclasses must implement the _transform method.")
 
@@ -538,7 +685,8 @@ class Transform(ABC):
         r"""
         Apply the inverse transformation to the given points.
 
-        This method must be implemented by subclasses to apply the inverse transformation to the input points.
+        This method must be implemented by subclasses to apply the inverse transformation
+        to the input points.
 
         Parameters
         ----------
@@ -546,10 +694,12 @@ class Transform(ABC):
             The input points to be transformed. Shape (n_points, output_dim).
 
         dx : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the input points. Default is False.
+            If True, compute the Jacobian of the transformed points with respect to the
+            input points. Default is False.
 
         dp : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the parameters of the transformation. Default is False.
+            If True, compute the Jacobian of the transformed points with respect to the
+            parameters of the transformation. Default is False.
 
         **kwargs
             Additional keyword arguments for the transformation.
@@ -560,8 +710,12 @@ class Transform(ABC):
             A tuple containing:
 
             - :obj:`transformed_points`: The transformed points of shape (n_points, input_dim).
-            - :obj:`jacobian_dx`: The Jacobian matrix with respect to the input points of shape (n_points, input_dim, output_dim) if :obj:`dx` is True, otherwise None.
-            - :obj:`jacobian_dp`: The Jacobian matrix with respect to the parameters of the transformation of shape (n_points, input_dim, n_params) if :obj:`dp` is True, otherwise None.
+            - :obj:`jacobian_dx`: The Jacobian matrix with respect to the input points
+              of shape (n_points, input_dim, output_dim) if :obj:`dx` is True, otherwise
+              None.
+            - :obj:`jacobian_dp`: The Jacobian matrix with respect to the parameters of
+              the transformation of shape (n_points, input_dim, n_params) if :obj:`dp`
+              is True, otherwise None.
         """
         raise NotImplementedError(
             "Subclasses must implement the _inverse_transform method."
@@ -578,86 +732,86 @@ class Transform(ABC):
         dx: bool = False,
         dp: bool = False,
         **kwargs,
-    ) -> numpy.ndarray:
+    ) -> TransformResult:
         r"""
-        Transform the given points using the transformation from :math:`\mathbb{R}^{\text{input_dim}}` to :math:`\mathbb{R}^{\text{output_dim}}`.
+        Apply the transformation to the given points from input space to output space.
 
-        The given points :obj:`points` are assumed to be with shape (..., input_dim) or (input_dim, ...), depending on the value of :obj:`transpose`.
+        The input points are assumed to have shape ``(..., input_dim)`` or ``(input_dim, ...)``
+        depending on the ``transpose`` flag.
 
-        The output :obj:`transformed_points` will have shape (..., output_dim) if :obj:`transpose` is :obj:`False`, or (output_dim, ...) if :obj:`transpose` is :obj:`True`.
+        The output points will have shape ``(..., output_dim)`` if ``transpose=False``,
+        or ``(output_dim, ...)`` if ``transpose=True``.
 
         .. note::
 
-            The :obj:`points`  is converted to a numpy array of ``dtype=numpy.float64``.
+            The input ``points`` are automatically converted to a NumPy array of type ``float64``.
 
-        The method also computes 2 Jacobian matrices if requested:
-
-        - :obj:`dx`: Jacobian of the transformed points with respect to the input points.
-        - :obj:`dp`: Jacobian of the transformed points with respect to the parameters of the transformation.
-
-        The jacobian matrice with respect to the input points is a (..., output_dim, input_dim) matrix where:
-
-        .. code-block:: python
-
-            jacobian_dx[..., 0, 0]  # ∂X_o/∂X_i -> Jacobian of the coordinates X_o with respect to the coordinates X_i.
-            jacobian_dx[..., 0, 1]  # ∂X_o/∂Y_i
-            ...
-
-            jacobian_dx[..., 1, 0]  # ∂Y_o/∂X_i -> Jacobian of the coordinates Y_o with respect to the coordinates X_i.
-            jacobian_dx[..., 1, 1]  # ∂Y_o/∂Y_i
-            ...
-
-        The Jacobian matrice with respect to the parameters is a (..., output_dim, n_params) matrix where:
-
-        .. code-block:: python
-
-            jacobian_dp[..., 0, 0]  # ∂X_o/∂λ_1 -> Jacobian of the coordinates X_o with respect to the first parameter λ_1.
-            jacobian_dp[..., 0, 1]  # ∂X_o/∂λ_2
-            ...
-
-            jacobian_dp[..., 1, 0]  # ∂Y_o/∂λ_1 -> Jacobian of the coordinates Y_o with respect to the first parameter λ_1.
-            jacobian_dp[..., 1, 1]  # ∂Y_o/∂λ_2
-            ...
-
-        The Jacobian matrices are computed only if :obj:`dx` or :obj:`dp` are set to True, respectively.
-
-        The output will be a :class:`TransformResult` object containing the transformed points and the Jacobian matrices if requested.
 
         Parameters
         ----------
         points : ArrayLike
-            The input points to be transformed. Shape (..., input_dim) (or (input_dim, ...) if :obj:`transpose` is :obj:`True`).
+            Input points to be transformed. Shape ``(..., input_dim)`` or
+            ``(input_dim, ...)`` if ``transpose=True``.
 
         transpose : bool, optional
-            If True, the input points are transposed to shape (input_dim, ...). Default is False.
+            If True, the input points are transposed to shape ``(input_dim, ...)``.
+            Default is False.
 
         dx : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the input points. Default is False.
+            If True, compute the Jacobian with respect to the input points. Default is False.
 
         dp : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the parameters of the transformation. Default is False.
+            If True, compute the Jacobian with respect to the parameters. Default is False.
 
         **kwargs
-            Additional keyword arguments for the transformation.
+            Additional arguments passed to the underlying ``_transform`` method.
+
 
         Returns
         -------
         :class:`TransformResult`
-            An object containing the transformed points and the Jacobian matrices if requested.
+            Contains the transformed points and the Jacobian matrices (if requested).
+
+
+        Jacobians
+        ---------
+        Two Jacobian matrices can optionally be computed:
+
+        - ``dx``: Jacobian of the transformed points with respect to the input points.
+          Shape: ``(..., output_dim, input_dim)``
+          Example:
+
+            .. code-block:: python
+
+                jacobian_dx[..., 0, 0]  # ∂X_o/∂X_i
+                jacobian_dx[..., 0, 1]  # ∂X_o/∂Y_i
+                jacobian_dx[..., 1, 0]  # ∂Y_o/∂X_i
+                jacobian_dx[..., 1, 1]  # ∂Y_o/∂Y_i
+
+        - ``dp``: Jacobian of the transformed points with respect to the transformation parameters.
+          Shape: ``(..., output_dim, n_params)``
+          Example:
+
+            .. code-block:: python
+
+                jacobian_dp[..., 0, 0]  # ∂X_o/∂λ_1
+                jacobian_dp[..., 0, 1]  # ∂X_o/∂λ_2
+                jacobian_dp[..., 1, 0]  # ∂Y_o/∂λ_1
+                jacobian_dp[..., 1, 1]  # ∂Y_o/∂λ_2
+
+        The Jacobians are only computed if ``dx`` or ``dp`` are True.
 
 
         Developer Notes
         ----------------
-        The subclasses must implement the ``_transform`` method to apply the transformation to the input points.
+        Subclasses must implement the ``_transform`` method. This method should:
 
-        The ``_transform`` method should:
+        1. Accept a NumPy array of shape ``(n_points, input_dim)``.
+        2. Return three arrays:
 
-        - take the input points as a numpy array of shape (n_points, input_dim)
-        - return 3 numpy arrays:
-
-            - ``transformed_points``: The transformed points of shape (n_points, output_dim).
-            - ``jacobian_dx``: The Jacobian matrix with respect to the input points of shape (n_points, output_dim, input_dim) if ``dx`` is True, otherwise None.
-            - ``jacobian_dp``: The Jacobian matrix with respect to the parameters of the transformation of shape (n_points, output_dim, n_params) if ``dp`` is True, otherwise None.
+            - ``transformed_points``: shape ``(n_points, output_dim)``.
+            - ``jacobian_dx``: shape ``(n_points, output_dim, input_dim)`` if ``dx=True``, else None.
+            - ``jacobian_dp``: shape ``(n_points, output_dim, n_params)`` if ``dp=True``, else None.
 
         """
         # Check the boolean flags
@@ -753,86 +907,86 @@ class Transform(ABC):
         dx: bool = False,
         dp: bool = False,
         **kwargs,
-    ) -> numpy.ndarray:
+    ) -> TransformResult:
         r"""
-        Apply the inverse transformation to the given points using the transformation from :math:`\mathbb{R}^{\text{output_dim}}` to :math:`\mathbb{R}^{\text{input_dim}}`.
+        Apply the inverse transformation to the given points, mapping output space back to input space.
 
-        The given points :obj:`points` are assumed to be with shape (..., output_dim) or (output_dim, ...), depending on the value of :obj:`transpose`.
+        The input points are assumed to have shape ``(..., output_dim)`` or ``(output_dim, ...)``,
+        depending on the ``transpose`` flag.
 
-        The output :obj:`transformed_points` will have shape (..., input_dim) if :obj:`transpose` is :obj:`False`, or (input_dim, ...) if :obj:`transpose` is :obj:`True`.
+        The output points will have shape ``(..., input_dim)`` if ``transpose=False``,
+        or ``(input_dim, ...)`` if ``transpose=True``.
 
         .. note::
 
-            The :obj:`points`  is converted to a numpy array of ``dtype=numpy.float64``.
+            The input ``points`` are automatically converted to a NumPy array of type ``float64``.
 
-        The method also computes 2 Jacobian matrices if requested:
-
-        - :obj:`dx`: Jacobian of the transformed points with respect to the input points.
-        - :obj:`dp`: Jacobian of the transformed points with respect to the parameters of the transformation.
-
-        The jacobian matrice with respect to the input points is a (..., input_dim, output_dim) matrix where:
-
-        .. code-block:: python
-
-            jacobian_dx[..., 0, 0]  # ∂X_i/∂X_o -> Jacobian of the coordinates X_i with respect to the coordinates X_o.
-            jacobian_dx[..., 0, 1]  # ∂X_i/∂Y_o
-            ...
-
-            jacobian_dx[..., 1, 0]  # ∂Y_i/∂X_o -> Jacobian of the coordinates Y_i with respect to the coordinates X_o.
-            jacobian_dx[..., 1, 1]  # ∂Y_i/∂Y_o
-            ...
-
-        The Jacobian matrice with respect to the parameters is a (..., input_dim, n_params) matrix where:
-
-        .. code-block:: python
-
-            jacobian_dp[..., 0, 0]  # ∂X_i/∂λ_1 -> Jacobian of the coordinates X_i with respect to the first parameter λ_1.
-            jacobian_dp[..., 0, 1]  # ∂X_i/∂λ_2
-            ...
-
-            jacobian_dp[..., 1, 0]  # ∂Y_i/∂λ_1 -> Jacobian of the coordinates Y_i with respect to the first parameter λ_1.
-            jacobian_dp[..., 1, 1]  # ∂Y_i/∂λ_2
-            ...
-
-        The Jacobian matrices are computed only if :obj:`dx` or :obj:`dp` are set to :obj:`True`, respectively.
-
-        The output will be a :class:`TransformResult` object containing the transformed points and the Jacobian matrices if requested.
 
         Parameters
         ----------
         points : ArrayLike
-            The input points to be transformed. Shape (..., output_dim) (or (output_dim, ...) if :obj:`transpose` is :obj:`True`).
+            Input points to be inverse-transformed. Shape ``(..., output_dim)``
+            or ``(output_dim, ...)`` if ``transpose=True``.
 
         transpose : bool, optional
-            If True, the input points are transposed to shape (output_dim, ...). Default is False.
+            If True, the input points are transposed to shape ``(output_dim, ...)``. Default is False.
 
         dx : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the input points. Default is False.
+            If True, compute the Jacobian with respect to the input points. Default is False.
 
         dp : bool, optional
-            If True, compute the Jacobian of the transformed points with respect to the parameters of the transformation. Default is False.
+            If True, compute the Jacobian with respect to the parameters. Default is False.
 
         **kwargs
-            Additional keyword arguments for the transformation.
+            Additional arguments passed to the underlying ``_inverse_transform`` method.
+
 
         Returns
         -------
         :class:`TransformResult`
-            An object containing the transformed points and the Jacobian matrices if requested.
+            Contains the inverse-transformed points and the Jacobian matrices (if requested).
+
+
+        Jacobians
+        ---------
+        Two Jacobian matrices can optionally be computed:
+
+        - ``dx``: Jacobian of the inverse-transformed points with respect to the input points.
+          Shape: ``(..., input_dim, output_dim)``
+          Example:
+
+            .. code-block:: python
+
+                jacobian_dx[..., 0, 0]  # ∂X_i/∂X_o
+                jacobian_dx[..., 0, 1]  # ∂X_i/∂Y_o
+                jacobian_dx[..., 1, 0]  # ∂Y_i/∂X_o
+                jacobian_dx[..., 1, 1]  # ∂Y_i/∂Y_o
+
+        - ``dp``: Jacobian of the inverse-transformed points with respect to the transformation parameters.
+          Shape: ``(..., input_dim, n_params)``
+          Example:
+
+            .. code-block:: python
+
+                jacobian_dp[..., 0, 0]  # ∂X_i/∂λ_1
+                jacobian_dp[..., 0, 1]  # ∂X_i/∂λ_2
+                jacobian_dp[..., 1, 0]  # ∂Y_i/∂λ_1
+                jacobian_dp[..., 1, 1]  # ∂Y_i/∂λ_2
+
+        The Jacobians are only computed if ``dx`` or ``dp`` are True.
 
 
         Developer Notes
         ----------------
-        The subclasses must implement the `_inverse_transform` method to apply the inverse transformation to the input points.
+        Subclasses must implement the ``_inverse_transform`` method. This method should:
 
-        The ``_inverse_transform`` method should:
+        1. Accept a NumPy array of shape ``(n_points, output_dim)``.
+        2. Return three arrays:
 
-        - take the input points as a numpy array of shape (n_points, output_dim)
-        - return 3 numpy arrays:
+            - ``transformed_points``: shape ``(n_points, input_dim)``.
+            - ``jacobian_dx``: shape ``(n_points, input_dim, output_dim)`` if ``dx=True``, else None.
+            - ``jacobian_dp``: shape ``(n_points, input_dim, n_params)`` if ``dp=True``, else None.
 
-            - ``transformed_points``: The transformed points of shape (n_points, input_dim).
-            - ``jacobian_dx``: The Jacobian matrix with respect to the input points of shape (n_points, input_dim, output_dim) if ``dx`` is :obj:`True`, otherwise None.
-            - ``jacobian_dp``: The Jacobian matrix with respect to the parameters of the transformation of shape (n_points, input_dim, n_params) if ``dp`` is :obj:`True`, otherwise None.
         """
         # Check the boolean flags
         if not isinstance(dx, bool):
@@ -958,6 +1112,12 @@ class Transform(ABC):
             A dictionary representation of the transformation.
 
         """
+        # If not set, raise an error
+        if not self.is_set():
+            raise ValueError(
+                "Transformation parameters are not set. Please set the parameters before serializing to a dictionary."
+            )
+
         # Create a dict containing the Transform object's data
         transform_data = {}
         transform_data["type"] = type(self).__name__
@@ -1029,9 +1189,10 @@ class Transform(ABC):
             )
 
         # Create an instance of the Transform subclass
-        transform = cls()
-        transform.parameters = data.get("parameters", None)
-        transform.constants = data.get("constants", None)
+        transform = cls(
+            parameters=data.get("parameters", None),
+            constants=data.get("constants", None),
+        )
 
         return transform
 

@@ -163,8 +163,8 @@ Lets consider a set of 100 random world points in a 3D space, and two camera tra
 
     Image points 1 shape: (100, 2)
     Image points 2 shape: (100, 2)
-    Image points 1 range: [1413.696738    889.94556662] [1582.97414149 1068.11204983]
-    Image points 2 range: [1418.12840468  885.62048023] [1587.57769736 1065.29669608]
+    Image points 1 range: [1418.81176829  878.01135291] [1598.61023155 1071.00830903]
+    Image points 2 range: [1402.69782139  881.00057501] [1582.36553305 1072.2966808 ]
 
 
 
@@ -248,19 +248,19 @@ Define to chains of transformations, one for each image, that project the world 
  .. code-block:: none
 
      Iteration    Total nfev   N points     Cost /point    Step norm /points   Optimality /points
-         0            1           100          5.538e+00                           5.341e+01   
-         1            1           100          2.073e-05         1.800e-01         8.743e-02   
+         0            1           100          5.345e+00                           5.433e+01   
+         1            1           100          3.379e-05         1.750e-01         9.705e-02   
     All points have converged, stopping optimization at iteration 1.
-    RMS error in world points: 0.0003196927296624374
+    RMS error in world points: 0.0003329659299323098
 
 
      Iteration    Total nfev   N points     Cost /point    Step norm /points   Optimality /points
-         0            1           100          6.670e+00                           5.612e+01   
-         1            1           100          2.196e-01         5.747e-01         3.103e-01   
-         2            2            78          2.486e-01         5.530e-03         2.994e-05   
-         3            3            77          2.502e-01         9.356e-07         6.342e-10   
+         0            1           100          6.987e+00                           6.056e+01   
+         1            1           100          2.155e-01         5.264e-01         3.250e-01   
+         2            2            81          2.393e-01         6.069e-03         3.139e-05   
+         3            3            79          2.423e-01         1.907e-06         8.944e-10   
     All points have converged, stopping optimization at iteration 3.
-    RMS error in world points with noise: 0.5500164544295266
+    RMS error in world points with noise: 0.5019745743779621
 
 
 
@@ -352,8 +352,8 @@ and then optimizing the intersection point of these rays using the ``optimize_ra
 
  .. code-block:: none
 
-    RMS error in world points from rays intersection: 4.4454018757859106e-10
-    RMS error in world points from rays intersection with noise: 0.5519418766234718
+    RMS error in world points from rays intersection: 4.1352808603973425e-10
+    RMS error in world points from rays intersection with noise: 0.5026535305438118
 
 
 
@@ -393,10 +393,10 @@ The second is faster to compute but can be less accurate.
 
  .. code-block:: none
 
-    RMS error in world points from chains optimization: 0.0003196927296624374
-    RMS error in world points from rays intersection: 4.4454018757859106e-10
-    RMS error in world points from chains optimization with noise: 0.5500164544295266
-    RMS error in world points from rays intersection with noise: 0.5519418766234718
+    RMS error in world points from chains optimization: 0.0003329659299323098
+    RMS error in world points from rays intersection: 4.1352808603973425e-10
+    RMS error in world points from chains optimization with noise: 0.5019745743779621
+    RMS error in world points from rays intersection with noise: 0.5026535305438118
 
 
 
@@ -404,7 +404,7 @@ The second is faster to compute but can be less accurate.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.018 seconds)
+   **Total running time of the script:** (0 minutes 0.017 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_optimize_world_points.py:
